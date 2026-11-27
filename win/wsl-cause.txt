@@ -1,0 +1,302 @@
+# wsl-check.txt で「機能は有効なのに，土台の部品（HNS・vmcompute・vfpext）がない」と出たときに，その原因を3つに分ける．
+#   ① 機能の中身を入れる処理が，起動のたびに終わらない
+#   ② 先に入れた Windows の更新が止まっていて，後の処理が進まない
+#   ③ 中身のファイルが，Windows の部品の保管場所（WinSxS）にもない
+# 読み取るだけ．機能・サービス・更新・保留の記録は変えない．
+#   ただし次のファイルは作る：デスクトップの結果のファイル（wsl-cause-日時.txt），古い CBS の記録（.cab）を読むための一時フォルダ（読んだら消す）
+# 使い方（管理者の PowerShell．1行．数分かかる）：
+#   [Net.ServicePointManager]::SecurityProtocol = 'Tls12'; irm https://kokiwakatsuki.github.io/mentor-study/win/wsl-cause.txt | iex
+
+& {
+
+# ============================================================
+# 道具
+# ============================================================
+
+$detail = New-Object System.Collections.Generic.List[string]
+function Say([string]$line) { $line; $detail.Add($line) }        # 画面とファイルの両方
+function Keep([string]$line) { $detail.Add($line) }              # ファイルだけ（長いもの）
+function Mark($ok) { if ($ok) { '○' } else { '×' } }
+
+$reFeature = 'VirtualMachinePlatform|HyperV|Hyper-V|vmcompute|HostNetSvc|HostNetwork|vfpext|Vfp|Containers'
+$reUpdate  = 'Rollup|ServicingStack|Package_for_KB|Enablement|FeatureUpdate'
+$days      = 14
+$since     = (Get-Date).AddDays(-$days)
+$sinceText = $since.ToString('yyyy-MM-dd')
+
+# ============================================================
+# 実行の条件
+# ============================================================
+
+$isAdmin = ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
+if (-not $isAdmin) {
+  ''
+  '× 管理者の PowerShell ではない．Windows キー →「powershell」→ 右クリック →「管理者として実行」で開き直して，もう一度'
+  ''
+  return
+}
+if ([Environment]::Is64BitOperatingSystem -and -not [Environment]::Is64BitProcess) {
+  ''
+  '× 32bit の PowerShell で動いている．スタートの「Windows PowerShell」（x86 ではない方）で，もう一度'
+  ''
+  return
+}
+
+$cv   = Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion'
+$boot = (Get-CimInstance Win32_OperatingSystem).LastBootUpTime
+''
+'調べています（数分かかる．閉じずに待つ）…'
+Keep ('wsl-cause  {0}  ビルド {1}.{2}  最後の起動 {3}' -f (Get-Date -Format 'yyyy-MM-dd HH:mm'), $cv.CurrentBuildNumber, $cv.UBR, $boot)
+
+# ============================================================
+# 1. 保留している更新・機能
+# ============================================================
+
+$pkgs = @(); $pkgRead = $true
+try { $pkgs = @(Get-WindowsPackage -Online -ErrorAction Stop) } catch { $pkgRead = $false }
+$pending    = @($pkgs | Where-Object { [string]$_.PackageState -match 'Pending|Partially' })
+$pendFeat   = @($pending | Where-Object { $_.PackageName -match $reFeature })
+$pendUpdate = @($pending | Where-Object { $_.PackageName -match $reUpdate })
+$pendOther  = @($pending | Where-Object { $_.PackageName -notmatch $reFeature -and $_.PackageName -notmatch $reUpdate })
+$featPkgs   = @($pkgs | Where-Object { $_.PackageName -match $reFeature })
+
+$cbsKey     = 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Component Based Servicing'
+function KeyDump($path) {
+  $out = @()
+  if (-not (Test-Path $path)) { return @('（なし）') }
+  try {
+    $item = Get-Item $path -ErrorAction Stop
+    foreach ($v in $item.Property) { $out += ('{0} = {1}' -f $v, $item.GetValue($v)) }
+    foreach ($k in @(Get-ChildItem $path -ErrorAction Stop)) { $out += ('[{0}]' -f $k.PSChildName) }
+  } catch { $out += ('読めない：{0}' -f $_.Exception.Message) }
+  if ($out.Count -eq 0) { $out = @('（空）') }
+  return $out
+}
+$regPackages = @(KeyDump "$cbsKey\PackagesPending")
+$regReboot   = @(KeyDump "$cbsKey\RebootPending")
+$regSessions = @(KeyDump "$cbsKey\SessionsPending")
+$rebootPend  = Test-Path "$cbsKey\RebootPending"   # 起動時の処理が終わっていない印
+
+$pendingXml = Get-Item (Join-Path $env:SystemRoot 'WinSxS\pending.xml') -ErrorAction SilentlyContinue
+$xmlStale   = $null -ne $pendingXml -and $pendingXml.LastWriteTime -lt $boot   # 起動より前に書かれ，起動をまたいで残っている
+$xmlKinds   = ''
+if ($pendingXml) {
+  try {
+    [xml]$doc = Get-Content -LiteralPath $pendingXml.FullName -Raw -ErrorAction Stop
+    $xmlKinds = (@($doc.DocumentElement.ChildNodes | Where-Object { $_.NodeType -eq 'Element' } | Group-Object { $_.get_LocalName() } | ForEach-Object { '{0} {1}' -f $_.Name, $_.Count }) -join '・')
+  } catch { $xmlKinds = '読めない' }
+}
+
+Say ''
+Say '【1】保留している更新・機能'
+if ($pkgRead) {
+  Say (' ・保留中のパッケージ  {0}件（機能 {1}・更新 {2}・ほか {3}）' -f $pending.Count, $pendFeat.Count, $pendUpdate.Count, $pendOther.Count)
+  foreach ($p in $pending) { Say ('     {0}  {1}' -f $p.PackageState, $p.PackageName) }
+} else {
+  Say ' ・保留中のパッケージ  読めなかった（Get-WindowsPackage が失敗）'
+}
+Say (' ・CBS の「再起動待ち」の印（RebootPending）  {0}' -f $(if ($rebootPend) { 'あり' } else { 'なし' }))
+Say (' ・pending.xml（起動時に行う処理の一覧）  {0}' -f $(if (-not $pendingXml) { 'なし' } elseif ($xmlStale) { "あり．{0:MM/dd HH:mm} に書かれ，起動（{1:MM/dd HH:mm}）をまたいで残っている" -f $pendingXml.LastWriteTime, $boot } else { "あり．{0:MM/dd HH:mm}（最後の起動の後）" -f $pendingXml.LastWriteTime }))
+if ($xmlKinds) { Say ('     中身の種類  {0}' -f $xmlKinds) }
+Keep ''
+Keep '--- PackagesPending'; foreach ($l in $regPackages) { Keep ('  ' + $l) }
+Keep '--- RebootPending';   foreach ($l in $regReboot)   { Keep ('  ' + $l) }
+Keep '--- SessionsPending'; foreach ($l in $regSessions) { Keep ('  ' + $l) }
+Keep '--- 機能に関係するパッケージの状態'
+foreach ($p in ($featPkgs | Sort-Object PackageName)) { Keep ('  {0,-18} {1}' -f $p.PackageState, $p.PackageName) }
+Keep '--- 機能の状態'
+foreach ($f in @(Get-WindowsOptionalFeature -Online -ErrorAction SilentlyContinue | Where-Object { $_.FeatureName -match 'VirtualMachine|Hyper-V|Hypervisor|Containers|Subsystem-Linux' } | Sort-Object FeatureName)) {
+  Keep ('  {0,-18} {1}' -f $f.State, $f.FeatureName)
+}
+
+# ============================================================
+# 2. 中身のファイルの保管場所
+# ============================================================
+
+$sxs   = Join-Path $env:SystemRoot 'WinSxS'
+$names = @('vmcompute.exe', 'HostNetSvc.dll', 'vfpext.sys')
+# kernel32.dll はどの Windows の WinSxS にもある．これが見つからなければ，検索そのものが失敗している
+$found = @(cmd.exe /c ('dir /s /b "{0}\vmcompute.exe" "{0}\HostNetSvc.dll" "{0}\vfpext.sys" "{0}\kernel32.dll" 2>nul' -f $sxs))
+$sxsRead = @($found | Where-Object { (Split-Path $_ -Leaf) -eq 'kernel32.dll' }).Count -gt 0
+$found   = @($found | Where-Object { (Split-Path $_ -Leaf) -ne 'kernel32.dll' })
+$store = @(Get-ChildItem (Join-Path $env:SystemRoot 'System32\DriverStore\FileRepository') -Directory -Filter 'vfpext*' -ErrorAction SilentlyContinue)
+$inSxs = @{}
+foreach ($n in $names) { $inSxs[$n] = @($found | Where-Object { (Split-Path $_ -Leaf) -eq $n }).Count -gt 0 }
+$allInSxs = -not ($inSxs.Values -contains $false)
+$sys32 = Join-Path $env:SystemRoot 'System32'
+
+Say ''
+Say '【2】中身のファイル（保管場所 WinSxS ／ 使う場所 System32）'
+if (-not $sxsRead) { Say ' ・× WinSxS を検索できなかった（下の「保管」の×は当てにならない）' }
+foreach ($n in $names) {
+  $used = Test-Path -LiteralPath $(if ($n -eq 'vfpext.sys') { Join-Path $sys32 "drivers\$n" } else { Join-Path $sys32 $n })
+  Say (' ・{0,-15} 保管 {1}／使う場所 {2}' -f $n, (Mark $inSxs[$n]), (Mark $used))
+}
+Say (' ・vfpext のドライバーの保管（DriverStore）  {0}' -f $(if ($store.Count -gt 0) { "{0}件" -f $store.Count } else { 'なし' }))
+Keep ''
+Keep '--- WinSxS で見つかったファイル'
+if ($found.Count -eq 0) { Keep '  （なし）' } else { foreach ($l in $found) { Keep ('  ' + $l) } }
+Keep '--- servicing\Packages の機能のパッケージ'
+foreach ($m in @(Get-ChildItem (Join-Path $env:SystemRoot 'servicing\Packages') -Filter '*.mum' -ErrorAction SilentlyContinue | Where-Object { $_.Name -match 'VirtualMachinePlatform|Hyper-V-Services|HyperV-OptionalFeature' })) {
+  Keep ('  {0:yyyy-MM-dd HH:mm}  {1}' -f $m.LastWriteTime, $m.Name)
+}
+
+# ============================================================
+# 3. 記録（起動・DISM・CBS）
+# ============================================================
+
+# 起動の時刻（最近 $days 日）
+$boots = @(Get-WinEvent -FilterHashtable @{ LogName = 'System'; ProviderName = 'Microsoft-Windows-Kernel-General'; Id = 12; StartTime = $since } -ErrorAction SilentlyContinue | Sort-Object TimeCreated)
+
+# DISM が VMP を有効にした時刻
+$dismLog   = Join-Path $env:SystemRoot 'Logs\DISM\dism.log'
+$dismLines = @()
+if (Test-Path -LiteralPath $dismLog) {
+  $dismLines = @(Select-String -LiteralPath $dismLog -Pattern 'VirtualMachinePlatform' -SimpleMatch -ErrorAction SilentlyContinue | ForEach-Object { $_.Line } | Where-Object { $_.Length -ge 10 -and $_.Substring(0, 10) -ge $sinceText })
+}
+$enableLines = @($dismLines | Where-Object { $_ -match 'enable-feature|Enable-Feature|EnableFeature' })
+$firstEnable = $null
+if ($enableLines.Count -gt 0) { try { $firstEnable = [datetime]::ParseExact($enableLines[0].Substring(0, 19), 'yyyy-MM-dd HH:mm:ss', $null) } catch { } }
+
+# CBS の記録：CBS.log と，最近の CbsPersist（.log と .cab）
+$cbsDir   = Join-Path $env:SystemRoot 'Logs\CBS'
+$cbsFiles = @(Get-ChildItem $cbsDir -File -ErrorAction SilentlyContinue | Where-Object { $_.LastWriteTime -ge $since -and $_.Name -match '^(CBS\.log|CbsPersist_.*\.(log|cab))$' } | Sort-Object LastWriteTime)
+$tmp      = Join-Path $env:TEMP ('wsl-cause-' + [guid]::NewGuid().ToString('N'))
+$logPaths = @()
+foreach ($f in $cbsFiles) {
+  if ($f.Extension -eq '.cab') {
+    $dest = Join-Path $tmp $f.BaseName
+    $null = New-Item -ItemType Directory -Path $dest -Force
+    $null = expand.exe -F:* $f.FullName $dest 2>&1
+    $logPaths += @(Get-ChildItem $dest -Filter '*.log' -ErrorAction SilentlyContinue | ForEach-Object { $_.FullName })
+  } else { $logPaths += $f.FullName }
+}
+$cbsFeat = New-Object System.Collections.Generic.List[string]
+$cbsErr  = New-Object System.Collections.Generic.List[string]
+$cbsBoot = New-Object System.Collections.Generic.List[string]
+foreach ($p in $logPaths) {
+  foreach ($m in @(Select-String -LiteralPath $p -Pattern $reFeature, 'Error|Failed|CBS_E_|0x800f|Exclusive|frozen|rollback|Rolling back|Startup:|Reboot mark' -ErrorAction SilentlyContinue)) {
+    $l = $m.Line
+    if ($l.Length -lt 10 -or $l.Substring(0, 10) -lt $sinceText) { continue }
+    if ($l -match $reFeature) { $cbsFeat.Add($l) }
+    if ($l -match 'Error|Failed|CBS_E_|0x800f|Exclusive|frozen|rollback|Rolling back') { $cbsErr.Add($l) }
+    if ($l -match 'Startup:|Reboot mark') { $cbsBoot.Add($l) }
+  }
+}
+if (Test-Path $tmp) { Remove-Item $tmp -Recurse -Force -ErrorAction SilentlyContinue }
+$featErr = @($cbsFeat | Where-Object { $_ -match 'Error|Failed|CBS_E_|0x800f' })
+
+# 機能のパッケージの処理（Sessions.xml）
+$sessXml  = Join-Path $env:SystemRoot 'servicing\Sessions\Sessions.xml'
+$sessions = @()
+if (Test-Path -LiteralPath $sessXml) {
+  try {
+    [xml]$sx = Get-Content -LiteralPath $sessXml -Raw -ErrorAction Stop
+    foreach ($s in @($sx.SelectNodes("//*[local-name()='Session']"))) {
+      $hit = @($s.SelectNodes('.//@*') | Where-Object { $_.Value -match $reFeature })
+      if ($hit.Count -gt 0) {
+        $attrs = (@($s.Attributes | ForEach-Object { '{0}={1}' -f $_.Name, $_.Value }) -join ' ')
+        $sessions += ('  {0}  ／ {1}' -f $attrs, (($hit | Select-Object -First 1).Value))
+      }
+    }
+  } catch { $sessions = @('  読めない：' + $_.Exception.Message) }
+}
+
+Say ''
+Say ('【3】記録（最近 {0} 日）' -f $days)
+Say (' ・起動  {0}回{1}' -f $boots.Count, $(if ($boots.Count -gt 0) { '（' + ((@($boots | Select-Object -Last 6 | ForEach-Object { $_.TimeCreated.ToString('MM/dd HH:mm') })) -join '・') + '）' } else { '' }))
+Say (' ・VMP を有効にした記録（dism.log）  {0}件{1}' -f $enableLines.Count, $(if ($firstEnable) { "．最初 {0:MM/dd HH:mm}" -f $firstEnable } else { '' }))
+Say (' ・CBS の記録  ファイル {0}個．機能に関わる行 {1}（うちエラー {2}）／エラー全体 {3}／起動時の処理 {4}' -f $logPaths.Count, $cbsFeat.Count, $featErr.Count, $cbsErr.Count, $cbsBoot.Count)
+foreach ($l in @($featErr | Select-Object -Last 3)) { Say ('     ' + $l.Substring(0, [Math]::Min(140, $l.Length))) }
+Say (' ・機能のパッケージの処理（Sessions.xml）  {0}件' -f $sessions.Count)
+Keep ''
+Keep '--- 起動の時刻';                        foreach ($b in $boots) { Keep ('  ' + $b.TimeCreated.ToString('yyyy-MM-dd HH:mm:ss')) }
+Keep '--- dism.log の VirtualMachinePlatform'; foreach ($l in @($dismLines | Select-Object -Last 60)) { Keep ('  ' + $l) }
+Keep '--- CBS の記録のファイル';               foreach ($f in $cbsFiles) { Keep ('  {0:yyyy-MM-dd HH:mm}  {1,10}  {2}' -f $f.LastWriteTime, $f.Length, $f.Name) }
+Keep '--- CBS：機能に関わる行（最後の400行）';  foreach ($l in @($cbsFeat | Select-Object -Last 400)) { Keep ('  ' + $l) }
+Keep '--- CBS：エラー（最後の200行）';          foreach ($l in @($cbsErr | Select-Object -Last 200)) { Keep ('  ' + $l) }
+Keep '--- CBS：起動時の処理（最後の100行）';    foreach ($l in @($cbsBoot | Select-Object -Last 100)) { Keep ('  ' + $l) }
+Keep '--- Sessions.xml の機能の処理';           foreach ($l in @($sessions | Select-Object -Last 30)) { Keep $l }
+
+# ============================================================
+# 4. Windows Update の履歴
+# ============================================================
+
+$wuRows = @(); $wuFailed = @(); $wuRead = $true
+try {
+  $searcher = (New-Object -ComObject Microsoft.Update.Session).CreateUpdateSearcher()
+  $count    = $searcher.GetTotalHistoryCount()
+  if ($count -gt 0) {
+    $wuRows = @($searcher.QueryHistory(0, [Math]::Min(30, $count)) | Where-Object { $_.Date -ge $since.ToUniversalTime() })
+  }
+} catch { $wuRead = $false }
+function WuResult($code) { switch ($code) { 1 { '途中' } 2 { '成功' } 3 { '一部失敗' } 4 { '失敗' } 5 { '中止' } default { "($code)" } } }
+$wuFailed = @($wuRows | Where-Object { $_.ResultCode -in 3, 4, 5 })
+
+Say ''
+Say ('【4】Windows Update の履歴（最近 {0} 日）' -f $days)
+if ($wuRead) {
+  Say (' ・{0}件（失敗・中止 {1}件）' -f $wuRows.Count, $wuFailed.Count)
+  foreach ($u in @($wuFailed | Select-Object -First 3)) { Say ('     {0:MM/dd HH:mm}  {1}  0x{2:X8}  {3}' -f $u.Date.ToLocalTime(), (WuResult $u.ResultCode), $u.HResult, $u.Title) }
+} else { Say ' ・読めなかった' }
+foreach ($u in $wuRows) { Keep ('  {0:yyyy-MM-dd HH:mm}  {1}  0x{2:X8}  {3}' -f $u.Date.ToLocalTime(), (WuResult $u.ResultCode), $u.HResult, $u.Title) }
+
+# 参考：WSL が有効化を省く記録
+$history = $null
+try { $history = [Microsoft.Win32.Registry]::GetValue('HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Lxss\InstallStatus', '', $null) } catch { }
+Keep ''
+Keep ('--- WSL の InstallStatus  {0}' -f $(if ($history) { $history } else { 'なし' }))
+
+# ============================================================
+# 5. 原因と次にすること（上から順に，最初に当てはまったもの）
+# ============================================================
+
+Say ''
+Say '【5】原因と次にすること（見込み．確定はメンターが結果のファイルの記録で確かめる）'
+$pendSome = $pendFeat.Count -gt 0 -or $pendOther.Count -gt 0 -or $xmlStale -or $rebootPend
+if (-not $sxsRead -or -not $pkgRead) {
+  Say ('？ 調べられなかったところがある（{0}）．原因を分けられない' -f ((@($(if (-not $sxsRead) { 'WinSxS の検索' }), $(if (-not $pkgRead) { '保留中のパッケージ' })) | Where-Object { $_ }) -join '・'))
+  Say '次に：この画面の写真と，下の結果のファイルをメンターへ'
+} elseif (-not $allInSxs) {
+  $missing = @($names | Where-Object { -not $inSxs[$_] }) -join '・'
+  Say ('③ 中身のファイル（{0}）が，保管場所 WinSxS に見当たらない．機能を有効にしても配るものがない見込み' -f $missing)
+  if ($pending.Count -gt 0 -or $rebootPend) { Say '   （保留中の処理もあるが，中身がないので，保留が終わっても入らない見込み）' }
+  if ($missing -eq 'vfpext.sys') {
+    Say '   vfpext だけがない例は，入れ直しても直らない報告がある．入れ直す前に，結果のファイルをメンターへ'
+  }
+  Say '次に：設定 → システム → 回復 →「Windows Update で問題を修正する」の「今すぐ再インストール」'
+  Say '      （ファイル・アプリ・設定は残る．1時間ほど．電源につなぐ）→ 終わったら wsl-check をもう一度'
+} elseif ($pendUpdate.Count -gt 0) {
+  Say ('② Windows の更新（{0}）が保留のまま残っている．これが終わらないと，後から頼んだ機能の処理も進まない見込み' -f (($pendUpdate | ForEach-Object { ($_.PackageName -split '~')[0] }) -join '・'))
+  Say '次に：設定 → Windows Update →「更新プログラムのチェック」→「今すぐ再起動」か「更新して再起動」を選ぶ（ただの「再起動」ではない）'
+  Say '      → wsl-check をもう一度．更新が失敗するなら，その番号（KB…）とエラーの写真をメンターへ'
+} elseif ($pendSome) {
+  $what = @($pendFeat + $pendOther | ForEach-Object { ($_.PackageName -split '~')[0] })
+  if ($xmlStale)   { $what += 'pending.xml' }
+  if ($rebootPend) { $what += 'RebootPending' }
+  Say ('① 中身はあるのに，入れる処理（{0}）が保留のまま残っている．起動のときに終わっていない見込み' -f ($what -join '・'))
+  Say '次に：下の結果のファイルをメンターへ（CBS の記録から，止まっている処理を特定する）'
+} else {
+  Say '④ 中身はあり，保留もないのに，使う場所に配られていない（①〜③のどれでもない）'
+  Say '次に：下の結果のファイルをメンターへ'
+}
+
+# ============================================================
+# 結果のファイル
+# ============================================================
+
+$desktop = [Environment]::GetFolderPath('Desktop')
+if (-not $desktop -or -not (Test-Path $desktop)) { $desktop = $env:USERPROFILE }
+$outFile = Join-Path $desktop ('wsl-cause-{0}.txt' -f (Get-Date -Format 'yyyyMMdd-HHmm'))
+try {
+  $detail | Set-Content -LiteralPath $outFile -Encoding UTF8 -ErrorAction Stop
+  ''
+  ('詳しい結果を保存した：{0}' -f $outFile)
+  'この画面の写真と，このファイルをメンターに送る'
+} catch {
+  ''
+  ('× 結果のファイルを保存できなかった（{0}）．この画面の写真だけメンターに送る' -f $_.Exception.Message)
+}
+''
+
+}
