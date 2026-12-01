@@ -12,10 +12,6 @@
     .timeline li::before { content: ""; position: absolute; left: -8px; top: 9px; width: 13px; height: 13px; border-radius: 50%; background: var(--white); border: 3px solid var(--green); }
     .timeline li.is-key::before { background: var(--orange); border-color: var(--orange); }
     .timeline b { display: inline-block; min-width: 7.5em; color: var(--green); }
-    .memo-table { width: 100%; border-collapse: collapse; font-size: 14px; }
-    .memo-table th, .memo-table td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; white-space: pre-wrap; }
-    .memo-table th { color: var(--gray); font-size: 12px; font-weight: normal; }
-    .memo-table td:first-child { white-space: nowrap; font-weight: bold; color: var(--green); }
     .parts-check { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 8px 0; }
     .parts-check label { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border: 2px solid var(--line); border-radius: 10px; cursor: pointer; }
     .parts-check label:has(input:checked) { border-color: var(--green); background: var(--green-light); }
@@ -49,13 +45,13 @@
   <nav class="progress" aria-label="進捗">
     <div class="progress-groups">
       <div class="progress-group"><span>振り返り</span>
-        <div class="progress-dots"><button class="dot" data-step="1">1</button><button class="dot" data-step="2">2</button><button class="dot" data-step="3">3</button></div>
+        <div class="progress-dots"><button class="dot" data-step="1">1</button><button class="dot" data-step="2">2</button></div>
       </div>
       <div class="progress-group"><span>次の相談</span>
-        <div class="progress-dots"><button class="dot" data-step="4">4</button></div>
+        <div class="progress-dots"><button class="dot" data-step="3">3</button></div>
       </div>
       <div class="progress-group"><span>まとめ</span>
-        <div class="progress-dots"><button class="dot" data-step="5">5</button></div>
+        <div class="progress-dots"><button class="dot" data-step="4">4</button></div>
       </div>
     </div>
     <div class="progress-count" id="progress-count"></div>
@@ -162,32 +158,10 @@
       </div>
     </section>
 
-    <!-- ===== ③ 手応えメモ ===== -->
+    <!-- ===== ③ 次の相談 ===== -->
     <section class="card printable" id="step-3">
       <div class="step-head">
         <span class="step-num">3</span>
-        <h2>手応えメモを並べる</h2>
-      </div>
-      <p class="hint">各回の最後に書いたメモ（このブラウザに保存した分）</p>
-      <div style="overflow-x:auto;">
-        <table class="memo-table">
-          <thead><tr><th>回</th><th>自分でできた所</th><th>手伝ってもらった所</th><th>もう一度・もっと</th></tr></thead>
-          <tbody id="memo-rows"></tbody>
-        </table>
-      </div>
-      <p class="hint" id="memo-empty" hidden>保存されたメモなし（別の PC・ブラウザで書いた場合）</p>
-      <label class="note-label" for="strength" style="margin-top:14px;">並べて見ると，楽しかった・得意そうな作業は？</label>
-      <textarea class="note" data-id="strength" id="strength" placeholder="例：原因を測って絞る作業．……"></textarea>
-      <div class="check-row">
-        <p class="done">得意そうな作業を記入</p>
-        <label class="check"><input type="checkbox" data-step="3"><span class="check-off">確認したら押す</span><span class="check-on">✓ 確認済</span></label>
-      </div>
-    </section>
-
-    <!-- ===== ④ 次の相談 ===== -->
-    <section class="card printable" id="step-4">
-      <div class="step-head">
-        <span class="step-num">4</span>
         <h2>次の相談「土の水分も測りたい」</h2>
       </div>
       <div class="picture"><div class="overlay"><img src="../images/11/concept_soil.jpg" alt="いちごの株の横に挿した土の水分センサー"></div></div>
@@ -217,14 +191,14 @@
       <textarea class="note" data-id="question" id="question" style="min-height:60px;" placeholder="例：水分が分かったら，何を判断したいですか？"></textarea>
       <div class="check-row">
         <p class="done">まとめと質問を記入</p>
-        <label class="check"><input type="checkbox" data-step="4"><span class="check-off">確認したら押す</span><span class="check-on">✓ 確認済</span></label>
+        <label class="check"><input type="checkbox" data-step="3"><span class="check-off">確認したら押す</span><span class="check-on">✓ 確認済</span></label>
       </div>
     </section>
 
-    <!-- ===== ⑤ できるようになったこと ===== -->
-    <section class="card printable" id="step-5">
+    <!-- ===== ④ できるようになったこと ===== -->
+    <section class="card printable" id="step-4">
       <div class="step-head">
-        <span class="step-num">5</span>
+        <span class="step-num">4</span>
         <h2>できるようになったこと</h2>
       </div>
       <div class="skills">
@@ -243,7 +217,7 @@
       <button type="button" class="print no-print">PDF に保存（印刷 → PDF に保存）</button>
       <div class="check-row">
         <p class="done">チェックと記入をして，PDF に保存</p>
-        <label class="check"><input type="checkbox" data-step="5"><span class="check-off">確認したら押す</span><span class="check-on">✓ 確認済</span></label>
+        <label class="check"><input type="checkbox" data-step="4"><span class="check-off">確認したら押す</span><span class="check-on">✓ 確認済</span></label>
       </div>
     </section>
 
@@ -254,30 +228,12 @@
       <ul class="goal">
         <li>アプリを動かし，読み，直し，届けた</li>
         <li>園主の相談を，記録と基準にした</li>
-        <li>自分の得意の手がかり</li>
       </ul>
     </section>
 
   </main>
 
   <script>
-    // 第3〜10回の手応えメモを，このブラウザの保存から集めて表に並べる
-    const LESSONS = ["03", "04", "05", "06", "07", "08", "09", "10"];
-    const FIELDS = ["memo-done", "memo-help", "memo-again"];
-    const rows = document.getElementById("memo-rows");
-    let found = 0;
-    for (const lesson of LESSONS) {
-      const values = FIELDS.map((field) => localStorage.getItem(`mentor-study-note-${lesson}-${field}`) || "");
-      if (values.every((value) => value === "")) continue;
-      found = found + 1;
-      const row = document.createElement("tr");
-      row.innerHTML = "<td></td><td></td><td></td><td></td>";
-      row.children[0].textContent = `第${Number(lesson)}回`;
-      values.forEach((value, i) => { row.children[i + 1].textContent = value; });
-      rows.appendChild(row);
-    }
-    document.getElementById("memo-empty").hidden = found > 0;
-
     // できるようになったことのチェックも保存する
     for (const box of document.querySelectorAll("[data-skill], .parts-check input")) {
       const key = `mentor-study-11-${box.dataset.skill || box.parentElement.textContent.trim()}`;
