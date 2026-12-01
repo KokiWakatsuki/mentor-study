@@ -153,8 +153,8 @@ let runCount = 0;
 // Python の実行場所を用意する（最初の実行のときだけ，数秒かかる）
 function getWorker() {
   if (worker === null) {
-    const base = document.querySelector('script[src$="lesson.js"]').src.replace("lesson.js", "");
-    worker = new Worker(`${base}judge-worker.js`);
+    const src = document.querySelector('script[src*="lesson.js"]').src;  // 版の印（?v=）が付いていても探せるように
+    worker = new Worker(new URL("judge-worker.js", src));
   }
   return worker;
 }
