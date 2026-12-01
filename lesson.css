@@ -621,3 +621,14 @@ textarea.note:focus { outline: none; border-color: var(--blue); }
 .ts2-who small { color: var(--gray); font-size: 12px; }
 #ts2-ub:checked ~ * .ts2-ps, #ts2-ps:checked ~ * .ts2-ub { display: none; }
 @media (max-width: 720px) { .ts2 { grid-template-columns: 1fr; } }
+
+/* ① VS Code をタスクバーにピン留め */
+.taskbar-pin { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 6px; margin: 8px 0 4px; padding: 12px 14px; border-radius: 10px; background: #DCE6F0; font-family: "Hiragino Sans", "Yu Gothic UI", sans-serif; font-size: 13px; }
+.tb-menu { display: flex; flex-direction: column; margin-left: 96px; padding: 4px; border-radius: 8px; background: var(--white); box-shadow: 0 2px 8px rgba(0,0,0,0.18); }
+.tb-menu-app { padding: 4px 10px; color: #555; font-size: 12px; border-bottom: 1px solid #E4E4E4; }
+.tb-menu-item { padding: 5px 10px; border-radius: 4px; }
+.tb-menu-item.on { outline: 2px solid var(--yellow); background: #FFF8B0; font-weight: bold; }
+.tb-bar { display: flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 8px; background: #F3F3F3; }
+.tb-ic { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 5px; color: #1E6FD9; font-size: 15px; }
+.tb-ic.vs { background: #0E78D4; color: var(--white); font-family: "Consolas", "Menlo", monospace; font-size: 11px; font-weight: bold; outline: 2px solid var(--yellow); outline-offset: 2px; }
+.keys { display: inline-block; padding: 0 8px; border: 1px solid #C9CFD6; border-bottom-width: 2px; border-radius: 5px; background: var(--white); font-family: "Consolas", "Menlo", monospace; font-size: 0.95em; white-space: nowrap; }

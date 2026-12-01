@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>第3回 低温の判定 | メンター勉強会</title>
-  <link rel="stylesheet" href="../style.css?v=20261201b">
-  <link rel="stylesheet" href="../lesson.css?v=20261201b">
-  <script src="../config.js?v=20261201b"></script>
-  <script src="../gate.js?v=20261201b" data-lesson="03"></script>
+  <link rel="stylesheet" href="../style.css?v=20261201c">
+  <link rel="stylesheet" href="../lesson.css?v=20261201c">
+  <script src="../config.js?v=20261201c"></script>
+  <script src="../gate.js?v=20261201c" data-lesson="03"></script>
 </head>
 <body data-lesson="03">
   <header class="topbar">
@@ -267,27 +267,36 @@ RECENT_COUNT = 60           # 棟の画面に表示する記録の件数
           <div class="vsc-editor"><span class="cl">ファイルの中身</span></div>
         </div>
         <div class="vsc-term">
-          <div class="vsc-term-bar"><span>ターミナル</span><span><span class="mark">＋</span> ∨ 🗑 ✕</span></div>
+          <div class="vsc-term-bar"><span>ターミナル</span><span>＋ ∨ 🗑 ✕</span></div>
           <div class="vsc-term-body">
 <pre class="out">名前@PC名:~/berry-watch$ python3 sensor.py
 1号棟：10.2℃，75.3% を送信</pre>
             <div class="vsc-tabs">A アプリ<br><span class="on">B センサー</span></div>
           </div>
         </div>
-        <div class="vsc-status">&gt;&lt; WSL: Ubuntu　　main</div>
+        <div class="vsc-status"><span class="mark">&gt;&lt; WSL: Ubuntu</span>　<span class="ts2-tag">開けたら，ここを確認</span></div>
       </div>
       <p class="caption">アプリ用に A，温度を送るプログラム用に B の，2つのターミナルを開く</p>
       <ol class="actions" style="--step: '1'">
         <li>
-          <p>Ubuntu で実行 → VS Code が開く</p>
-          <div class="cmd"><code data-tip="アプリのフォルダに移動し，VS Code で開く／開いたら Ubuntu の画面は閉じてよい">cd ~/berry-watch && code .</code><button class="copy">コピー</button></div>
+          <p>タスクバーの VS Code で開く → 左下に「WSL: Ubuntu」</p>
+          <div class="taskbar-pin">
+            <div class="tb-menu">
+              <span class="tb-menu-app">Visual Studio Code</span>
+              <span class="tb-menu-item on">タスク バーにピン留めする</span>
+              <span class="tb-menu-item">ウィンドウを閉じる</span>
+            </div>
+            <div class="tb-bar"><span class="tb-ic">⊞</span><span class="tb-ic">⌕</span><span class="tb-ic">📁</span><span class="tb-ic vs">&lt;/&gt;</span><span class="ts2-tag">右クリック</span></div>
+          </div>
+          <p class="hint">タスクバーにないときは，検索で開いてから，図のようにピン留め．次からはここで開ける</p>
         </li>
         <li>
-          <p>メニュー「ターミナル」→「新しいターミナル」（ターミナル A：アプリ）</p>
+          <p><span class="keys">Ctrl + Shift + @</span> でターミナルを開く（ターミナル A：アプリ）</p>
           <div class="cmd"><code data-tip="アプリを起動／Application startup complete. で完了">docker compose up</code><button class="copy">コピー</button></div>
+          <p class="hint">英字キーボードは Ctrl + Shift + `．メニュー「ターミナル」からも開ける</p>
         </li>
         <li>
-          <p>ターミナル右上の <b>＋</b>（ターミナル B：センサーの代わりに温度を送る）</p>
+          <p>もう一度 <span class="keys">Ctrl + Shift + @</span>（ターミナル B：センサーの代わりに温度を送る）</p>
           <div class="cmd"><code data-tip="センサーの代わりを起動">python3 sensor.py</code><button class="copy">コピー</button></div>
         </li>
         <li>
@@ -307,7 +316,8 @@ RECENT_COUNT = 60           # 棟の画面に表示する記録の件数
         <summary>うまくいかないとき</summary>
         <div class="detail-body">
           <p><b>No such file or directory</b><br>→ アプリが未取得．第2回の「アプリの取得」から</p>
-          <p><b>左下に「WSL: Ubuntu」が出ない</b><br>→ VS Code を閉じて，1-1 をもう一度</p>
+          <p><b>左下に「WSL: Ubuntu」が出ない</b><br>→ スタートで「Ubuntu」を開き，次を実行（第2回と同じ開き方）</p>
+          <div class="cmd"><code data-tip="アプリのフォルダに移動し，VS Code で開く／開いたら Ubuntu の画面は閉じてよい">cd ~/berry-watch &amp;&amp; code .</code><button class="copy">コピー</button></div>
           <p><b>permission denied</b>（docker）→ メンターと確認</p>
         </div>
       </details>
@@ -721,8 +731,8 @@ RECENT_COUNT = 60           # 棟の画面に表示する記録の件数
 
   </main>
 
-  <script src="../tip.js?v=20261201b"></script>
-  <script src="../page.js?v=20261201b"></script>
-  <script src="../lesson.js?v=20261201b"></script>
+  <script src="../tip.js?v=20261201c"></script>
+  <script src="../page.js?v=20261201c"></script>
+  <script src="../lesson.js?v=20261201c"></script>
 </body>
 </html>
