@@ -1,6 +1,7 @@
 // 第3回以降の講義資料の部品
 // ・予想（.predict）：選択肢を押すと，答えと説明を一度に表示
 // ・コードを追う（.trace）：1行ずつ進め，その時点の変数の値を表示
+// ・値を動かす（.slide-try）：つまみで箱の中身を変え，判定とアプリの札を一緒に切り替える
 // ・差分（pre.diff）：+ の行を緑，- の行を赤で表示
 // ・練習問題（.judge）：ページ内で Python を実行し，○×を判定
 // ・書く欄（textarea.note）：入力をブラウザに保存（次に開いたときも残る）
@@ -58,6 +59,7 @@ function setupTrace(box) {
   const lines = [...box.querySelectorAll(".trace-code .line")];
   const varsArea = box.querySelector(".trace-vars");
   const noteText = box.querySelector(".trace-note");
+  const screen = box.querySelector(".trace-screen");   // 画面に出たもの（ない回もある）
   const countText = box.querySelector(".trace-count");
   const prevButton = box.querySelector(".trace-prev");
   const nextButton = box.querySelector(".trace-next");
@@ -81,6 +83,9 @@ function setupTrace(box) {
       varsArea.appendChild(row);
     }
     noteText.textContent = step.note;
+    if (screen) {
+      screen.textContent = step.out || "";
+    }
     countText.textContent = `${index + 1} / ${steps.length}`;
     prevButton.disabled = index === 0;
     nextButton.disabled = index === steps.length - 1;
@@ -89,6 +94,31 @@ function setupTrace(box) {
   prevButton.addEventListener("click", () => { index = index - 1; show(); });
   nextButton.addEventListener("click", () => { index = index + 1; show(); });
   restartButton.addEventListener("click", () => { index = 0; show(); });
+  show();
+}
+
+
+// ============================================================
+// 値を動かす
+// ============================================================
+
+// つまみを動かすと，箱の中身（data-val）・判定（data-cmp）・棟のカード（.hc）を一緒に変える
+function setupSlideTry(box) {
+  const input = box.querySelector("input[type=range]");
+  const limit = parseFloat(box.dataset.limit);
+
+  function show() {
+    const temperature = parseFloat(input.value);
+    const cold = temperature < limit;
+    box.querySelectorAll("[data-val]").forEach((element) => { element.textContent = temperature.toFixed(1); });
+    box.querySelectorAll("[data-cmp]").forEach((element) => { element.textContent = cold ? "True" : "False"; });
+    for (const card of box.querySelectorAll(".hc")) {
+      card.classList.toggle("is-cold", cold);
+      card.querySelector(".hc-badge").textContent = cold ? "低温" : "正常";
+    }
+  }
+
+  input.addEventListener("input", show);
   show();
 }
 
@@ -306,6 +336,7 @@ fillTeam();
 
 document.querySelectorAll(".predict").forEach(setupPredict);
 document.querySelectorAll(".trace").forEach(setupTrace);
+document.querySelectorAll(".slide-try").forEach(setupSlideTry);
 document.querySelectorAll("pre.diff").forEach(colorDiff);
 document.querySelectorAll(".judge").forEach(setupJudge);
 document.querySelectorAll("textarea.note").forEach(setupNote);

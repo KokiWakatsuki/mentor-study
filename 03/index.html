@@ -34,7 +34,7 @@
         <div class="progress-dots"><button class="dot" data-step="5">5</button></div>
       </div>
       <div class="progress-group"><span>書く</span>
-        <div class="progress-dots"><button class="dot" data-step="6">6</button><button class="dot" data-step="7">7</button></div>
+        <div class="progress-dots"><button class="dot" data-step="6">6</button></div>
       </div>
     </div>
     <div class="progress-count" id="progress-count"></div>
@@ -199,8 +199,87 @@
     <section class="card" id="step-2">
       <div class="step-head">
         <span class="step-num">2</span>
-        <h2>変数＝名札付きの箱</h2>
+        <h2>変数＝変わる値に付けた名前</h2>
       </div>
+
+      <p class="lead">温度は1分ごとに変わる</p>
+      <div class="hc-pair">
+        <div class="hc is-cold">
+          <img src="https://raw.githubusercontent.com/KokiWakatsuki/berry-watch/main/static/images/strawberry.jpg" alt="">
+          <div class="hc-body">
+            <div class="hc-head"><span>1号棟</span><span class="hc-badge">低温</span></div>
+            <div class="hc-temp">7.5℃</div>
+            <div class="hc-time">測定：21:00</div>
+          </div>
+        </div>
+        <div class="hc">
+          <img src="https://raw.githubusercontent.com/KokiWakatsuki/berry-watch/main/static/images/strawberry.jpg" alt="">
+          <div class="hc-body">
+            <div class="hc-head"><span>1号棟</span><span class="hc-badge">正常</span></div>
+            <div class="hc-temp">9.0℃</div>
+            <div class="hc-time">測定：21:01</div>
+          </div>
+        </div>
+      </div>
+      <p class="hint">赤い札の決まりは1つだけ：「今の温度」が 8.0 より小さい</p>
+
+      <p class="lead">変わる値に，名前を付けておく</p>
+      <div class="bridge">
+        <div>
+          <h4>中学の数学</h4>
+          <p>x に 3 を代入</p>
+          <p><code>x + 1</code> → <span class="ans">4</span></p>
+        </div>
+        <div>
+          <h4>Python</h4>
+          <p><code>temperature = 7.5</code></p>
+          <p><code>temperature &lt; 8.0</code> → <span class="ans">True</span>（はい）</p>
+        </div>
+      </div>
+      <p class="hint">temperature＝「今の温度」に付けた名前．この名前を変数という．<code>&lt;</code> は「左は右より小さい？」</p>
+
+      <p class="lead">温度を動かしてみる</p>
+      <div class="slide-try" data-limit="8.0">
+        <label>今の温度 <input type="range" min="5" max="12" step="0.5" value="7.5" aria-label="今の温度"></label>
+        <div class="slide-try-body">
+<div class="code"><span class="line is-mark">temperature = <b data-val>7.5</b></span><span class="line">temperature &lt; 8.0    <span class="c">→</span> <span class="ans" data-cmp>True</span></span></div>
+          <div class="hc">
+            <div class="hc-body">
+              <div class="hc-head"><span>1号棟</span><span class="hc-badge">低温</span></div>
+              <div class="hc-temp"><span data-val>7.5</span>℃</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="hint">決まりの行は1つのまま．名前の中身だけが入れ替わる</p>
+
+      <p class="lead">プログラムは，上から1行ずつ実行される</p>
+      <div class="trace">
+        <div class="trace-body">
+          <div class="code trace-code"><span class="line">temperature = 7.5</span><span class="line">print(temperature)</span><span class="line">print(temperature &lt; 8.0)</span></div>
+          <div class="trace-side">
+            <h4>名前と中身</h4>
+            <div class="trace-vars"></div>
+            <h4>画面に出たもの</h4>
+            <pre class="trace-screen"></pre>
+          </div>
+        </div>
+        <p class="trace-note"></p>
+        <div class="trace-nav">
+          <button type="button" class="trace-prev">前へ</button>
+          <button type="button" class="trace-next">次へ</button>
+          <button type="button" class="trace-restart">⟲ 最初から</button>
+          <span class="trace-count"></span>
+        </div>
+        <script type="application/json" class="trace-steps">[
+          {"line": 0, "vars": {}, "note": "「次へ」で，1行目から順に実行"},
+          {"line": 1, "vars": {"temperature": "7.5"}, "changed": ["temperature"], "note": "= は「右を左に入れる」．7.5 を temperature に入れる"},
+          {"line": 2, "vars": {"temperature": "7.5"}, "out": "7.5", "note": "print( ) は，かっこの中を画面に出す．名前なら，その中身"},
+          {"line": 3, "vars": {"temperature": "7.5"}, "out": "7.5\nTrue", "note": "判定の答え True も，print で画面に出せる"}
+        ]</script>
+      </div>
+
+      <p class="lead">名前を2つにすると</p>
       <div class="picture">
         <div class="overlay">
           <img src="../images/03/concept_variable.jpg" alt="名札の付いた2つの箱">
@@ -211,7 +290,7 @@
         </div>
       </div>
 <div class="code"><span class="line">limit = 8.0</span><span class="line">temperature = 7.5</span><span class="line">print(temperature &lt; limit)</span></div>
-      <p class="hint"><code>=</code> は「箱に入れる」．<code>&lt;</code> は「より小さい？」</p>
+      <p class="hint">基準の 8.0 にも limit（基準）という名前を付けた</p>
       <div class="predict">
         <p class="predict-q">画面に出るのは？</p>
         <div class="predict-options">
@@ -222,7 +301,7 @@
         <div class="predict-answer" hidden><b>True（はい）</b>　7.5 は 8.0 より小さい</div>
       </div>
       <div class="predict">
-        <p class="predict-q">temperature の箱を 8.0 にしたら？</p>
+        <p class="predict-q">temperature の中身を 8.0 にしたら？</p>
         <div class="predict-options">
           <button type="button">True</button>
           <button type="button" data-right>False</button>
@@ -250,7 +329,8 @@
         </div>
       </div>
 <div class="code"><span class="line"><span class="k">if</span> temperature &lt; limit:</span><span class="line">    print(<span class="s">"低温"</span>)</span><span class="line"><span class="k">else</span>:</span><span class="line">    print(<span class="s">"正常"</span>)</span></div>
-      <p class="hint">字下げした行が，その道の中身</p>
+      <p class="hint"><code>if 〜:</code>＝もし〜なら，<code>else:</code>＝そうでなければ．字下げ（行頭の空白4つ）した行が，その道の中身</p>
+      <p class="hint"><code>" "</code> で囲んだ文字は，名前ではなく，その文字のまま画面に出る</p>
       <div class="predict">
         <p class="predict-q">temperature が 8.0 なら？</p>
         <div class="predict-options">
@@ -283,7 +363,8 @@
       <p><code>app.py</code> の上の「設定」と，Ctrl + F →「is_cold」</p>
 <span class="code-file">app.py</span>
 <div class="code"><span class="line is-mark">COLD_LIMIT = 8.0            <span class="c"># 低温の基準（℃）</span></span><span class="line is-dim">…</span><span class="line is-mark">        <span class="s">"is_cold"</span>: latest[<span class="s">"temperature"</span>] &lt; COLD_LIMIT,</span></div>
-      <p class="hint">limit の箱の正体が COLD_LIMIT．判定の答えに is_cold という名前を付けて，画面へ</p>
+      <p class="hint"><code>#</code> から右はメモ（実行されない）</p>
+      <p class="hint">limit の正体が COLD_LIMIT．判定の答えに is_cold という名前を付けて，画面へ</p>
       <div class="predict">
         <p class="predict-q">COLD_LIMIT を 30.0 にしたら，一覧は？</p>
         <div class="predict-options">
@@ -333,6 +414,7 @@
         <h2>判定を書く</h2>
       </div>
       <p class="hint">このページで実行（インストールなし）．Tab で字下げ → ▶ で判定 → × は出力を見比べる</p>
+      <p class="hint">1行目は用意済み．判定に使う温度（例：7.5）が temperature の箱に入る．2行目から書く</p>
 
       <h3>問1　低温の判定</h3>
       <p>8.0 未満なら <code>低温</code>，それ以外は <code>正常</code></p>
@@ -397,31 +479,12 @@
       </div>
     </section>
 
-    <!-- ===== ⑦ 手応えメモ ===== -->
-    <section class="card" id="step-7">
-      <div class="step-head">
-        <span class="step-num">7</span>
-        <h2>手応えメモ</h2>
-      </div>
-      <p class="hint">このブラウザに保存．第11回で並べる</p>
-      <label class="note-label" for="memo-done">自分でできた所</label>
-      <textarea class="note" data-id="memo-done" id="memo-done"></textarea>
-      <label class="note-label" for="memo-help">手伝ってもらった所</label>
-      <textarea class="note" data-id="memo-help" id="memo-help"></textarea>
-      <label class="note-label" for="memo-again">もう一度・もっと知りたい所</label>
-      <textarea class="note" data-id="memo-again" id="memo-again"></textarea>
-      <div class="check-row">
-        <p class="done">3つとも記入</p>
-        <label class="check"><input type="checkbox" data-step="7"><span class="check-off">確認したら押す</span><span class="check-on">✓ 確認済</span></label>
-      </div>
-    </section>
-
     <section class="card finish" id="finish" hidden>
       <img src="https://raw.githubusercontent.com/KokiWakatsuki/berry-watch/main/static/images/farm.jpg" alt="">
       <span class="stamp">第3回 完了</span>
       <h2>赤い札の仕組みが分かった</h2>
       <ul class="goal">
-        <li>変数＝名札付きの箱</li>
+        <li>変数＝変わる値に付けた名前</li>
         <li>if＝分かれ道</li>
         <li>基準を1つ変えると，全部が変わる</li>
       </ul>
