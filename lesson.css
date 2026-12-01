@@ -632,3 +632,21 @@ textarea.note:focus { outline: none; border-color: var(--blue); }
 .tb-ic { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 5px; color: #1E6FD9; font-size: 15px; }
 .tb-ic.vs { background: #0E78D4; color: var(--white); font-family: "Consolas", "Menlo", monospace; font-size: 11px; font-weight: bold; outline: 2px solid var(--yellow); outline-offset: 2px; }
 .keys { display: inline-block; padding: 0 8px; border: 1px solid #C9CFD6; border-bottom-width: 2px; border-radius: 5px; background: var(--white); font-family: "Consolas", "Menlo", monospace; font-size: 0.95em; white-space: nowrap; }
+
+/* ④ 小文字（変数）と大文字（定数） */
+.case2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 10px 0 4px; }
+.case2-col { padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--white); }
+.case2-col.const { border-color: var(--green); background: var(--green-light); }
+.case2-tag { display: inline-block; padding: 0 10px; border-radius: 999px; background: #1E2A32; color: var(--white); font-size: 12px; font-weight: bold; }
+.case2-col.const .case2-tag { background: var(--green); }
+.case2-col .code { margin: 8px 0; }
+.case2-col p { margin: 0; }
+.case2-col small { display: block; margin-top: 2px; color: var(--sub, #5A6670); }
+@media (max-width: 720px) { .case2 { grid-template-columns: 1fr; } }
+
+/* ④ app.py の1行を③の形と並べる */
+.rd { display: grid; grid-template-columns: auto auto auto auto auto; justify-content: start; gap: 6px 10px; align-items: center; margin: 10px 0 4px; padding: 14px 16px; border-radius: 10px; background: #1E2A32; color: #E6EDF0; }
+.rd code { font-family: "Consolas", "Menlo", monospace; font-size: 15px; color: #E6EDF0; background: none; padding: 0; }
+.rd code.rd-new { padding: 1px 6px; border-radius: 4px; background: rgba(255, 241, 0, 0.18); box-shadow: inset 0 -2px 0 #FFF100; }
+.rd-row { color: #9FB2AA; font-size: 12px; font-weight: bold; }
+.rd small { color: #B8C7C0; font-size: 12px; }

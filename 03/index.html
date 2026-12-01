@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>第3回 低温の判定 | メンター勉強会</title>
-  <link rel="stylesheet" href="../style.css?v=20261201c">
-  <link rel="stylesheet" href="../lesson.css?v=20261201c">
-  <script src="../config.js?v=20261201c"></script>
-  <script src="../gate.js?v=20261201c" data-lesson="03"></script>
+  <link rel="stylesheet" href="../style.css?v=20261201f">
+  <link rel="stylesheet" href="../lesson.css?v=20261201f">
+  <script src="../config.js?v=20261201f"></script>
+  <script src="../gate.js?v=20261201f" data-lesson="03"></script>
 </head>
 <body data-lesson="03">
   <header class="topbar">
@@ -465,15 +465,15 @@ RECENT_COUNT = 60           # 棟の画面に表示する記録の件数
           <span class="on-pic label" style="left:81%; top:59%;">False → 正常</span>
         </div>
       </div>
-<div class="code"><span class="line"><span class="k">if</span> temperature &lt; limit:</span><span class="line">    print(<span class="s">"低温"</span>)</span><span class="line"><span class="k">else</span>:</span><span class="line">    print(<span class="s">"正常"</span>)</span></div>
+<div class="code"><span class="line">limit = 8.0</span><span class="line">temperature = 7.5</span><span class="line"> </span><span class="line"><span class="k">if</span> temperature &lt; limit:</span><span class="line">    print(<span class="s">"低温"</span>)</span><span class="line"><span class="k">else</span>:</span><span class="line">    print(<span class="s">"正常"</span>)</span></div>
       <div class="terms">
-        <div class="term-row"><code>if 条件:</code><span>条件が True なら，その下の字下げした行を実行</span></div>
-        <div class="term-row"><code>else:</code><span>条件が False なら，その下の字下げした行を実行</span></div>
-        <div class="term-row"><code>行頭の空白4つ</code><span>その道で実行する行</span></div>
+        <div class="term-row"><code>if 条件:</code><span>条件が True なら，その下のインデントした行を実行</span></div>
+        <div class="term-row"><code>else:</code><span>条件が False なら，その下のインデントした行を実行</span></div>
+        <div class="term-row"><code>行頭の空白4つ</code><span>インデント（字下げ）．その道で実行する行の印</span></div>
         <div class="term-row"><code>print("低温")</code><span>「低温」と表示（" " の中は文字そのもの）</span></div>
       </div>
       <div class="predict">
-        <p class="predict-q">temperature が 8.0 なら？</p>
+        <p class="predict-q">2行目を temperature = 8.0 にしたら？</p>
         <div class="predict-options">
           <button type="button">低温</button>
           <button type="button" data-right>正常</button>
@@ -508,13 +508,30 @@ RECENT_COUNT = 60           # 棟の画面に表示する記録の件数
       </div>
       <p><code>app.py</code> の上の「設定」と，Ctrl + F →「is_cold」</p>
 <span class="code-file">app.py</span>
-<div class="code"><span class="line is-mark">COLD_LIMIT = 8.0            <span class="c"># 低温の基準（℃）</span></span><span class="line is-dim">…</span><span class="line is-mark">        <span class="s">"is_cold"</span>: latest[<span class="s">"temperature"</span>] &lt; COLD_LIMIT,</span></div>
-      <div class="terms">
-        <div class="term-row"><code>COLD_LIMIT</code><span>低温の基準（②の limit）</span></div>
-        <div class="term-row"><code>latest["temperature"]</code><span>最新の温度（②の temperature）</span></div>
-        <div class="term-row"><code>is_cold</code><span>比べた答え（True なら赤い札）</span></div>
-        <div class="term-row"><code># から右</code><span>メモ（実行されない）</span></div>
+<div class="code"><span class="line is-mark">COLD_LIMIT = 8.0            <span class="c" data-tip="# から右はメモ．実行されない" data-tip-head="メモ（コメント）"># 低温の基準（℃）</span></span><span class="line is-dim">…</span><span class="line is-mark">        <span class="s">"is_cold"</span>: latest[<span class="s">"temperature"</span>] &lt; COLD_LIMIT,</span></div>
+      <p class="lead">③の形と並べると，同じ比べ方</p>
+      <div class="rd">
+        <span class="rd-row">③</span><span></span><code>temperature</code><code>&lt;</code><code>limit</code>
+        <span class="rd-row">app.py</span><code class="rd-new">"is_cold":</code><code class="rd-new">latest["temperature"]</code><code>&lt;</code><code>COLD_LIMIT</code>
+        <span class="rd-row"></span><small>答えの名札</small><small>最新の記録の温度</small><small>小さい？</small><small>低温の基準</small>
       </div>
+      <p class="hint">黄色の「:」「[ ]」は，記録をまとめる書き方（第5回）．今日は，③と同じ比べ方と分かればよい</p>
+      <p class="lead">同じ 8.0 なのに，なぜ大文字？</p>
+      <div class="case2">
+        <div class="case2-col">
+          <span class="case2-tag">小文字</span>
+          <div class="code"><span class="line">limit = 8.0</span></div>
+          <p><b>変数</b>：途中で値を入れ替えてよい</p>
+          <small>②③の練習．何度でも書き換える</small>
+        </div>
+        <div class="case2-col const">
+          <span class="case2-tag">大文字</span>
+          <div class="code"><span class="line">COLD_LIMIT = 8.0</span></div>
+          <p><b>定数</b>：アプリが動いている間は変えない</p>
+          <small>変えたいときは，app.py を直して保存（⑤）</small>
+        </div>
+      </div>
+      <p class="hint">大文字は Python の習慣で，読む人への「変えない」という合図．単語のつなぎは _</p>
       <div class="predict">
         <p class="predict-q">COLD_LIMIT を 10.0 にしたら，9.0℃ の棟の札は？</p>
         <div class="predict-options">
@@ -623,7 +640,7 @@ RECENT_COUNT = 60           # 棟の画面に表示する記録の件数
         <span class="step-num">6</span>
         <h2>判定を書く</h2>
       </div>
-      <p class="hint">このページで動く（インストールなし）．行のはじめで Tab を押すと字下げ．書けたら「実行して判定」</p>
+      <p class="hint">このページで動く（インストールなし）．行のはじめで Tab を押すとインデント．書けたら「実行して判定」</p>
       <p class="hint">1行目は用意済み．判定に使う温度（例：9.5）が temperature の箱に入る．2行目から書く</p>
 
       <h3>問1　10℃ で試した判定を，自分で書く</h3>
@@ -731,8 +748,8 @@ RECENT_COUNT = 60           # 棟の画面に表示する記録の件数
 
   </main>
 
-  <script src="../tip.js?v=20261201c"></script>
-  <script src="../page.js?v=20261201c"></script>
-  <script src="../lesson.js?v=20261201c"></script>
+  <script src="../tip.js?v=20261201f"></script>
+  <script src="../page.js?v=20261201f"></script>
+  <script src="../lesson.js?v=20261201f"></script>
 </body>
 </html>
