@@ -30,11 +30,14 @@
       <div class="progress-group"><span>読む</span>
         <div class="progress-dots"><button class="dot" data-step="2">2</button><button class="dot" data-step="3">3</button><button class="dot" data-step="4">4</button></div>
       </div>
-      <div class="progress-group"><span>変える</span>
+      <div class="progress-group"><span>試す</span>
         <div class="progress-dots"><button class="dot" data-step="5">5</button></div>
       </div>
       <div class="progress-group"><span>書く</span>
         <div class="progress-dots"><button class="dot" data-step="6">6</button></div>
+      </div>
+      <div class="progress-group"><span>読み直す</span>
+        <div class="progress-dots"><button class="dot" data-step="7">7</button></div>
       </div>
     </div>
     <div class="progress-count" id="progress-count"></div>
@@ -42,24 +45,11 @@
 
   <main class="page">
 
-    <!-- ===== 今日の問い ===== -->
-    <section class="card hook">
-      <div class="compare">
-        <figure><img src="../images/03/app_limit_8.jpg" alt="全棟が正常の一覧"><figcaption>いつもの一覧</figcaption></figure>
-        <figure><img src="../images/03/app_limit_30.jpg" alt="全棟が低温の一覧"><figcaption>全棟が「低温」</figcaption></figure>
-      </div>
-      <p class="hook-q">温度は同じ．なのに，全部赤い．<br>何を1つ変えた？</p>
-      <p class="hint">答えは ⑤ で</p>
-    </section>
-
-    <aside class="memo person">
-      <img src="../images/people/owner.jpg" alt="園主">
-      <div><b>園主｜ひだまり農園</b><p>赤い札が出たら，すぐハウスへ．<br>8℃ を切ると実が傷むからね．</p></div>
-    </aside>
-
-    <!-- ===== OS の関係（地図の前に） ===== -->
+    <!-- ===== 前回のおさらい：OS と PC の中の地図 ===== -->
     <section class="card">
+      <p class="recap">前回のおさらい</p>
       <h2>OS＝PC の土台</h2>
+      <p>前回入れた Ubuntu と WSL2 は，何だった？</p>
       <div class="picture">
         <div class="overlay wide">
           <img src="../images/03/concept_os.jpg" alt="3軒の違う家．中に家具">
@@ -69,6 +59,9 @@
         </div>
       </div>
       <p class="lead">家＝OS，家具＝アプリ．アプリは OS の上で動く</p>
+      <details>
+        <summary>参考：OS の家系図（現場で見る OS）</summary>
+        <div class="detail-body">
       <figure class="osfam">
         <div class="osfam-root">OS</div>
         <div class="osfam-row">
@@ -98,6 +91,8 @@
         </div>
         <figcaption>点線の枠：ターミナルのコマンドがほぼ同じ（Mac でも同じように使える）<br>オレンジ：この勉強会の Ubuntu．名前にマウスを合わせると用途</figcaption>
       </figure>
+        </div>
+      </details>
       <div class="predict">
         <p class="predict-q">インターネットのサーバーで，一番多い OS は？</p>
         <div class="predict-options"><button type="button">Windows</button><button type="button">macOS</button><button type="button" data-right>Linux</button></div>
@@ -111,32 +106,150 @@
         </div>
       </div>
       <p class="lead">WSL2＝Windows の家の中に，Linux の部屋を作る仕組み</p>
+      <p class="hint">正式名称は Windows Subsystem for Linux（WSL）．「2」は第2版</p>
       <p class="hint">家を建て替えずに，Ubuntu の部屋でアプリを動かせる</p>
+      <details>
+        <summary>前回の「管理者として実行」と sudo は？</summary>
+        <div class="detail-body">
+          <div class="shells">
+            <figure class="sh-win sh-uac"><div class="sh-bar">ユーザー アカウント制御</div><p>このアプリがデバイスに変更を加えることを許可しますか？</p><div class="sh-btns"><span class="yes">はい</span><span>いいえ</span></div><figcaption>Windows：管理者として実行</figcaption></figure>
+            <figure class="sh-win sh-bash"><div class="sh-bar">Ubuntu</div><pre>名前@PC名:~$ sudo apt update
+[sudo] password for 名前:</pre><figcaption>Ubuntu：命令の前に sudo</figcaption></figure>
+          </div>
+          <p class="lead">どちらも，ふだんより強い権限で操作する</p>
+          <p class="hint">ふだんは，うっかり大事な所を変えないよう，弱い権限で動いている</p>
+        </div>
+      </details>
     </section>
 
     <section class="card">
-      <h2>PC の中の地図</h2>
-      <p>アプリと道具は，どこにある？</p>
-      <div class="m2" data-hl="vscode folder docker browser">
-        <div class="m2-pc">
-          <span class="m2-name">自分の PC（Windows）</span>
-          <div class="m2-row"><span class="m2-item k-vscode">VS Code</span><span class="m2-item k-browser">ブラウザ</span></div>
-          <div class="m2-ub">
-            <span class="m2-name">Ubuntu（WSL2 で動く）</span>
-            <div class="m2-row">
-              <div class="m2-folder k-folder"><b>~/berry-watch</b><small>app.py・static/・sensor.py</small>
-                <div class="m2-row"><span class="m2-item k-db">data/house.db</span><span class="m2-item k-git">.git（履歴）</span></div>
-              </div>
-              <div class="m2-box k-docker"><b>docker の箱</b><small>サーバー（app.py）<br>← フォルダを共有</small></div>
-            </div>
-            <div class="m2-row"><span class="m2-item k-term">ターミナル</span><span class="m2-item k-sensor">センサーの代わり</span></div>
+      <p class="recap">前回のおさらい</p>
+      <h2>PC の中：どこで，何をする？</h2>
+      <p>前回入れた道具は，3つの仕事に分かれる：<span class="role fix">直す</span> <span class="role run">動かす</span> <span class="role see">確かめる</span></p>
+      <div class="w2">
+        <span class="w2-name win">自分の PC（Windows）</span>
+        <div class="w2-grid">
+          <div class="w2-tool" style="grid-row:1"><span class="role fix">直す</span><b>VS Code</b><small>エディタ</small></div>
+          <div class="w2-arrow" style="grid-row:1"><span>開いて直す →</span></div>
+          <div class="w2-tool" style="grid-row:2"><span class="role see">確かめる</span><b>ブラウザ</b><small>Chrome・Edge</small></div>
+          <div class="w2-arrow" style="grid-row:2"><span>⇄ 見る</span><small>localhost:8000</small></div>
+          <div class="w2-ub">
+            <span class="w2-name ub">Ubuntu の部屋（WSL2）</span>
+            <div class="w2-file"><b>~/berry-watch</b><small>app.py・sensor.py・data/house.db</small></div>
+            <div class="w2-run"><span class="role run">動かす</span><b>docker の箱</b><small>app.py を使って動くアプリ</small></div>
+            <div class="w2-run"><span class="role run">動かす</span><b>bash（シェル）</b><small>打った命令を読んで動かす</small></div>
           </div>
         </div>
-        <div class="m2-side">
-          <div class="m2-cloud k-github"><b>GitHub</b><span class="m2-item k-public">手本（公開）</span></div>
+      </div>
+      <p class="lead">見て操作する道具は Windows，アプリは Ubuntu の部屋</p>
+
+    </section>
+
+    <section class="card">
+      <p class="recap">前回のおさらい</p>
+      <h2>エディタ（VS Code）は，何を助ける？</h2>
+      <p>同じ app.py．<b>COLD_LIMIT</b> はどこ？</p>
+      <div class="ed-compare">
+        <figure class="ed ed-note">
+          <figcaption>メモ帳で開いた app.py</figcaption>
+          <pre>&quot;&quot;&quot;
+ベリーウォッチのサーバー．
+
+センサーから受信した温度・湿度を保存し，画面からの要求に応答する．
+&quot;&quot;&quot;
+
+import os
+import sqlite3
+from datetime import datetime
+
+from fastapi import FastAPI, HTTPException
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel, Field
+
+
+# ============================================================
+# 設定
+# ============================================================
+
+DB_PATH = &quot;data/house.db&quot;   # データベースのファイル
+SCHEMA_PATH = &quot;schema.sql&quot;  # テーブルの作り方
+COLD_LIMIT = 8.0            # 低温の基準（℃）．いちごの夜間の最低温度の目安
+RECENT_COUNT = 60           # 棟の画面に表示する記録の件数
+</pre>
+          <div class="ed-tags plain"><span class="ed-tag">行番号なし</span><span class="ed-tag">色なし</span><span class="ed-tag">目で探す</span></div>
+        </figure>
+        <figure class="ed ed-vsc">
+          <figcaption>VS Code で開いた app.py</figcaption>
+          <div class="ed-find">COLD_LIMIT<span>1 / 3</span></div>
+          <pre><span><span class="ln">17</span><span class="c"># ============================================================</span></span><span><span class="ln">18</span><span class="c"># 設定</span></span><span><span class="ln">19</span><span class="c"># ============================================================</span></span><span><span class="ln">20</span></span><span><span class="ln">21</span><span class="v">DB_PATH</span> = <span class="s">&quot;data/house.db&quot;</span>   <span class="c"># データベースのファイル</span></span><span><span class="ln">22</span><span class="v">SCHEMA_PATH</span> = <span class="s">&quot;schema.sql&quot;</span>  <span class="c"># テーブルの作り方</span></span><span class="hit"><span class="ln">23</span><span class="v"><mark>COLD_LIMIT</mark></span> = <span class="num">8.0</span>            <span class="c"># 低温の基準（℃）．いちごの夜間の最低温度の目安</span></span><span><span class="ln">24</span><span class="v">RECENT_COUNT</span> = <span class="num">60</span>           <span class="c"># 棟の画面に表示する記録の件数</span></span><span><span class="ln">25</span></span></pre>
+          <div class="ed-tags"><span class="ed-tag">行番号</span><span class="ed-tag">色分け</span><span class="ed-tag">検索 Ctrl + F</span></div>
+        </figure>
+      </div>
+      <p class="lead">エディタ＝ただの文字を，探して直しやすくする道具</p>
+
+    </section>
+
+    <section class="card">
+      <p class="recap">前回のおさらい</p>
+      <h2>ターミナルとシェル</h2>
+      <p>ふだんのブラウザと並べると</p>
+      <div class="ts2">
+        <input type="radio" name="ts2" id="ts2-ub" checked>
+        <input type="radio" name="ts2" id="ts2-ps">
+        <div class="ts2-head">ブラウザ</div>
+        <div class="ts2-head">ターミナル</div>
+        <div class="ts2-win br">
+          <div class="ts2-bar"><span class="ts2-nav">← → ⟳</span><span class="ts2-url">localhost:8000</span><span class="ts2-tag">打つ所</span></div>
+          <div class="ts2-body"><span class="ts2-cards"><span class="cold">1号棟 7.5℃</span><span>2号棟 9.0℃</span></span><span class="ts2-tag">結果</span></div>
+        </div>
+        <div class="ts2-win tm">
+          <div class="ts2-tabs"><label for="ts2-ub">Ubuntu</label><label for="ts2-ps">Windows PowerShell</label></div>
+          <div class="ts2-line"><span class="ts2-ub">名前@PC名:~$ echo こんにちは</span><span class="ts2-ps">PS C:\Users\名前&gt; echo こんにちは</span><span class="ts2-tag">打つ所</span></div>
+          <div class="ts2-line ts2-res"><span>こんにちは</span><span class="ts2-tag">結果</span></div>
+        </div>
+        <div class="ts2-arrow">↓ 渡す　↑ 結果を返す</div>
+        <div class="ts2-arrow">↓ 渡す　↑ 結果を返す</div>
+        <div class="ts2-who"><b>アプリ（サーバー）</b><small>Ubuntu の部屋で動く</small></div>
+        <div class="ts2-who"><b><span class="ts2-ub">bash（シェル）</span><span class="ts2-ps">PowerShell（シェル）</span></b><small class="ts2-ub">Ubuntu の部屋で動く</small><small class="ts2-ps">Windows で動く</small></div>
+      </div>
+      <p class="lead">ターミナル＝打って見る窓．シェル＝中で受けて，動かす係</p>
+      <p class="hint">「Windows PowerShell」のタブを押すと，窓はそのまま，係が bash から PowerShell に入れ替わる</p>
+    </section>
+
+    <!-- ===== 今日のチャット ===== -->
+    <h2 class="scene">今日の話：園主から相談が届いた</h2>
+    <div class="chats">
+      <div class="chat farm">
+        <div class="chat-head">農園とのチャット <small>ひだまり農園 × 開発チーム</small></div>
+        <div class="chat-body">
+          <div class="msg"><img src="../images/people/owner.jpg" alt=""><div><span class="msg-name">園主</span><p class="msg-text">うちでは，夜も 8℃ を下回らないようにしてるんだ．</p></div></div>
+          <div class="msg"><img src="../images/people/owner.jpg" alt=""><div><span class="msg-name">園主</span><p class="msg-text">でも今の赤い札だと，気づいてハウスを見に行くまでに，もっと下がってしまうことがあってね．</p></div></div>
+          <div class="msg"><img src="../images/people/owner.jpg" alt=""><div><span class="msg-name">園主</span><p class="msg-text">10℃ くらいで赤い札を出せないかな？</p></div></div>
         </div>
       </div>
-      <p class="m2-cap">VS Code で app.py を直して保存 → 箱の中のサーバーが読み直す → ブラウザで確認</p>
+      <div class="chat team">
+        <div class="chat-head">チーム内のチャット <small>開発チーム</small></div>
+        <div class="chat-body">
+          <div class="msg"><img src="../images/people/senpai.jpg" alt=""><div><span class="msg-name">先輩</span><p class="msg-text">園主さんから相談きてる．</p></div></div>
+          <div class="msg"><img src="../images/people/senpai.jpg" alt=""><div><span class="msg-name">先輩</span><p class="msg-text">基準は app.py の定数 <code>COLD_LIMIT</code>．<code>is_cold</code> は比較の結果の真偽値で，それで札が分岐してる．</p></div></div>
+          <div class="msg"><img src="../images/people/senpai.jpg" alt=""><div><span class="msg-name">先輩</span><p class="msg-text">返事の前に，まず自分たちの PC で 10 にして試そう．</p></div></div>
+        </div>
+      </div>
+    </div>
+    <p class="chat-note">先輩の言葉は，今は分からなくてよい．最後（⑦）にもう一度読む</p>
+
+    <!-- ===== 今日の問い ===== -->
+    <section class="card hook">
+      <div class="compare">
+        <figure><div class="hook-cards">
+          <div class="hc is-cold"><div class="hc-body"><div class="hc-head"><span>1号棟</span><span class="hc-badge">低温</span></div><div class="hc-temp">7.5℃</div></div></div>
+          <div class="hc"><div class="hc-body"><div class="hc-head"><span>2号棟</span><span class="hc-badge">正常</span></div><div class="hc-temp">9.0℃</div></div></div>
+        </div><figcaption>今：8℃ 未満の棟に赤い札</figcaption></figure>
+        <figure><div class="unknown">？</div><figcaption>変えたあと</figcaption></figure>
+      </div>
+      <p class="hook-q">基準を 10℃ に変えると，赤い札はどう変わる？</p>
+      <p class="hint">起動（①）→ 読み方（②③）→ app.py の基準を探す（④）→ 10 で試して，園主に返す（⑤）</p>
     </section>
 
     <!-- ===== ① 起動 ===== -->
@@ -158,29 +271,38 @@
           <div class="vsc-term-body">
 <pre class="out">名前@PC名:~/berry-watch$ python3 sensor.py
 1号棟：10.2℃，75.3% を送信</pre>
-            <div class="vsc-tabs">bash<br><span class="on">bash</span></div>
+            <div class="vsc-tabs">A アプリ<br><span class="on">B センサー</span></div>
           </div>
         </div>
         <div class="vsc-status">&gt;&lt; WSL: Ubuntu　　main</div>
       </div>
-      <p class="caption">今回から，サーバーもセンサーも VS Code の下のターミナルで</p>
+      <p class="caption">アプリ用に A，温度を送るプログラム用に B の，2つのターミナルを開く</p>
       <ol class="actions" style="--step: '1'">
         <li>
           <p>Ubuntu で実行 → VS Code が開く</p>
           <div class="cmd"><code data-tip="アプリのフォルダに移動し，VS Code で開く／開いたら Ubuntu の画面は閉じてよい">cd ~/berry-watch && code .</code><button class="copy">コピー</button></div>
         </li>
         <li>
-          <p>メニュー「ターミナル」→「新しいターミナル」（1つ目＝サーバー）</p>
+          <p>メニュー「ターミナル」→「新しいターミナル」（ターミナル A：アプリ）</p>
           <div class="cmd"><code data-tip="アプリを起動／Application startup complete. で完了">docker compose up</code><button class="copy">コピー</button></div>
         </li>
         <li>
-          <p>ターミナル右上の <b>＋</b>（2つ目＝センサー）</p>
+          <p>ターミナル右上の <b>＋</b>（ターミナル B：センサーの代わりに温度を送る）</p>
           <div class="cmd"><code data-tip="センサーの代わりを起動">python3 sensor.py</code><button class="copy">コピー</button></div>
         </li>
         <li>
           <p>ブラウザで <a href="http://localhost:8000" target="_blank">localhost:8000</a></p>
         </li>
       </ol>
+      <p class="lead">一覧が出るまでに起きていること</p>
+      <div class="flow tight">
+        <div class="flow-box"><small>ブラウザ（頼む側）</small><b>「温度を見せて」</b></div>
+        <span class="flow-arrow">→</span>
+        <div class="flow-box"><small>アプリ（答える側）</small><b>温度の記録を読む</b></div>
+        <span class="flow-arrow">→</span>
+        <div class="flow-box"><small>ブラウザに表示</small><b>8棟の温度と札</b></div>
+      </div>
+      <p class="hint">答える側＝サーバー，頼む側＝クライアント．localhost:8000＝自分の PC で動くアプリのアドレス</p>
       <details>
         <summary>うまくいかないとき</summary>
         <div class="detail-body">
@@ -194,6 +316,11 @@
         <label class="check"><input type="checkbox" data-step="1"><span class="check-off">確認したら押す</span><span class="check-on">✓ 確認済</span></label>
       </div>
     </section>
+
+    <aside class="memo person">
+      <img src="../images/people/senpai.jpg" alt="">
+      <div><b>先輩</b><p>app.py を読む前に，プログラムの読み方を2つだけ．<br>変数と if．</p></div>
+    </aside>
 
     <!-- ===== ② 変数 ===== -->
     <section class="card" id="step-2">
@@ -234,9 +361,10 @@
           <h4>Python</h4>
           <p><code>temperature = 7.5</code></p>
           <p><code>temperature &lt; 8.0</code> → <span class="ans">True</span>（はい）</p>
+          <p class="hint"><code>&lt;</code> は「左は右より小さい？」</p>
         </div>
       </div>
-      <p class="hint">temperature＝「今の温度」に付けた名前．この名前を変数という．<code>&lt;</code> は「左は右より小さい？」</p>
+      <p class="hint">temperature＝「今の温度」に付けた名前．これを変数という</p>
 
       <p class="lead">温度を動かしてみる</p>
       <div class="slide-try" data-limit="8.0">
@@ -279,7 +407,7 @@
         ]</script>
       </div>
 
-      <p class="lead">名前を2つにすると</p>
+      <p class="lead">基準にも名前を付ける</p>
       <div class="picture">
         <div class="overlay">
           <img src="../images/03/concept_variable.jpg" alt="名札の付いた2つの箱">
@@ -290,7 +418,6 @@
         </div>
       </div>
 <div class="code"><span class="line">limit = 8.0</span><span class="line">temperature = 7.5</span><span class="line">print(temperature &lt; limit)</span></div>
-      <p class="hint">基準の 8.0 にも limit（基準）という名前を付けた</p>
       <div class="predict">
         <p class="predict-q">画面に出るのは？</p>
         <div class="predict-options">
@@ -329,8 +456,12 @@
         </div>
       </div>
 <div class="code"><span class="line"><span class="k">if</span> temperature &lt; limit:</span><span class="line">    print(<span class="s">"低温"</span>)</span><span class="line"><span class="k">else</span>:</span><span class="line">    print(<span class="s">"正常"</span>)</span></div>
-      <p class="hint"><code>if 〜:</code>＝もし〜なら，<code>else:</code>＝そうでなければ．字下げ（行頭の空白4つ）した行が，その道の中身</p>
-      <p class="hint"><code>" "</code> で囲んだ文字は，名前ではなく，その文字のまま画面に出る</p>
+      <div class="terms">
+        <div class="term-row"><code>if 条件:</code><span>条件が True なら，その下の字下げした行を実行</span></div>
+        <div class="term-row"><code>else:</code><span>条件が False なら，その下の字下げした行を実行</span></div>
+        <div class="term-row"><code>行頭の空白4つ</code><span>その道で実行する行</span></div>
+        <div class="term-row"><code>print("低温")</code><span>「低温」と表示（" " の中は文字そのもの）</span></div>
+      </div>
       <div class="predict">
         <p class="predict-q">temperature が 8.0 なら？</p>
         <div class="predict-options">
@@ -345,6 +476,11 @@
         <label class="check"><input type="checkbox" data-step="3"><span class="check-off">確認したら押す</span><span class="check-on">✓ 確認済</span></label>
       </div>
     </section>
+
+    <aside class="memo person">
+      <img src="../images/people/senpai.jpg" alt="">
+      <div><b>先輩</b><p>読み方が分かったら，app.py の中の基準を探しに行こう．</p></div>
+    </aside>
 
     <!-- ===== ④ アプリの中 ===== -->
     <section class="card" id="step-4">
@@ -363,16 +499,19 @@
       <p><code>app.py</code> の上の「設定」と，Ctrl + F →「is_cold」</p>
 <span class="code-file">app.py</span>
 <div class="code"><span class="line is-mark">COLD_LIMIT = 8.0            <span class="c"># 低温の基準（℃）</span></span><span class="line is-dim">…</span><span class="line is-mark">        <span class="s">"is_cold"</span>: latest[<span class="s">"temperature"</span>] &lt; COLD_LIMIT,</span></div>
-      <p class="hint"><code>#</code> から右はメモ（実行されない）</p>
-      <p class="hint">limit の正体が COLD_LIMIT．判定の答えに is_cold という名前を付けて，画面へ</p>
+      <div class="terms">
+        <div class="term-row"><code>COLD_LIMIT</code><span>低温の基準（②の limit）</span></div>
+        <div class="term-row"><code>latest["temperature"]</code><span>最新の温度（②の temperature）</span></div>
+        <div class="term-row"><code>is_cold</code><span>比べた答え（True なら赤い札）</span></div>
+        <div class="term-row"><code># から右</code><span>メモ（実行されない）</span></div>
+      </div>
       <div class="predict">
-        <p class="predict-q">COLD_LIMIT を 30.0 にしたら，一覧は？</p>
+        <p class="predict-q">COLD_LIMIT を 10.0 にしたら，9.0℃ の棟の札は？</p>
         <div class="predict-options">
-          <button type="button">変わらない</button>
-          <button type="button" data-right>全棟が低温</button>
-          <button type="button">全棟が記録なし</button>
+          <button type="button">正常のまま</button>
+          <button type="button" data-right>低温（赤い札）</button>
         </div>
-        <div class="predict-answer" hidden><b>全棟が低温</b>　最初の問いの答え．次で確かめる</div>
+        <div class="predict-answer" hidden><b>低温（赤い札）</b>　9.0 &lt; 10.0 は True．8℃ 以上 10℃ 未満の棟が，新しく赤くなる．⑤で確かめる</div>
       </div>
       <div class="check-row">
         <p class="done">黄色の2行を発見</p>
@@ -380,32 +519,93 @@
       </div>
     </section>
 
-    <!-- ===== ⑤ 変えて戻す ===== -->
+    <!-- ===== ⑤ 10 で試して戻す ===== -->
     <section class="card" id="step-5">
       <div class="step-head">
         <span class="step-num">5</span>
-        <h2>30 に変えて，元に戻す</h2>
+        <h2>10 で試して，園主に返す</h2>
         <span class="where vs">VS Code</span>
       </div>
       <ol class="actions" style="--step: '5'">
-        <li><p><code>8.0</code> → <code>30.0</code> → Ctrl + S（保存）</p></li>
-        <li><p>ブラウザの「更新」→ 最初の右の画面に</p></li>
         <li>
-          <p>左端の上から3つ目 <span data-tip="枝分かれした線のアイコン／Ctrl + Shift + G でも開く" data-tip-head="場所｜ソース管理">ソース管理</span> → <code>app.py</code></p>
-          <p class="hint">変えた行が赤と緑で並ぶ</p>
+          <p>ターミナル B で Ctrl + C</p>
+          <p class="hint">温度が止まる．変えた結果を，同じ温度で見比べるため</p>
         </li>
         <li>
-          <p><code>app.py</code> にマウス → <span data-tip="矢印が左に回るアイコン／最後に記録した状態に戻す" data-tip-head="場所｜変更を破棄">↶</span> →「破棄」→「更新」</p>
-          <p class="hint">8.0 に戻り，いつもの一覧に</p>
+          <p>ブラウザで一覧を見て，<b>8℃ 以上 10℃ 未満</b>の棟をメモ</p>
+        </li>
+        <li><p>app.py の <code>COLD_LIMIT = 8.0</code> を <code>10.0</code> に変え，Ctrl + S（保存）</p></li>
+      </ol>
+      <div class="predict">
+        <p class="predict-q">保存しただけで，一覧の札は変わる？</p>
+        <div class="predict-options">
+          <button type="button">変わる</button>
+          <button type="button" data-right>変わらない</button>
+        </div>
+        <div class="predict-answer" hidden><b>変わらない</b>　一覧の「更新」ボタンを押すと，新しい札になる</div>
+      </div>
+      <p class="hint">ターミナル A に Reloading... と出たら，アプリが読み直した合図</p>
+      <ol class="actions" style="--step: '5'; counter-reset: action 3">
+        <li>
+          <p>一覧の画面の「更新」ボタン → メモした棟が赤い札に</p>
+          <p class="hint">メモした棟がなければ，赤い札は増えない．それで正しい</p>
         </li>
       </ol>
-      <label class="note-label" for="explain">基準を変えると，園主には何が起きる？（1行）</label>
-      <textarea class="note" data-id="explain" id="explain" placeholder="例：〇℃ で赤くなるので，……"></textarea>
+      <p class="lead">試した結果を，園主に返す</p>
+      <div class="predict">
+        <p class="predict-q">園主に伝わる返事は，どちら？</p>
+        <div class="predict-options predict-long">
+          <button type="button">ア　定数 COLD_LIMIT を 10.0 に変更できます．</button>
+          <button type="button" data-right>イ　10℃ 未満で赤い札を出すように変えられます．</button>
+        </div>
+        <div class="predict-answer" hidden><b>イ</b>　「定数」「COLD_LIMIT」は園主に通じない．園主が知りたいのは「何℃ で赤い札が出るか」</div>
+      </div>
+      <p class="hint">イを園主に送ると</p>
+      <div class="chats">
+        <div class="chat farm">
+          <div class="chat-head">農園とのチャット <small>ひだまり農園 × 開発チーム</small></div>
+          <div class="chat-body">
+            <div class="msg"><img src="../images/people/owner.jpg" alt=""><div><span class="msg-name">園主</span><p class="msg-text">それでお願い．いつから使える？</p></div></div>
+            <div class="msg me"><span class="avatar-me">自分</span><div><span class="msg-name">自分</span><p class="msg-text">使い始める日は，確かめてからご連絡します．</p></div></div>
+          </div>
+        </div>
+        <div class="chat team">
+          <div class="chat-head">チーム内のチャット <small>開発チーム</small></div>
+          <div class="chat-body">
+            <div class="msg"><img src="../images/people/senpai.jpg" alt=""><div><span class="msg-name">先輩</span><p class="msg-text">園主さんの画面に出すには，確かめてから届ける手順がある．</p></div></div>
+            <div class="msg"><img src="../images/people/senpai.jpg" alt=""><div><span class="msg-name">先輩</span><p class="msg-text">今日は，自分の PC で試すところまで．</p></div></div>
+            <div class="msg"><img src="../images/people/senpai.jpg" alt=""><div><span class="msg-name">先輩</span><p class="msg-text">手元は元に戻しておこう．</p></div></div>
+          </div>
+        </div>
+      </div>
+      <p class="lead">試した変更を取り消し，基準を 8℃ に戻す</p>
+      <div class="sc-mock" aria-hidden="true">
+        <div class="sc-icons"><span>▤</span><span>⌕</span><span class="on">⑂</span><span>▷</span><span>⊞</span></div>
+        <div class="sc-panel">
+          <div class="sc-title">ソース管理</div>
+          <div class="sc-group">変更 <span class="sc-n">1</span></div>
+          <div class="sc-file"><span>app.py</span><span class="sc-acts"><span class="on">↶</span><span>＋</span></span><span class="sc-m">M</span></div>
+        </div>
+        <div class="sc-note"><span>① 3つ目の印</span><span>② ↶ を押す</span></div>
+      </div>
+      <ol class="actions" style="--step: '5'; counter-reset: action 4">
+        <li><p>左端の上から3つ目（枝分かれの印）→ ソース管理が開く</p></li>
+        <li><p><code>app.py</code> の右に出る ↶（変更を破棄）→ 確認の画面で「破棄」</p></li>
+        <li>
+          <p>一覧の「更新」ボタン</p>
+          <p class="hint">8℃ 未満の棟だけが赤い札．いつもの一覧に戻った</p>
+        </li>
+      </ol>
       <div class="check-row">
-        <p class="done">全部赤 → 元に戻った</p>
+        <p class="done">10 で試した → 園主に返した → 8℃ に戻した</p>
         <label class="check"><input type="checkbox" data-step="5"><span class="check-off">確認したら押す</span><span class="check-on">✓ 確認済</span></label>
       </div>
     </section>
+
+    <aside class="memo person">
+      <img src="../images/people/senpai.jpg" alt="">
+      <div><b>先輩</b><p>園主さんの画面に届けるときは，この判定を入れることになる．<br>練習で，自分で書いてみよう．</p></div>
+    </aside>
 
     <!-- ===== ⑥ 練習 ===== -->
     <section class="card practice" id="step-6">
@@ -413,69 +613,92 @@
         <span class="step-num">6</span>
         <h2>判定を書く</h2>
       </div>
-      <p class="hint">このページで実行（インストールなし）．Tab で字下げ → ▶ で判定 → × は出力を見比べる</p>
-      <p class="hint">1行目は用意済み．判定に使う温度（例：7.5）が temperature の箱に入る．2行目から書く</p>
+      <p class="hint">このページで動く（インストールなし）．行のはじめで Tab を押すと字下げ．書けたら「実行して判定」</p>
+      <p class="hint">1行目は用意済み．判定に使う温度（例：9.5）が temperature の箱に入る．2行目から書く</p>
 
-      <h3>問1　低温の判定</h3>
-      <p>8.0 未満なら <code>低温</code>，それ以外は <code>正常</code></p>
+      <h3>問1　10℃ で試した判定を，自分で書く</h3>
+      <p>10.0 未満なら <code>低温</code>，それ以外は <code>正常</code></p>
       <div class="io">
-        <div><b>入力例</b><pre>7.5</pre></div>
+        <div><b>入力例</b><pre>9.5</pre></div>
         <div><b>出力例</b><pre>低温</pre></div>
       </div>
       <div class="judge" data-id="03-1">
-        <script type="text/plain" class="starter">temperature = float(input())   # 温度を受け取る（例：7.5）
+        <script type="text/plain" class="starter">temperature = float(input())   # 温度を受け取る（例：9.5）
 
 </script>
         <script type="application/json" class="tests">[
-          {"in": "7.5", "out": "低温"},
+          {"in": "9.5", "out": "低温"},
           {"in": "12.3", "out": "正常"},
-          {"in": "8.0", "out": "正常"},
-          {"in": "7.9", "out": "低温"},
+          {"in": "10.0", "out": "正常"},
+          {"in": "9.9", "out": "低温"},
           {"in": "-1.5", "out": "低温"}
         ]</script>
       </div>
       <details>
         <summary>ヒント</summary>
-        <div class="detail-body"><p>③ のコードとほぼ同じ．limit の代わりに 8.0</p></div>
+        <div class="detail-body"><p>③ のコードとほぼ同じ．limit の代わりに 10.0</p></div>
       </details>
       <details>
         <summary>解答例</summary>
         <div class="detail-body">
-<div class="code"><span class="line">temperature = float(input())</span><span class="line"><span class="k">if</span> temperature &lt; 8.0:</span><span class="line">    print(<span class="s">"低温"</span>)</span><span class="line"><span class="k">else</span>:</span><span class="line">    print(<span class="s">"正常"</span>)</span></div>
+<div class="code"><span class="line">temperature = float(input())</span><span class="line"><span class="k">if</span> temperature &lt; 10.0:</span><span class="line">    print(<span class="s">"低温"</span>)</span><span class="line"><span class="k">else</span>:</span><span class="line">    print(<span class="s">"正常"</span>)</span></div>
         </div>
       </details>
 
-      <h3>問2　3段階（続き）</h3>
-      <p>8.0 未満は <code>低温</code>，10.0 未満は <code>注意</code>，それ以外は <code>正常</code></p>
-      <div class="io">
-        <div><b>入力例</b><pre>9.2</pre></div>
-        <div><b>出力例</b><pre>注意</pre></div>
-      </div>
-      <div class="judge" data-id="03-2">
-        <script type="text/plain" class="starter">temperature = float(input())
-
-</script>
-        <script type="application/json" class="tests">[
-          {"in": "9.2", "out": "注意"},
-          {"in": "7.0", "out": "低温"},
-          {"in": "8.0", "out": "注意"},
-          {"in": "10.0", "out": "正常"},
-          {"in": "15.4", "out": "正常"}
-        ]</script>
-      </div>
-      <details>
-        <summary>ヒント</summary>
-        <div class="detail-body"><p>道を3本に：<code>elif 条件:</code>（そうでなく，もし〜なら）</p></div>
-      </details>
-      <details>
-        <summary>解答例</summary>
-        <div class="detail-body">
-<div class="code"><span class="line">temperature = float(input())</span><span class="line"><span class="k">if</span> temperature &lt; 8.0:</span><span class="line">    print(<span class="s">"低温"</span>)</span><span class="line"><span class="k">elif</span> temperature &lt; 10.0:</span><span class="line">    print(<span class="s">"注意"</span>)</span><span class="line"><span class="k">else</span>:</span><span class="line">    print(<span class="s">"正常"</span>)</span></div>
-        </div>
-      </details>
       <div class="check-row">
-        <p class="done">問1 が全問正解</p>
+        <p class="done">問1 の判定がすべて ○</p>
         <label class="check"><input type="checkbox" data-step="6"><span class="check-off">確認したら押す</span><span class="check-on">✓ 確認済</span></label>
+      </div>
+    </section>
+
+    <section class="card">
+      <p class="recap">基本情報技術者試験とのつながり</p>
+      <h2>同じ判定を，試験の書き方で読む</h2>
+      <p>科目B は，Python ではなく「擬似言語」で出る</p>
+      <p class="hint"><code>←</code> は値を入れる記号（Python の <code>=</code>），<code>endif</code> は分かれ道の終わり</p>
+<div class="code"><span class="line">limit ← 10.0</span><span class="line">temperature ← 10.0</span><span class="line"><span class="k">if</span> (temperature &lt; limit)</span><span class="line">    <span class="s">"低温"</span> を出力する</span><span class="line"><span class="k">else</span></span><span class="line">    <span class="s">"正常"</span> を出力する</span><span class="line"><span class="k">endif</span></span></div>
+      <div class="predict">
+        <p class="predict-q">出力されるのは？</p>
+        <div class="predict-options">
+          <button type="button">低温</button>
+          <button type="button" data-right>正常</button>
+          <button type="button">両方</button>
+          <button type="button">何も出ない</button>
+        </div>
+        <div class="predict-answer" hidden><b>正常</b>　10.0 &lt; 10.0 は成り立たない．書き方が違っても，判定は Python と同じ<br><small>記述形式の出典：基本情報技術者試験（科目B試験）サンプル問題セット（IPA）</small></div>
+      </div>
+    </section>
+
+    <aside class="memo person">
+      <img src="../images/people/senpai.jpg" alt="">
+      <div><b>先輩</b><p>最初のチャット，今なら読めるはず．</p></div>
+    </aside>
+
+    <!-- ===== ⑦ チャットを読み直す ===== -->
+    <section class="card" id="step-7">
+      <div class="step-head">
+        <span class="step-num">7</span>
+        <h2>先輩のチャットを読み直す</h2>
+      </div>
+      <div class="chat team">
+        <div class="chat-head">チーム内のチャット <small>開発チーム</small></div>
+        <div class="chat-body">
+          <div class="msg"><img src="../images/people/senpai.jpg" alt=""><div><span class="msg-name">先輩</span><p class="msg-text">基準は app.py の<span data-tip="途中で変えない約束の値に付けた名前．Python では大文字で書く習慣" data-tip-head="用語｜定数">定数</span> <code>COLD_LIMIT</code>．<code>is_cold</code> は<span data-tip="&lt; など，2つの値を比べる記号．基本情報では「関係演算子」" data-tip-head="用語｜比較">比較</span>の結果の<span data-tip="True（はい）か False（いいえ）のどちらか．基本情報では「論理型」（true・false）" data-tip-head="用語｜真偽値">真偽値</span>で，それで札が<span data-tip="if で道が分かれること．基本情報では「選択処理」" data-tip-head="用語｜分岐">分岐</span>してる．</p></div></div>
+        </div>
+      </div>
+      <div class="predict">
+        <p class="predict-q">先輩の言う「真偽値」は，今日のどれ？</p>
+        <div class="predict-options">
+          <button type="button">8.0（基準の値）</button>
+          <button type="button">7.5（温度の値）</button>
+          <button type="button" data-right>True か False</button>
+        </div>
+        <div class="predict-answer" hidden><b>True か False</b>　比べた答えを「真偽値」と呼ぶ</div>
+      </div>
+      <p class="hint">点線の言葉にマウスを合わせると，基本情報での呼び名</p>
+      <div class="check-row">
+        <p class="done">先輩のチャットが読めた</p>
+        <label class="check"><input type="checkbox" data-step="7"><span class="check-off">確認したら押す</span><span class="check-on">✓ 確認済</span></label>
       </div>
     </section>
 
@@ -487,6 +710,7 @@
         <li>変数＝変わる値に付けた名前</li>
         <li>if＝分かれ道</li>
         <li>基準を1つ変えると，全部が変わる</li>
+        <li>園主への返事と，先輩のチャット</li>
       </ul>
     </section>
 
