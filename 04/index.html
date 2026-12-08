@@ -226,8 +226,8 @@ RECENT_COUNT = 60           # 棟の画面に表示する記録の件数
       <div class="chat farm">
         <div class="chat-head">農園とのチャット <small>ひだまり農園 × 開発チーム</small></div>
         <div class="chat-body">
-          <div class="msg"><img src="../images/people/owner.jpg" alt=""><div><span class="msg-name">園主</span><p class="msg-text">うちでは，夜も 8℃ を下回らないようにしてるんだ．</p></div></div>
-          <div class="msg"><img src="../images/people/owner.jpg" alt=""><div><span class="msg-name">園主</span><p class="msg-text">でも今の赤い札だと，気づいてハウスを見に行くまでに，もっと下がってしまうことがあってね．</p></div></div>
+          <div class="msg"><img src="../images/people/owner.jpg" alt=""><div><span class="msg-name">園主</span><p class="msg-text">暖房は 12℃ で焚くようにしてて，夜でも 8℃ は下回らないようにしてるんだ．</p></div></div>
+          <div class="msg"><img src="../images/people/owner.jpg" alt=""><div><span class="msg-name">園主</span><p class="msg-text">でも暖房が止まった夜があってね．今の赤い札は 8℃ を切ってから出るから，気づいて見に行くまでに，もっと下がってしまうんだ．</p></div></div>
           <div class="msg"><img src="../images/people/owner.jpg" alt=""><div><span class="msg-name">園主</span><p class="msg-text">10℃ くらいで赤い札を出せないかな？</p></div></div>
         </div>
       </div>
@@ -235,8 +235,10 @@ RECENT_COUNT = 60           # 棟の画面に表示する記録の件数
         <div class="chat-head">チーム内のチャット <small>開発チーム</small></div>
         <div class="chat-body">
           <div class="msg"><img src="../images/people/senpai.jpg" alt=""><div><span class="msg-name">先輩</span><p class="msg-text">園主さんから相談きてる．</p></div></div>
-          <div class="msg"><img src="../images/people/senpai.jpg" alt=""><div><span class="msg-name">先輩</span><p class="msg-text">基準は app.py の定数 <code>COLD_LIMIT</code>．<code>is_cold</code> は比較の結果の真偽値で，それで札が分岐してる．</p></div></div>
-          <div class="msg"><img src="../images/people/senpai.jpg" alt=""><div><span class="msg-name">先輩</span><p class="msg-text">返事の前に，まず自分たちの PC で 10 にして試そう．</p></div></div>
+          <div class="msg"><img src="../images/people/senpai.jpg" alt=""><div><span class="msg-name">先輩</span><p class="msg-text">基準は app.py の 23行目，定数の <code>COLD_LIMIT</code>．</p></div></div>
+          <div class="msg"><img src="../images/people/senpai.jpg" alt=""><div><span class="msg-name">先輩</span><p class="msg-text"><code>is_cold</code> が比較の結果の真偽値で，それで札が分岐してる．</p></div></div>
+          <div class="msg"><img src="../images/people/senpai.jpg" alt=""><div><span class="msg-name">先輩</span><p class="msg-text">園主さんに返す前に，まず手元で 10 にして試してみて．</p></div></div>
+          <div class="msg me"><span class="avatar-me">自分</span><div><span class="msg-name">自分</span><p class="msg-text">やってみます．</p></div></div>
         </div>
       </div>
     </div>
@@ -601,15 +603,16 @@ RECENT_COUNT = 60           # 棟の画面に表示する記録の件数
           <div class="chat-head">農園とのチャット <small>ひだまり農園 × 開発チーム</small></div>
           <div class="chat-body">
             <div class="msg"><img src="../images/people/owner.jpg" alt=""><div><span class="msg-name">園主</span><p class="msg-text">それでお願い．いつから使える？</p></div></div>
-            <div class="msg me"><span class="avatar-me">自分</span><div><span class="msg-name">自分</span><p class="msg-text">使い始める日は，確かめてからご連絡します．</p></div></div>
+            <div class="msg me"><span class="avatar-me">自分</span><div><span class="msg-name">自分</span><p class="msg-text">ありがとうございます．使い始められる日は，チームで確認して，今週中にご連絡します．</p></div></div>
           </div>
         </div>
         <div class="chat team">
           <div class="chat-head">チーム内のチャット <small>開発チーム</small></div>
           <div class="chat-body">
-            <div class="msg"><img src="../images/people/senpai.jpg" alt=""><div><span class="msg-name">先輩</span><p class="msg-text">園主さんの画面に出すには，確かめてから届ける手順がある．</p></div></div>
-            <div class="msg"><img src="../images/people/senpai.jpg" alt=""><div><span class="msg-name">先輩</span><p class="msg-text">今日は，自分の PC で試すところまで．</p></div></div>
-            <div class="msg"><img src="../images/people/senpai.jpg" alt=""><div><span class="msg-name">先輩</span><p class="msg-text">手元は元に戻しておこう．</p></div></div>
+            <div class="msg"><img src="../images/people/senpai.jpg" alt=""><div><span class="msg-name">先輩</span><p class="msg-text">いい返し方．</p></div></div>
+            <div class="msg"><img src="../images/people/senpai.jpg" alt=""><div><span class="msg-name">先輩</span><p class="msg-text">園主さんの画面に入れるのは，チームでもう一度確認してから．</p></div></div>
+            <div class="msg"><img src="../images/people/senpai.jpg" alt=""><div><span class="msg-name">先輩</span><p class="msg-text">今日は手元で試すところまで．</p></div></div>
+            <div class="msg"><img src="../images/people/senpai.jpg" alt=""><div><span class="msg-name">先輩</span><p class="msg-text">試した変更は戻しておいてね．残っていると，あとで届けるものに混ざるから．</p></div></div>
           </div>
         </div>
       </div>
@@ -689,7 +692,7 @@ RECENT_COUNT = 60           # 棟の画面に表示する記録の件数
 
     <aside class="memo person">
       <img src="../images/people/senpai.jpg" alt="">
-      <div><b>先輩</b><p>同じ判定は，基本情報技術者試験にも出る書き方で読める．</p></div>
+      <div><b>先輩</b><p>基本情報を受けるなら，同じ判定を試験の書き方でも読んでおこう．</p></div>
     </aside>
 
     <section class="card">
@@ -724,7 +727,8 @@ RECENT_COUNT = 60           # 棟の画面に表示する記録の件数
       <div class="chat team">
         <div class="chat-head">チーム内のチャット <small>開発チーム</small></div>
         <div class="chat-body">
-          <div class="msg"><img src="../images/people/senpai.jpg" alt=""><div><span class="msg-name">先輩</span><p class="msg-text">基準は app.py の<span data-tip="途中で変えない約束の値に付けた名前．Python では大文字で書く習慣" data-tip-head="用語｜定数">定数</span> <code>COLD_LIMIT</code>．<code>is_cold</code> は<span data-tip="&lt; など，2つの値を比べること．比べる記号を比較演算子という．基本情報の擬似言語では「関係演算子」" data-tip-head="用語｜比較">比較</span>の結果の<span data-tip="True（はい）か False（いいえ）のどちらか．基本情報では，この値の型を「論理型」といい，true・false と書く" data-tip-head="用語｜真偽値">真偽値</span>で，それで札が<span data-tip="if で道が分かれること．基本情報では「選択処理」" data-tip-head="用語｜分岐">分岐</span>してる．</p></div></div>
+          <div class="msg"><img src="../images/people/senpai.jpg" alt=""><div><span class="msg-name">先輩</span><p class="msg-text">基準は app.py の 23行目，<span data-tip="途中で変えない約束の値に付けた名前．Python では大文字で書く習慣" data-tip-head="用語｜定数">定数</span>の <code>COLD_LIMIT</code>．</p></div></div>
+          <div class="msg"><img src="../images/people/senpai.jpg" alt=""><div><span class="msg-name">先輩</span><p class="msg-text"><code>is_cold</code> が<span data-tip="&lt; など，2つの値を比べること．比べる記号を比較演算子という．基本情報の擬似言語では「関係演算子」" data-tip-head="用語｜比較">比較</span>の結果の<span data-tip="True（はい）か False（いいえ）のどちらか．基本情報では，この値の型を「論理型」といい，true・false と書く" data-tip-head="用語｜真偽値">真偽値</span>で，それで札が<span data-tip="if で道が分かれること．基本情報では「選択処理」" data-tip-head="用語｜分岐">分岐</span>してる．</p></div></div>
         </div>
       </div>
       <div class="predict">
@@ -778,7 +782,7 @@ RECENT_COUNT = 60           # 棟の画面に表示する記録の件数
       <div class="chat farm">
         <div class="chat-head">農園とのチャット <small>ひだまり農園 × 開発チーム</small></div>
         <div class="chat-body">
-          <div class="msg"><img src="../images/people/owner.jpg" alt=""><div><span class="msg-name">園主</span><p class="msg-text">10℃ ちょうどのときは，赤い札は出るの？</p></div></div>
+          <div class="msg"><img src="../images/people/owner.jpg" alt=""><div><span class="msg-name">園主</span><p class="msg-text">ちょうど 10℃ のときは，赤い札は出るの？</p></div></div>
         </div>
       </div>
       <div class="predict">
