@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>第9回 修正と納品 | メンター勉強会</title>
   <link rel="stylesheet" href="../style.css?v=20261208c">
-  <link rel="stylesheet" href="../lesson.css?v=20261208c">
+  <link rel="stylesheet" href="../lesson.css?v=20261208d">
   <script src="../config.js?v=20261208a"></script>
   <script src="../gate.js?v=20261208a" data-lesson="09"></script>
 </head>
@@ -379,11 +379,11 @@ CREATE INDEX IF NOT EXISTS readings_house_time ON readings (house_id, measured_a
       <ol class="actions" style="--step: '7'; counter-reset: action 2">
         <li><p>一覧の「更新」を3回 → 表示時間．3号棟の値も②と見比べる</p></li>
       </ol>
-      <div class="timebar">
+      <div class="timebar after-predict" hidden>
         <figure><figcaption>直す前</figcaption><img src="../images/09/elapsed_before.jpg" alt="表示時間 1.49 秒"></figure>
         <figure><figcaption>直した後</figcaption><img src="../images/09/elapsed_after.jpg" alt="表示時間 0.04 秒"></figure>
       </div>
-      <p class="hint">例．メンターの PC の値．自分の PC では違う</p>
+      <p class="hint after-predict" hidden>例．メンターの PC の値．自分の PC では違う</p>
       <textarea class="note" data-id="after" id="after" style="min-height:60px;" placeholder="表示時間：〇秒，〇秒，〇秒&#10;3号棟：直す前と同じ／違う"></textarea>
       <ol class="actions" style="--step: '7'; counter-reset: action 3">
         <li><p>受入基準を2つとも満たしたら，変更を記録（コミット）</p>
@@ -508,8 +508,8 @@ Closes #</code><button class="copy">コピー</button></div>
         </div>
         <div class="predict-answer" hidden><b>ウ</b>　何が変わったか（数字）・園主がすること（何もしなくてよい）・次の連絡，が入っている．アは園主に通じない言葉．イは何が変わったか分からない</div>
       </div>
-      <p class="hint">ウを園主に送ると</p>
-      <div class="chats">
+      <p class="hint after-predict" hidden>ウを園主に送ると</p>
+      <div class="chats after-predict" hidden>
         <div class="chat farm">
           <div class="chat-head">農園とのチャット <small>ひだまり農園 × 開発チーム</small></div>
           <div class="chat-body">
@@ -546,7 +546,7 @@ Closes #</code><button class="copy">コピー</button></div>
       <p class="hint">このページで動く（インストールなし．最初の1回はインターネットから準備するので少し待つ）．行のはじめで Tab を押すとインデント．書けたら「実行して判定」</p>
       <h3>問1　本日の最高と最低</h3>
       <p>1行目は今日の日付．記録のうち今日の分だけで，最高と最低を1行ずつ出力．今日の記録がなければ <code>記録なし</code>．for は1回だけ</p>
-      <p class="hint">上の6行は用意済み．記録が records に，辞書の並びで入る．その下から書く</p>
+      <p class="hint">入力を受け取る行は用意済み．記録が records に，辞書の並びで入る．「ここから書く」の下に書く</p>
       <div class="io">
         <div><b>入力例（今日の日付・記録の数・「日付 温度」）</b><pre>12-08
 4
@@ -698,6 +698,6 @@ for i in range(n):
 
   <script src="../tip.js?v=20261208a"></script>
   <script src="../page.js?v=20261208a"></script>
-  <script src="../lesson.js?v=20261208a"></script>
+  <script src="../lesson.js?v=20261208d"></script>
 </body>
 </html>

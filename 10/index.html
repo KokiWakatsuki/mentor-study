@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>第10回 AI の提案を読む | メンター勉強会</title>
   <link rel="stylesheet" href="../style.css?v=20261208c">
-  <link rel="stylesheet" href="../lesson.css?v=20261208c">
+  <link rel="stylesheet" href="../lesson.css?v=20261208d">
   <script src="../config.js?v=20261208a"></script>
   <script src="../gate.js?v=20261208a" data-lesson="10"></script>
 </head>
@@ -143,8 +143,8 @@
         </div>
         <div class="predict-answer" hidden><b>イ</b>　候補を並べて，園主の仕事（見回り）につなげて選んでもらう．アは作り手の案を押しつけ，ウは仮の話</div>
       </div>
-      <p class="hint">イを園主に送ると</p>
-      <div class="chat farm">
+      <p class="hint after-predict" hidden>イを園主に送ると</p>
+      <div class="chat farm after-predict" hidden>
         <div class="chat-head">農園とのチャット <small>ひだまり農園 × 開発チーム</small></div>
         <div class="chat-body">
           <div class="msg"><img src="../images/people/owner.jpg" alt=""><div><span class="msg-name">園主</span><p class="msg-text">10℃ を下回ってた時間が分かると助かる．</p></div></div>
@@ -165,19 +165,20 @@
         <span class="step-num">3</span>
         <h2>期待する動作を，先に決める</h2>
       </div>
-      <div class="picture">
-        <div class="overlay">
-          <img src="../images/10/concept_target.jpg" alt="的とチェックリスト">
-        </div>
-        <div class="picture-labels"><span class="chip red"><code>9.9℃ を1件</code>1 増える</span><span class="chip"><code>10.0℃ を1件</code>増えない</span></div>
-      </div>
-      <p class="hint">提案を見る前に決める．見た後だと，提案に引っ張られる．「1分増える」とは言わず「1 増える」（記録の数で数えるため）</p>
+      <p>期待する動作＝「この記録を送ったら，こうなる」．提案を見る前に決める．まず境目の 10.0 から</p>
       <div class="predict">
         <p class="predict-q">10.0℃ ちょうどの記録は，低温の時間に数える？</p>
         <div class="predict-options"><button type="button">数える</button><button type="button" data-right>数えない</button></div>
         <div class="predict-answer" hidden><b>数えない</b>　赤い札は「10.0℃ 未満」．札と低温の時間の基準をそろえる</div>
       </div>
-      <ol class="actions" style="--step: '3'">
+      <div class="picture after-predict" hidden>
+        <div class="overlay">
+          <img src="../images/10/concept_target.jpg" alt="的とチェックリスト">
+        </div>
+        <div class="picture-labels"><span class="chip red"><code>9.9℃ を1件</code>1 増える</span><span class="chip"><code>10.0℃ を1件</code>増えない</span></div>
+      </div>
+      <p class="hint after-predict" hidden>提案を見る前に決める．見た後だと，提案に引っ張られる．「1分増える」とは言わず「1 増える」（記録の数で数えるため）</p>
+      <ol class="actions after-predict" style="--step: '3'" hidden>
         <li><p><b>代表1人</b>　<a data-team href="https://github.com/{team}/issues/new" target="_blank">新しい Issue</a> → 題「低温の時間をカードと警告に出す（園主より）」→ 本文に下の型 → Create</p>
           <div class="cmd block"><code>## 相談（園主の言葉）
 「夜のあいだ，どのくらい冷えてたか，朝見て分からないかな？」
@@ -213,7 +214,7 @@
         </div>
       </div>
       <p><a data-team href="https://github.com/{team}/pulls" target="_blank">Pull requests</a> →「【AI の提案】一覧のカードと警告に，本日の低温の時間を表示」→ Files changed</p>
-      <p class="hint">練習用に，先輩（メンター）が用意した AI の提案．変わったファイルは app.py・static/index.html・static/list.js・static/style.css の4つ</p>
+      <p class="hint">練習用に，先輩（メンター）が用意した AI の提案．Files changed の左に，変わったファイルの一覧が出る</p>
 <pre class="diff">
 @ app.py（today_summary）
 +    # 4. 本日の低温の時間（分）を数える．記録は1分ごとに1件
@@ -243,6 +244,7 @@
 -.card-details { display: flex; … }
 +.card-details { display: grid; grid-template-columns: 1fr 1fr; … }
 </pre>
+      <p class="hint">記号の読み方：<code>&lt;=</code> は「以下」（等しいときも含む），<code>&lt;</code> は「より小さい（未満）」</p>
       <label class="note-label" for="read">4つの点で説明（入力・出力・数える条件・変えない所）</label>
       <textarea class="note" data-id="read" id="read" style="min-height:110px;" placeholder="入力：本日の記録&#10;出力：……&#10;数える条件：……&#10;変えない所：……"></textarea>
       <details>
@@ -302,7 +304,7 @@
         <div class="predict-answer" hidden><b>違う</b>　札は「正常」に戻ったのに，低温の時間は 1 増えた．原因は <code>&lt;=</code>（以下）．赤い札は <code>&lt;</code>（未満）</div>
       </div>
       <div class="check-row">
-        <p class="done">9.9℃ で +1，10.0℃ でも +1（期待と違う）</p>
+        <p class="done">9.9℃ と 10.0℃ を送り，低温の時間の増え方を③と比べた</p>
         <label class="check"><input type="checkbox" data-step="5"><span class="check-off">確認したら押す</span><span class="check-on">✓ 確認済</span></label>
       </div>
     </section>
@@ -366,7 +368,7 @@
       <p class="hint">このページで動く（インストールなし．最初の1回はインターネットから準備するので少し待つ）．行のはじめで Tab を押すとインデント．書けたら「実行して判定」</p>
       <h3>問1　低温の時間</h3>
       <p>1分ごとの温度の並びから，10.0 未満の記録の数（＝分）を出力</p>
-      <p class="hint">上の4行は用意済み．温度が temps に並ぶ．その下から書く</p>
+      <p class="hint">入力を受け取る行は用意済み．温度が temps に並ぶ．「ここから書く」の下に書く</p>
       <div class="io">
         <div><b>入力例（1行目は記録の数）</b><pre>5
 10.4
@@ -404,6 +406,11 @@ for i in range(n):
 
       <h3>問2　急な冷え込み（続き）</h3>
       <p>10分ごとの記録（古い順）で，1つ前より 3.0℃ 以上下がった最初の時刻を出力．なければ <code>なし</code></p>
+      <div class="terms">
+        <div class="term-row"><code>for i in range(1, n):</code><span>i に 1, 2, …, n−1 の番号を順に付ける（0 番は1つ前がないので飛ばす）</span></div>
+        <div class="term-row"><code>records[i - 1]</code><span>i 番の1つ前の記録</span></div>
+        <div class="term-row"><code>&gt;=</code><span>「以上」（等しいときも含む）</span></div>
+      </div>
       <div class="io">
         <div><b>入力例</b><pre>4
 02:00 11.0
@@ -454,6 +461,10 @@ for i in range(n):
       <p>10.0 のような境目と，その前後（9.9・10.1）の値で試す方法を「境界値分析」という．今日の 9.9℃・10.0℃ がそれ</p>
       <p>入門問題：ここで，配列の要素番号は 1 から始まる．関数 coldMinutes は，配列 temps のうち 10.0 未満の要素の個数を返す．関数 coldMinutes には不具合がある．例えば，temps が<b>［空欄］</b>の場合は，正しくない値を返す．</p>
 <div class="code"><span class="line">○整数型: coldMinutes(実数型の配列: temps)</span><span class="line">  整数型: count ← 0</span><span class="line">  整数型: i</span><span class="line">  <span class="k">for</span> (i を 1 から temps の要素数 まで 1 ずつ増やす)</span><span class="line">    <span class="k">if</span> (temps[i] ≦ 10.0)</span><span class="line">      count ← count ＋ 1</span><span class="line">    <span class="k">endif</span></span><span class="line">  <span class="k">endfor</span></span><span class="line">  <span class="k">return</span> count</span></div>
+      <div class="terms">
+        <div class="term-row"><code>temps[i] ≦ 10.0</code><span>10.0 以下（Python の <code>&lt;=</code>）</span></div>
+        <div class="term-row"><code>return count</code><span>count を答えとして返す</span></div>
+      </div>
       <div class="predict">
         <p class="predict-q">空欄に入るのは？</p>
         <div class="predict-options predict-long"><button type="button">ア　{9.5, 9.8}</button><button type="button" data-right>イ　{10.0, 10.4}</button><button type="button">ウ　{10.2, 10.5}</button><button type="button">エ　{9.9}</button></div>
@@ -562,6 +573,6 @@ for i in range(n):
 
   <script src="../tip.js?v=20261208a"></script>
   <script src="../page.js?v=20261208a"></script>
-  <script src="../lesson.js?v=20261208a"></script>
+  <script src="../lesson.js?v=20261208d"></script>
 </body>
 </html>

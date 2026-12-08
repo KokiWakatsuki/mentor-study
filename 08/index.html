@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>第8回 原因の調査 | メンター勉強会</title>
   <link rel="stylesheet" href="../style.css?v=20261208c">
-  <link rel="stylesheet" href="../lesson.css?v=20261208c">
+  <link rel="stylesheet" href="../lesson.css?v=20261208d">
   <script src="../config.js?v=20261208a"></script>
   <script src="../gate.js?v=20261208a" data-lesson="08"></script>
 </head>
@@ -232,11 +232,17 @@
           <span class="on-pic label red" style="left:50%; top:16%;">棟ごとに1回ずつ問い合わせ</span><span class="on-pic note-s" style="left:7%; top:84%;">画面</span><span class="on-pic note-s" style="left:89%; top:92%;">アプリ</span>
         </div>
       </div>
+      <p>一覧は，最初に設定（settings）と棟の一覧（houses）を1回ずつ頼み，そのあと棟ごとに今日の集計（today）を頼む</p>
+      <div class="predict">
+        <p class="predict-q">測る前に予想：一覧を1回出すのに，問い合わせは全部で何回？</p>
+        <div class="predict-options"><button type="button">1回</button><button type="button">8回</button><button type="button" data-right>10回</button></div>
+        <div class="predict-answer" hidden><b>10回</b>　settings と houses を1回ずつ＋棟ごとに today を1回ずつ（8棟）．today 1回 約0.18秒 × 8 ≒ 表示時間 約1.5秒</div>
+      </div>
       <ol class="actions" style="--step: '4'">
         <li><p>一覧の画面で F12 → 上の「ネットワーク」→ その下の「Fetch/XHR」</p></li>
         <li><p>一覧の「更新」→ 行の数と，右の「時間」を見る</p></li>
       </ol>
-      <div class="gh">
+      <div class="gh after-predict" hidden>
         <div class="gh-bar">開発者ツール｜ネットワーク（見本．数字はメンターの PC）</div>
         <div class="db">
           <table>
@@ -248,11 +254,6 @@
             </tbody>
           </table>
         </div>
-      </div>
-      <div class="predict">
-        <p class="predict-q">一覧を1回出すのに，問い合わせは全部で何回？</p>
-        <div class="predict-options"><button type="button">1回</button><button type="button">8回</button><button type="button" data-right>10回</button></div>
-        <div class="predict-answer" hidden><b>10回</b>　settings と houses を1回ずつ＋棟ごとに today を1回ずつ（8棟）．today 1回 約0.18秒 × 8 ≒ 表示時間 約1.5秒</div>
       </div>
       <p class="hint">ブラウザとアプリのやりとりは HTTP．画面が要求（リクエスト）を出し，アプリが応答（レスポンス）を返す．1行＝要求1回</p>
       <textarea class="note" data-id="devtools" id="devtools" style="min-height:50px;" placeholder="today 1回 〇秒 × 8回 ≒ 表示時間 〇秒"></textarea>
@@ -269,19 +270,19 @@
         <h2>読む量を見積もる</h2>
       </div>
       <p>記録は9月から1分ごと．それまでは10分ごと．試験データも同じ間隔で作ってある</p>
-      <div class="flow">
+      <div class="predict">
+        <p class="predict-q">記録の間隔が 10分 → 1分 になった．1日に増える記録は何倍？</p>
+        <div class="predict-options"><button type="button">同じ</button><button type="button">2倍</button><button type="button" data-right>10倍</button></div>
+        <div class="predict-answer" hidden><b>10倍</b>　1日 144回 → 1440回．9月の変更（10分 → 1分）で，記録の増え方が10倍になった</div>
+      </div>
+      <div class="flow after-predict" hidden>
         <div class="flow-box"><small>9月まで（10分ごと・1年）</small><b>42万件</b><small>8棟 × 144回 × 365日</small></div>
         <span class="flow-arrow">＋</span>
         <div class="flow-box yes"><small>9月から（1分ごと・90日）</small><b>104万件</b><small>8棟 × 1440回 × 90日</small></div>
         <span class="flow-arrow">＝</span>
         <div class="flow-box"><small>合わせて</small><b>約146万件</b><small>1棟 約18万件</small></div>
       </div>
-      <div class="predict">
-        <p class="predict-q">1日に増える記録は，9月の前と後で何倍？</p>
-        <div class="predict-options"><button type="button">同じ</button><button type="button">2倍</button><button type="button" data-right>10倍</button></div>
-        <div class="predict-answer" hidden><b>10倍</b>　1日 144回 → 1440回．9月の変更（10分 → 1分）で，記録の増え方が10倍になった</div>
-      </div>
-      <p class="hint">見積もりと②の「完了：記録は全部で …件」がほぼ同じ．見積もりが合えば，数字を信じて次へ進める</p>
+      <p class="hint after-predict" hidden>見積もりと②の「完了：記録は全部で …件」がほぼ同じ．見積もりが合えば，数字を信じて次へ進める</p>
       <div class="check-row">
         <p class="done">見積もりと，作った件数がほぼ同じ</p>
         <label class="check"><input type="checkbox" data-step="5"><span class="check-off">確認したら押す</span><span class="check-on">✓ 確認済</span></label>
@@ -331,8 +332,8 @@
         </div>
         <div class="predict-answer" hidden><b>ウ</b>　測った事実（約1.5秒・約146万件）／原因の見当（毎回全部読む）／次にすることといつ連絡するか，が分かれている．アは根拠がなく，イは推測だけ<br><small>秒数は，自分で測った値に</small></div>
       </div>
-      <p class="hint">ウを園主に送り，同じ内容を相談の Issue にもコメントする（チームで共有）</p>
-      <div class="chats">
+      <p class="hint after-predict" hidden>ウを園主に送り，同じ内容を相談の Issue にもコメントする（チームで共有）</p>
+      <div class="chats after-predict" hidden>
         <div class="chat farm">
           <div class="chat-head">農園とのチャット <small>ひだまり農園 × 開発チーム</small></div>
           <div class="chat-body">
@@ -366,9 +367,15 @@
         <h2>最初に 10℃ を切った時刻</h2>
       </div>
       <p class="hint">このページで動く（インストールなし．最初の1回はインターネットから準備するので少し待つ）．行のはじめで Tab を押すとインデント．書けたら「実行して判定」</p>
+      <p class="lead">見つけたら，そこで for を止める</p>
+<div class="code"><span class="line">answer = <span class="s">"なし"</span></span><span class="line"><span class="k">for</span> t <span class="k">in</span> [10.4, 9.9, 9.6]:</span><span class="line">    <span class="k">if</span> t &lt; 10.0:</span><span class="line">        answer = t</span><span class="line">        <span class="k">break</span></span><span class="line">print(answer)</span></div>
+      <div class="terms">
+        <div class="term-row"><code>answer = "なし"</code><span>見つからなかったときの答えを，先に入れておく</span></div>
+        <div class="term-row"><code>break</code><span>for をそこで抜ける．残りの値は見ない．この例は 9.9 で止まり，9.9 を出す（9.6 は見ない）</span></div>
+      </div>
       <h3>問1　最初に 10.0℃ 未満になった時刻</h3>
       <p>夜の記録（古い順）から，最初に 10.0 未満になった時刻を出力．なければ <code>なし</code></p>
-      <p class="hint">上の5行は用意済み．記録が records に，辞書の並びで入る．その下から書く</p>
+      <p class="hint">入力を受け取る行は用意済み．記録が records に，辞書の並びで入る．「ここから書く」の下に書く</p>
       <div class="io">
         <div><b>入力例（1行目は記録の数．以降は「時刻 温度」）</b><pre>4
 00:30 10.4
@@ -420,6 +427,10 @@ for i in range(n):
       <p>問1 のように，前から1つずつ見て探す方法を「線形探索」という</p>
       <p>入門問題：ここで，配列の要素番号は 1 から始まる．</p>
 <div class="code"><span class="line">temps ← {10.4, 10.1, 9.8, 9.6}</span><span class="line">found ← 0</span><span class="line"><span class="k">for</span> (i を 1 から temps の要素数 まで 1 ずつ増やす)</span><span class="line">    <span class="k">if</span> (found ＝ 0 and temps[i] &lt; 10.0)</span><span class="line">        found ← i</span><span class="line">    <span class="k">endif</span></span><span class="line"><span class="k">endfor</span></span><span class="line">found を出力する</span></div>
+      <div class="terms">
+        <div class="term-row"><code>found ＝ 0</code><span>found が 0 と等しい？（Python の <code>==</code>）</span></div>
+        <div class="term-row"><code>A and B</code><span>A と B の両方が成り立つとき</span></div>
+      </div>
       <div class="predict">
         <p class="predict-q">出力されるのは？</p>
         <div class="predict-options"><button type="button">0</button><button type="button">2</button><button type="button" data-right>3</button><button type="button">4</button></div>
@@ -522,6 +533,6 @@ for i in range(n):
 
   <script src="../tip.js?v=20261208a"></script>
   <script src="../page.js?v=20261208a"></script>
-  <script src="../lesson.js?v=20261208a"></script>
+  <script src="../lesson.js?v=20261208d"></script>
 </body>
 </html>

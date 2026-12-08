@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>第11回 レビューと再納品 | メンター勉強会</title>
   <link rel="stylesheet" href="../style.css?v=20261208c">
-  <link rel="stylesheet" href="../lesson.css?v=20261208c">
+  <link rel="stylesheet" href="../lesson.css?v=20261208d">
   <script src="../config.js?v=20261208a"></script>
   <script src="../gate.js?v=20261208a" data-lesson="11"></script>
 </head>
@@ -142,7 +142,7 @@
         </div>
         <div class="predict-answer" hidden><b>イ</b>　人ではなく変更について書き，何をしてほしいかと理由を書く．札（issue:）で重さが分かる</div>
       </div>
-      <div class="terms">
+      <div class="terms after-predict" hidden>
         <div class="term-row"><code>praise:</code><span>よい所．1つ目は必ずこれから</span></div>
         <div class="term-row"><code>issue:</code><span>直してほしい所．何をどう，と理由を一緒に</span></div>
         <div class="term-row"><code>question:</code><span>分からない所．「この行は何のための変更ですか？」</span></div>
@@ -211,11 +211,6 @@ question: </code><button class="copy">コピー</button></div></li>
         <h2>同じ行を，2人が別々に変えた</h2>
         <span class="where gh-where">GitHub</span>
       </div>
-      <p>自分の PR を開くと，下にこう出ている</p>
-      <div class="gh">
-        <div class="gh-bar">見本</div>
-        <div class="gh-body"><div class="gh-warn">This branch has conflicts that must be resolved</div></div>
-      </div>
       <div class="picture">
         <div class="overlay">
           <img src="../images/11/concept_conflict.jpg" alt="同じ行に，2人が別々の付箋を貼る">
@@ -226,24 +221,29 @@ question: </code><button class="copy">コピー</button></div></li>
         <div class="term-row"><code>自分の枝</code><span>警告に棟の時間を添えるため，<code>coldHouseNames</code> を <code>coldTexts</code> に変えた（AI の提案のまま）</span></div>
         <div class="term-row"><code>main（先輩）</code><span>園主の頼みで，「暖房と換気窓」を「暖房・換気窓・扉」に変えた</span></div>
       </div>
-      <p class="hint">2つの別の頼みが，たまたま同じ1行に来た．誰かの失敗ではない</p>
       <div class="predict">
         <p class="predict-q">先輩の変更が入った main を，自分の枝に取り込むと？</p>
         <div class="predict-options predict-long"><button type="button">先輩の行になる</button><button type="button">自分の行のまま</button><button type="button" data-right>自動では決められず，止まって人に聞く</button></div>
         <div class="predict-answer" hidden><b>止まって人に聞く</b>　これが衝突（コンフリクト）．同じ行のどちらを残すかは，git には分からない．別の行なら，自動で両方入る</div>
       </div>
+      <p class="after-predict" hidden>自分の PR を開くと，下にこう出ている</p>
+      <div class="gh after-predict" hidden>
+        <div class="gh-bar">見本</div>
+        <div class="gh-body"><div class="gh-warn">This branch has conflicts that must be resolved</div></div>
+      </div>
+      <p class="hint after-predict" hidden>2つの別の頼みが，たまたま同じ1行に来た．誰かの失敗ではない</p>
       <p class="lead">選び方で，画面がどう変わる？（3号棟を低温にして確かめた）</p>
       <div class="predict">
         <p class="predict-q">「入力側（main・先輩）の変更」だけを残すと？</p>
         <div class="predict-options predict-long"><button type="button">扉が入って，正しく動く</button><button type="button" data-right>警告が出なくなる</button></div>
         <div class="predict-answer" hidden><b>警告が出ない</b>　先輩の行は <code>coldHouseNames</code> を使うが，自分の枝ではもう <code>coldTexts</code> に変わっている．上に「読み込み失敗…（coldHouseNames is not defined）」</div>
       </div>
-      <div class="choices">
+      <div class="choices after-predict" hidden>
         <figure><figcaption>自分の行だけ</figcaption><img src="../images/11/choice_ours.jpg" alt="警告：3号棟（53分） が 10℃ を下回っています．暖房と換気窓を確認してください．"></figure>
         <figure><figcaption>先輩の行だけ</figcaption><img src="../images/11/choice_theirs.jpg" alt="警告は出ず，上に 読み込み失敗（coldHouseNames is not defined）"></figure>
         <figure><figcaption>両方を残す</figcaption><img src="../images/11/choice_both.jpg" alt="警告：3号棟（53分） が 10℃ を下回っています．暖房・換気窓・扉を確認してください．"></figure>
       </div>
-      <p class="hint">自分の行だけ → 扉が消える（園主の頼みが落ちる）．先輩の行だけ → 警告が出ない．両方の意図を1行に残すのが正解</p>
+      <p class="hint after-predict" hidden>自分の行だけ → 扉が消える（園主の頼みが落ちる）．先輩の行だけ → 警告が出ない．両方の意図を1行に残すのが正解</p>
       <div class="check-row">
         <p class="done">ぶつかった理由と，3つの選び方の結果が言える</p>
         <label class="check"><input type="checkbox" data-step="4"><span class="check-off">確認したら押す</span><span class="check-on">✓ 確認済</span></label>
@@ -367,8 +367,8 @@ Automatic merge failed; fix conflicts and then commit the result.</pre>
         </div>
         <div class="predict-answer" hidden><b>イ</b>　画面で何が変わったか・前提（止まった間は数えない）・次の連絡先．アは園主に通じない言葉</div>
       </div>
-      <p class="hint">イを園主に送ると</p>
-      <div class="chats">
+      <p class="hint after-predict" hidden>イを園主に送ると</p>
+      <div class="chats after-predict" hidden>
         <div class="chat farm">
           <div class="chat-head">農園とのチャット <small>ひだまり農園 × 開発チーム</small></div>
           <div class="chat-body">
@@ -506,6 +506,6 @@ Automatic merge failed; fix conflicts and then commit the result.</pre>
 
   <script src="../tip.js?v=20261208a"></script>
   <script src="../page.js?v=20261208a"></script>
-  <script src="../lesson.js?v=20261208a"></script>
+  <script src="../lesson.js?v=20261208d"></script>
 </body>
 </html>

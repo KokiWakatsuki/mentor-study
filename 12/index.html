@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>第12回 振り返りと次の相談 | メンター勉強会</title>
   <link rel="stylesheet" href="../style.css?v=20261208c">
-  <link rel="stylesheet" href="../lesson.css?v=20261208c">
+  <link rel="stylesheet" href="../lesson.css?v=20261208d">
   <style>
     .timeline { margin: 0; padding: 0; list-style: none; border-left: 3px solid var(--line); }
     .timeline li { position: relative; margin: 0 0 14px; padding-left: 20px; }
@@ -68,7 +68,6 @@
       <div class="chat-head">農園とのチャット <small>ひだまり農園 × 開発チーム</small></div>
       <div class="chat-body">
         <div class="msg"><img src="../images/people/owner_happy.jpg" alt=""><div><span class="msg-name">園主</span><p class="msg-text">寒波の夜も，すぐ一覧が出て助かった．1号棟から見回って，暖房も持ちこたえたよ．</p></div></div>
-        <div class="msg"><img src="../images/people/owner_happy.jpg" alt=""><div><span class="msg-name">園主</span><p class="msg-text">そういえば，前の担当さんに記録を細かくしてもらったのも，冷え込みに早く気づきたかったからなんだ．やっと形になった気がする．</p></div></div>
         <div class="msg"><img src="../images/people/owner.jpg" alt=""><div><span class="msg-name">園主</span><p class="msg-text">実は，もう1つ相談があって……</p></div></div>
       </div>
     </div>
@@ -95,6 +94,13 @@
           <button type="button" data-right>冷え込みに早く気づくこと</button>
         </div>
         <div class="predict-answer" hidden><b>冷え込みに早く気づくこと</b>　1分ごとは，そのための手段の1つ．「何のために？」と聞いていれば，記録の数の見積もりや，低温の時間のような別の作り方も，あのとき話せた</div>
+      </div>
+      <p class="hint after-predict" hidden>「何のために細かくしたかったか」を園主に聞くと</p>
+      <div class="chat farm after-predict" hidden>
+        <div class="chat-head">農園とのチャット <small>ひだまり農園 × 開発チーム</small></div>
+        <div class="chat-body">
+        <div class="msg"><img src="../images/people/owner_happy.jpg" alt=""><div><span class="msg-name">園主</span><p class="msg-text">そういえば，前の担当さんに記録を細かくしてもらったのも，冷え込みに早く気づきたかったからなんだ．やっと形になった気がする．</p></div></div>
+        </div>
       </div>
       <label class="note-label" for="september">9月の変更のとき，何をしていれば，一覧の遅さを防げた？</label>
       <textarea class="note" data-id="september" id="september" placeholder="例：何のために細かくしたいかを聞く／記録の数を見積もる／……"></textarea>
@@ -318,7 +324,7 @@
       <p class="hint">前に解けなかった型から1問．このページで動く．書けたら「実行して判定」</p>
 
       <h3>問1　判定の型（湿度）</h3>
-      <p>湿度を受け取り，90.0 以上なら <code>多湿</code>，それ以外は <code>適正</code></p>
+      <p>湿度を受け取り，90.0 以上なら <code>多湿</code>，それ以外は <code>適正</code>．「以上」は <code>&gt;=</code>（等しいときも含む）</p>
       <div class="io">
         <div><b>入力例</b><pre>92.5</pre></div>
         <div><b>出力例</b><pre>多湿</pre></div>
@@ -372,6 +378,11 @@ for i in range(n):
 
       <h3>問3　辞書の型（棟ごとの件数）</h3>
       <p>記録の数を，棟の番号の小さい順に「棟 件数」で出力（記録のある棟だけ）</p>
+      <div class="terms">
+        <div class="term-row"><code>counts = {}</code><span>空の辞書．棟の番号を項目名に，件数を値にしていく</span></div>
+        <div class="term-row"><code>house_id in counts</code><span>その項目名が，もう辞書にある？（True／False）</span></div>
+        <div class="term-row"><code>sorted(counts)</code><span>項目名を小さい順に並べたもの</span></div>
+      </div>
       <div class="io">
         <div><b>入力例</b><pre>4
 3 7.2
@@ -419,6 +430,6 @@ for i in range(n):
   </script>
   <script src="../tip.js?v=20261208a"></script>
   <script src="../page.js?v=20261208a"></script>
-  <script src="../lesson.js?v=20261208a"></script>
+  <script src="../lesson.js?v=20261208d"></script>
 </body>
 </html>

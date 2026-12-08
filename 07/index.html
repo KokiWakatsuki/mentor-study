@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>第7回 園主からの相談 | メンター勉強会</title>
   <link rel="stylesheet" href="../style.css?v=20261208c">
-  <link rel="stylesheet" href="../lesson.css?v=20261208c">
+  <link rel="stylesheet" href="../lesson.css?v=20261208d">
   <script src="../config.js?v=20261208a"></script>
   <script src="../gate.js?v=20261208a" data-lesson="07"></script>
 </head>
@@ -182,7 +182,12 @@
         </li>
         <li><p><span class="keys">Ctrl + Shift + @</span> でターミナルを開き，行き先をチームに変える</p>
           <div class="cmd"><code data-team data-tip="取得・送信先（origin）を，チームのリポジトリに">git remote set-url origin https://github.com/{team}.git</code><button class="copy">コピー</button></div>
-          <p class="hint">何も出なければ成功．まだファイルは変わらない（行き先を書き換えただけ）</p></li>
+          <p class="hint">何も出なければ成功．まだファイルは変わらない（行き先を書き換えただけ）</p>
+          <div class="predict">
+            <p class="predict-q">次の pull で，手元の app.py の COLD_LIMIT はどうなる？（今は 8.0）</p>
+            <div class="predict-options"><button type="button">8.0 のまま</button><button type="button" data-right>10.0 になる</button></div>
+            <div class="predict-answer" hidden><b>10.0 になる</b>　先輩が本番に入れた 10℃ の変更が，pull で手元にも届く．3-5 の差分で確かめる</div>
+          </div></li>
         <li><p>チームの変更を受け取る</p>
           <div class="cmd"><code data-tip="チームの最新を受け取る">git pull</code><button class="copy">コピー</button></div>
 <pre class="out mono">Updating fe03975..86666e5
@@ -220,11 +225,6 @@ Fast-forward
           <p class="hint">要件定義書＝園主と約束している動きを，番号つきで書いたもの．動きを変えるときは，コードと一緒に直す</p>
         </li>
       </ol>
-      <div class="predict">
-        <p class="predict-q">pull の後，手元の app.py の COLD_LIMIT は？</p>
-        <div class="predict-options"><button type="button">8.0 のまま</button><button type="button" data-right>10.0</button></div>
-        <div class="predict-answer" hidden><b>10.0</b>　先輩が本番に入れた 10℃ の変更が，pull で手元にも届いた．園主の画面と同じ基準になった</div>
-      </div>
       <details>
         <summary>うまくいかないとき（git pull が止まった）</summary>
         <div class="detail-body">
@@ -270,15 +270,15 @@ Fast-forward
         </div>
         <div class="predict-answer" hidden><b>ウ</b>　ア・イは仮の話．相手は気を使って「はい」と答えるので，何も分からない．ウは実際に起きたこと（いつ・何秒）を聞いている</div>
       </div>
-      <p class="lead">聞く順番</p>
-      <div class="terms">
+      <p class="lead after-predict" hidden>聞く順番</p>
+      <div class="terms after-predict" hidden>
         <div class="term-row"><code>いつ</code><span>最後に起きたのはいつ？　毎回か，決まった時間か</span></div>
         <div class="term-row"><code>どこで</code><span>どの画面で，何をしたら？　ほかの画面は？</span></div>
         <div class="term-row"><code>期待と実際</code><span>どうなると思っていて，実際どうなった（何秒）？</span></div>
         <div class="term-row"><code>いつから</code><span>前はどうだった？　最近，何か変えた？</span></div>
         <div class="term-row"><code>いつまでに</code><span>いつまでに直ると助かる？　困るのはどんなとき？</span></div>
       </div>
-      <p class="hint">園主の言葉は「 」でそのまま．自分の考えは（推測）と分けて書く</p>
+      <p class="hint after-predict" hidden>園主の言葉は「 」でそのまま．自分の考えは（推測）と分けて書く</p>
       <div class="check-row">
         <p class="done">聞く順番を確認</p>
         <label class="check"><input type="checkbox" data-step="4"><span class="check-off">確認したら押す</span><span class="check-on">✓ 確認済</span></label>
@@ -322,7 +322,7 @@ Fast-forward
         </div>
         <div class="predict-answer" hidden><b>イ</b>　「速く」は人によって違う．どこで・何を・何回測って，いくつ未満かまで決めると，直ったかを数字で言える</div>
       </div>
-      <ol class="actions" style="--step: '6'">
+      <ol class="actions after-predict" style="--step: '6'" hidden>
         <li><p><b>代表1人</b>　<a data-team href="https://github.com/{team}/issues/new" target="_blank">新しい Issue</a> → 題「一覧が出るまでに時間がかかる（園主より）」→ 本文に下の型を貼って埋める → Create</p>
           <div class="cmd block"><code>## 相談（園主の言葉）
 「」
@@ -344,7 +344,7 @@ Fast-forward
         <li><p><b>全員</b>　題の右の番号（例 <code>#3</code>）を控える．直すときに使う</p></li>
         <li><p>園主に，まとめを返して確かめる（下のチャット）</p></li>
       </ol>
-      <div class="chats">
+      <div class="chats after-predict" hidden>
         <div class="chat farm">
           <div class="chat-head">農園とのチャット <small>ひだまり農園 × 開発チーム</small></div>
           <div class="chat-body">
@@ -491,6 +491,6 @@ Fast-forward
 
   <script src="../tip.js?v=20261208a"></script>
   <script src="../page.js?v=20261208a"></script>
-  <script src="../lesson.js?v=20261208a"></script>
+  <script src="../lesson.js?v=20261208d"></script>
 </body>
 </html>
