@@ -202,7 +202,7 @@
       <div class="predict">
         <p class="predict-q">枝を作った直後，app.py の中身は変わる？</p>
         <div class="predict-options"><button type="button">変わる</button><button type="button" data-right>変わらない</button></div>
-        <div class="predict-answer" hidden><b>変わらない</b>　同じコミットに名札が1つ増えただけ．中身が変わるのは，自分が直したとき</div>
+        <div class="predict-answer" hidden><b>変わらない</b>　同じコミットに名札が1つ増えただけ．中身が変わるのは，自分が直したとき<br>フォルダも <code>~/berry-watch</code> の1つのまま．別の枝に移ると，git が同じフォルダの中のファイルを，その枝の形に入れ替える</div>
       </div>
       <details>
         <summary>うまくいかないとき</summary>
@@ -464,7 +464,7 @@ Closes #</code><button class="copy">コピー</button></div>
           <p class="hint">左下が main に．app.py・schema.sql・要件定義書が採用された形になる</p></li>
         <li><div class="wait-mentor">メンターが本番に反映．URL が届いたらスマホで一覧を開く</div></li>
       </ol>
-      <p class="hint">origin/main＝GitHub の main を，最後に見たときの名札．fetch や pull で動く</p>
+      <p class="hint">origin/main＝GitHub の main を，最後に見たときの名札．pull で動く（<code>git fetch</code> でも動く．fetch は GitHub の様子を取りに行くだけで，手元のファイルは変えない）</p>
       <div class="m2" data-hl="git team mentor phone">
         <div class="m2-pc">
           <span class="m2-name">自分の PC（Windows）</span>
@@ -647,7 +647,7 @@ for i in range(n):
       <div class="predict">
         <p class="predict-q">「棟 → 日時」の索引がある．「全部の棟の，今日の記録」を日時だけで探すのは，索引で速くなる？</p>
         <div class="predict-options"><button type="button">なる</button><button type="button" data-right>ならない</button></div>
-        <div class="predict-answer" hidden><b>ならない</b>　並べた順の先頭は棟．日時だけでは先頭から引けず，全部を読む（このアプリの SQLite で確かめると，索引の後も SCAN のまま）<br><small>「なる」を選んだら：⑥の「注意2」をもう一度</small></div>
+        <div class="predict-answer" hidden><b>ならない</b>　並べた順の先頭は棟．日時だけでは先頭から引けず，全部を読む（このアプリの SQLite で確かめると，索引を作った後も全部を読んでいた）<br><small>「なる」を選んだら：⑥の「注意2」をもう一度</small></div>
       </div>
 
       <h3>問2</h3>
