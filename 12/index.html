@@ -193,8 +193,8 @@
       <label class="note-label" for="requirement">要件の案（要件定義書に足すなら）と，動いたと言える条件</label>
       <textarea class="note" data-id="requirement" id="requirement" style="min-height:90px;" placeholder="- 要件 10：……&#10;動いたと言える条件：- [ ] ……"></textarea>
       <details>
-        <summary>解答例（聞き取りで「水やりの時刻を決めたい」と分かった場合）</summary>
-        <div class="detail-body"><p>- 要件 10：棟ごとに土の水分（%）を1分ごとに記録し，一覧のカードに最新の値を出す<br>動いたと言える条件：<br>- [ ] 土の水分を1件送ると，その棟のカードの値が変わる<br>- [ ] ありえない値（0〜100% の外）は記録しない<br>- [ ] 温度・低温の時間など，今の表示は変わらない<br>まだ分からないこと：センサーの種類・何%で水やりか（園主に確かめる）．ほかの相談の候補：本日最低の時刻</p></div>
+        <summary>解答例（聞き取りのあとに開く）</summary>
+        <div class="detail-body"><p>聞き取りで「水やりの時刻を決めたい」と分かった場合<br>- 要件 10：棟ごとに土の水分（%）を1分ごとに記録し，一覧のカードに最新の値を出す<br>動いたと言える条件：<br>- [ ] 土の水分を1件送ると，その棟のカードの値が変わる<br>- [ ] ありえない値（0〜100% の外）は記録しない<br>- [ ] 温度・低温の時間など，今の表示は変わらない<br>まだ分からないこと：センサーの種類・何%で水やりか（園主に確かめる）．ほかの相談の候補：本日最低の時刻</p></div>
       </details>
       <div class="check-row">
         <p class="done">聞き取り・要件の案・条件を書いた</p>
@@ -250,6 +250,7 @@
         <span class="step-num">5</span>
         <h2>できるようになったこと</h2>
       </div>
+      <p class="hint">教材を見ながらでもできるなら，チェック</p>
       <div class="skills">
         <label><input type="checkbox" data-skill="1"> 変数・if・for・リスト・辞書のコードを読める</label>
         <label><input type="checkbox" data-skill="2"> 入力を受け取り，答えを出すプログラムを書ける</label>
@@ -321,7 +322,7 @@
     <section class="card practice">
       <p class="recap">続き（任意）</p>
       <h2>同じ型の，新しい問題</h2>
-      <p class="hint">前に解けなかった型から1問．このページで動く．書けたら「実行して判定」</p>
+      <p class="hint">前に解けなかった型から1問（全部解けていたら，好きな1問）．このページで動く．書けたら「実行して判定」</p>
 
       <h3>問1　判定の型（湿度）</h3>
       <p>湿度を受け取り，90.0 以上なら <code>多湿</code>，それ以外は <code>適正</code>．「以上」は <code>&gt;=</code>（等しいときも含む）</p>
@@ -397,7 +398,10 @@ for i in range(n):
 records = []
 for i in range(n):
     house_id, temperature = input().split()
-    records.append({"house_id": int(house_id), "temperature": float(temperature)})
+    records.append({
+        "house_id": int(house_id),
+        "temperature": float(temperature),
+    })
 
 </script>
         <script type="application/json" class="tests">[

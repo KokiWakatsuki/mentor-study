@@ -138,7 +138,7 @@
         <p class="predict-q">同じ指摘．よいコメントは？</p>
         <div class="predict-options predict-long">
           <button type="button">ア　なんで要件定義書を直してないの？</button>
-          <button type="button" data-right>イ　issue: 動きが変わったので，要件定義書にも低温の時間の要件を1行足してほしいです（足せば止めません）</button>
+          <button type="button" data-right>イ　issue: 動きが変わったので，要件定義書にも低温の時間の要件を1行足してほしいです（足してもらえたら Approve します）</button>
         </div>
         <div class="predict-answer" hidden><b>イ</b>　人ではなく変更について書き，何をしてほしいかと理由を書く．札（issue:）で重さが分かる</div>
       </div>
@@ -187,8 +187,8 @@ question: </code><button class="copy">コピー</button></div></li>
       </div>
       <p class="hint">ステージングも本番も，メンターの PC の中．園主が見るのは本番だけ</p>
       <ol class="actions" style="--step: '3'">
-        <li><div class="wait-mentor">採用の候補をステージングに入れ，3号棟に 9.9℃ を送る．URL が届いたら 3-2 へ</div></li>
-        <li><p>スマホで開く → 一覧 → 警告とカードの「低温の時間」→ 3号棟の画面</p></li>
+        <li><div class="wait-mentor">みんなの PR からメンターが1つ選び（採用の候補），ステージングに入れて，3号棟に 9.9℃ を送る．URL が届いたら 3-2 へ</div></li>
+        <li><p>スマホで開く → 一覧 → 警告と，カードの「低温の時間」</p></li>
       </ol>
       <textarea class="note" data-id="staging" id="staging" style="min-height:60px;" placeholder="園主の目で気づいたこと（例：文字の大きさ・分かりにくい言葉）"></textarea>
       <div class="check-row">
@@ -233,6 +233,7 @@ question: </code><button class="copy">コピー</button></div></li>
       </div>
       <p class="hint after-predict" hidden>2つの別の頼みが，たまたま同じ1行に来た．誰かの失敗ではない</p>
       <p class="lead">選び方で，画面がどう変わる？（3号棟を低温にして確かめた）</p>
+      <p class="hint">VS Code の呼び方：「現在」＝今いる自分の枝の変更．「入力側」＝取り込もうとしている main の変更（今回は先輩）</p>
       <div class="predict">
         <p class="predict-q">「入力側（main・先輩）の変更」だけを残すと？</p>
         <div class="predict-options predict-long"><button type="button">扉が入って，正しく動く</button><button type="button" data-right>警告が出なくなる</button></div>
@@ -334,7 +335,7 @@ Automatic merge failed; fix conflicts and then commit the result.</pre>
           <span class="on-pic label" style="left:50%; top:88%;">戻るのはコードの変更だけ</span>
         </div>
       </div>
-      <p>本番で困ったことが起きたら，採用した PR を打ち消す PR（Revert）を作って戻す．今日はボタンは押さず，手順を決めて書く</p>
+      <p>本番で困ったことが起きたら，採用した PR を打ち消す PR（Revert）を作って戻す．今日はボタンは押さず，手順を決めて書く（「Revert」のボタンは，採用した PR のページの下の方に出る）</p>
       <div class="predict">
         <p class="predict-q">低温の時間の PR を戻したら，カードの「低温の時間」は？</p>
         <div class="predict-options"><button type="button">残る</button><button type="button" data-right>消える</button></div>
@@ -401,7 +402,7 @@ Automatic merge failed; fix conflicts and then commit the result.</pre>
       <div class="terms">
         <div class="term-row"><code>構成管理</code><span>どの版に何が入っているかを管理する．git の履歴・枝・PR は「バージョン管理」の道具</span></div>
         <div class="term-row"><code>レビュー</code><span>作った人以外が確かめる</span></div>
-        <div class="term-row"><code>ロールバック</code><span>データベースで，まだ確定していない書き込みを取り消す．git の Revert（コードの変更を打ち消す）とは別物</span></div>
+        <div class="term-row"><code>ロールバック</code><span>データベースで，途中で失敗した書き込みを，まとめてなかったことにする．git の Revert（コードの変更を打ち消す）とは別物</span></div>
       </div>
       <div class="predict">
         <p class="predict-q">git で Revert すると，データベース（house.db）の温度の記録はどうなる？</p>
