@@ -1,0 +1,63 @@
+# 動作確認
+# ・app：教材のアプリ（ベリーウォッチ）で，第3回の手順（起動・送信・COLD_LIMIT の変更と破棄）を再現する
+# ・pages：講義資料の全部の回を，よくある画面の幅で開いて調べる（tests/pages_check.py）
+#
+# 受講生の PC は Windows（WSL2 の Ubuntu で docker，Windows の Chrome か Edge で見る）．
+# GitHub の Windows の機械では WSL2 が動かない（入れ子の仮想化がない）ので，
+# アプリは ubuntu-latest で動かし，Windows 側はブラウザ（Edge）での表示だけを見る．
+
+name: 動作確認
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  app:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: 第3回の手順を再現
+        run: python3 tests/app_check.py
+      - name: 結果を上げる
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-report
+          path: tests/out/
+          if-no-files-found: ignore
+
+  pages:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            browser: chromium
+          - os: windows-latest
+            browser: msedge     # Windows に入っている Edge を使う
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Playwright を入れる
+        run: pip install -r tests/requirements.txt
+      - name: Chromium を入れる
+        if: matrix.browser == 'chromium'
+        run: python -m playwright install --with-deps chromium
+      - name: ページを調べる
+        run: python tests/pages_check.py --browser ${{ matrix.browser }}
+      - name: 写真と結果を上げる
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pages-${{ matrix.browser }}
+          path: tests/out/
+          if-no-files-found: ignore

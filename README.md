@@ -25,3 +25,16 @@ win/tools.txt     Windows の道具確認スクリプト（PowerShell）
 win/wsl-check.txt Ubuntu が入らない（再起動をくり返す）原因の確認スクリプト
 ubuntu/tools.sh   Ubuntu の道具確認スクリプト
 ```
+
+## 動作確認
+
+- `tests/app_check.py`：教材のアプリを起動し，第3回の手順（センサーの送信・`COLD_LIMIT` の変更と破棄）で低温の判定が正しく変わるかを確かめる
+- `tests/pages_check.py`：全部の回を，よくある画面の幅（1280〜1920）で開き，エラー・読み込めないファイル・はみ出し・文字の重なり・部品の動き（練習問題の判定など）を確かめる．写真と結果は `tests/out/` に保存
+
+push すると GitHub Actions で自動で動く（Ubuntu の Chromium と Windows の Edge）．手元で動かすとき：
+
+```bash
+python3 tests/app_check.py
+pip install -r tests/requirements.txt && python3 -m playwright install chromium
+python3 tests/pages_check.py
+```
