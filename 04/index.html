@@ -284,7 +284,7 @@ RECENT_COUNT = 60           # 棟の画面に表示する記録の件数
       <p class="caption">アプリ用に A，温度を送るプログラム用に B の，2つのターミナルを開く</p>
       <ol class="actions" style="--step: '1'">
         <li>
-          <p>タスクバーの VS Code で開く → 左下に「WSL: Ubuntu」</p>
+          <p>タスクバーの VS Code で開く → 左下に「WSL: Ubuntu」，左に <code>app.py</code> があれば準備できている</p>
           <div class="taskbar-pin">
             <div class="tb-menu">
               <span class="tb-menu-app">Visual Studio Code</span>
@@ -378,7 +378,7 @@ RECENT_COUNT = 60           # 棟の画面に表示する記録の件数
           <h4>Python</h4>
           <p><code>temperature = 7.5</code></p>
           <p><code>temperature &lt; 8.0</code> → <span class="ans">True</span>（はい）</p>
-          <p class="hint"><code>&lt;</code> は「左は右より小さい？」</p>
+          <p class="hint"><code>&lt;</code> は「左は右より小さい？」．はい＝True，いいえ＝False</p>
         </div>
       </div>
       <p class="hint">temperature＝「今の温度」に付けた名前．これを変数という．<code>=</code> は「等しい」ではなく「右の値に，左の名前を付ける」</p>
@@ -476,7 +476,9 @@ RECENT_COUNT = 60           # 棟の画面に表示する記録の件数
         <div class="term-row"><code>else:</code><span>条件が False なら，その下のインデントした行を実行</span></div>
         <div class="term-row"><code>行頭の空白4つ</code><span>インデント（字下げ）．その道で実行する行の印</span></div>
         <div class="term-row"><code>print("低温")</code><span>「低温」と表示（" " の中は文字そのもの）</span></div>
+        <div class="term-row"><code>インデントが戻った行</code><span>どちらの道を通ったあとも実行（道が合流する）</span></div>
       </div>
+      <p class="hint">通るのは，どちらか一方の道を1回だけ．くり返しはしない</p>
       <div class="predict">
         <p class="predict-q">2行目を temperature = 8.0 にしたら？</p>
         <div class="predict-options">
