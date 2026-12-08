@@ -3,29 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>第11回 振り返りと次の相談 | メンター勉強会</title>
+  <title>第11回 レビューと再納品 | メンター勉強会</title>
   <link rel="stylesheet" href="../style.css?v=20261201g">
   <link rel="stylesheet" href="../lesson.css?v=20261201g">
-  <style>
-    .timeline { margin: 0; padding: 0; list-style: none; border-left: 3px solid var(--line); }
-    .timeline li { position: relative; margin: 0 0 14px; padding-left: 20px; }
-    .timeline li::before { content: ""; position: absolute; left: -8px; top: 9px; width: 13px; height: 13px; border-radius: 50%; background: var(--white); border: 3px solid var(--green); }
-    .timeline li.is-key::before { background: var(--orange); border-color: var(--orange); }
-    .timeline b { display: inline-block; min-width: 7.5em; color: var(--green); }
-    .parts-check { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 8px 0; }
-    .parts-check label { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border: 2px solid var(--line); border-radius: 10px; cursor: pointer; }
-    .parts-check label:has(input:checked) { border-color: var(--green); background: var(--green-light); }
-    .skills label { display: block; padding: 6px 0; }
-    .pick { display: grid; grid-template-columns: 1fr auto 1fr; gap: 8px 10px; align-items: center; margin: 10px 0; }
-    .pick-need, .pick-tool { padding: 10px 12px; border-radius: 10px; font-size: 14px; line-height: 1.5; }
-    .pick-need { background: var(--background); border: 2px dashed var(--line); }
-    .pick-tool { background: var(--green-light); border: 2px solid var(--green); }
-    .pick-tool b { display: block; color: var(--green); font-size: 16px; }
-    .pick-arrow { color: var(--gray); font-weight: bold; }
-    .pick-head { color: var(--gray); font-size: 12px; font-weight: bold; }
-    .look { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 0; padding: 0; list-style: none; }
-    .look li { padding: 4px 12px; border-radius: 999px; background: var(--background); border: 1px solid var(--line); font-size: 14px; }
-  </style>
   <script src="../config.js?v=20261201g"></script>
   <script src="../gate.js?v=20261201g" data-lesson="11"></script>
 </head>
@@ -37,21 +17,27 @@
   <section class="hero">
     <img src="https://raw.githubusercontent.com/KokiWakatsuki/berry-watch/main/static/images/farm.jpg" alt="ひだまり農園のビニールハウス">
     <div class="hero-text">
-      <h1>第11回　振り返りと次の相談</h1>
-      <p>やってきたことを並べ，次の相談を考える</p>
+      <h1>第11回　レビューと再納品</h1>
+      <p>確かめ合って，園主に届け直す</p>
     </div>
   </section>
 
   <nav class="progress" aria-label="進捗">
     <div class="progress-groups">
-      <div class="progress-group"><span>振り返り</span>
-        <div class="progress-dots"><button class="dot" data-step="1">1</button><button class="dot" data-step="2">2</button></div>
+      <div class="progress-group"><span>準備</span>
+        <div class="progress-dots"><button class="dot" data-step="1">1</button></div>
       </div>
-      <div class="progress-group"><span>次の相談</span>
-        <div class="progress-dots"><button class="dot" data-step="3">3</button></div>
+      <div class="progress-group"><span>確かめる</span>
+        <div class="progress-dots"><button class="dot" data-step="2">2</button><button class="dot" data-step="3">3</button></div>
       </div>
-      <div class="progress-group"><span>まとめ</span>
-        <div class="progress-dots"><button class="dot" data-step="4">4</button></div>
+      <div class="progress-group"><span>重なり</span>
+        <div class="progress-dots"><button class="dot" data-step="4">4</button><button class="dot" data-step="5">5</button></div>
+      </div>
+      <div class="progress-group"><span>届ける</span>
+        <div class="progress-dots"><button class="dot" data-step="6">6</button><button class="dot" data-step="7">7</button></div>
+      </div>
+      <div class="progress-group"><span>書く</span>
+        <div class="progress-dots"><button class="dot" data-step="8">8</button></div>
       </div>
     </div>
     <div class="progress-count" id="progress-count"></div>
@@ -59,26 +45,142 @@
 
   <main class="page">
 
+    <section class="card hook">
+      <div class="flow">
+        <div class="flow-box"><img src="../images/11/concept_review.jpg" alt="" style="width:96px;"><small>仲間の目</small></div>
+        <span class="flow-arrow">→</span>
+        <div class="flow-box"><img src="../images/11/concept_staging.jpg" alt="" style="width:96px;"><small>園主の目</small></div>
+        <span class="flow-arrow">→</span>
+        <div class="flow-box"><img src="../images/11/concept_revert.jpg" alt="" style="width:96px;"><small>戻し方</small></div>
+      </div>
+      <p class="hook-q">納める前の，3つの確認</p>
+    </section>
+
     <aside class="memo person">
-      <img src="../images/people/owner_happy.jpg" alt="">
-      <div><b>園主｜寒波の後</b><p>寒波の夜も，すぐ一覧が出て助かった．<br>実は，もう1つ相談があって……</p></div>
+      <img src="../images/people/senpai.jpg" alt="">
+      <div><b>先輩｜納める前に</b><p>自分以外の目で．園主と同じ画面で．<br>戻し方も決めておく．</p></div>
     </aside>
 
-    <!-- ===== ① 話の振り返り ===== -->
-    <section class="card printable" id="step-1">
+    <!-- ===== ① 起動 ===== -->
+    <section class="card" id="step-1">
       <div class="step-head">
         <span class="step-num">1</span>
-        <h2>何が起きていたか</h2>
+        <h2>アプリの起動</h2>
+        <span class="where vs">VS Code</span>
       </div>
-      <ul class="timeline">
-        <li><b>2025年2月</b>ベリーウォッチを納品．10分ごとの記録</li>
-        <li class="is-key"><b>2026年9月</b>園主の要望で，1分ごとに（Issue #1）</li>
-        <li><b>11月</b>一覧が遅い．記録が10倍の速さで増えていた</li>
-        <li><b>第7回</b>再現・測定・見積もりで原因を特定</li>
-        <li><b>第8回</b>今日の分だけ＋索引．寒波の前に納品</li>
-        <li><b>第9〜10回</b>低温の回数．AI の提案を確かめ，再納品</li>
-      </ul>
-      <div class="m2" data-hl="all">
+      <p class="hint">サーバーもセンサーも，VS Code の下のターミナルで</p>
+      <details>
+        <summary>画面の見本（どこに打つ？）</summary>
+        <div class="detail-body">
+      <div class="vsc">
+        <div class="vsc-bar">berry-watch [WSL: Ubuntu] - Visual Studio Code</div>
+        <div class="vsc-main">
+          <div class="vsc-icons"><span class="on">▤</span><span>⌕</span><span>⑂</span><span>▷</span><span>⊞</span></div>
+          <div class="vsc-side">BERRY-WATCH<br>▸ data<br>▸ static<br>app.py<br>sensor.py</div>
+          <div class="vsc-editor"><span class="cl">ファイルの中身</span></div>
+        </div>
+        <div class="vsc-term">
+          <div class="vsc-term-bar"><span>ターミナル</span><span><span class="mark">＋</span> ∨ 🗑 ✕</span></div>
+          <div class="vsc-term-body">
+<pre class="out">名前@PC名:~/berry-watch$ python3 sensor.py
+1号棟：10.2℃，75.3% を送信</pre>
+            <div class="vsc-tabs">bash<br><span class="on">bash</span></div>
+          </div>
+        </div>
+        <div class="vsc-status">&gt;&lt; WSL: Ubuntu　　main</div>
+      </div>
+          <p class="caption">下のターミナル：1つ目＝サーバー，2つ目＝センサー（右の一覧で切り替え）</p>
+        </div>
+      </details>
+      <ol class="actions" style="--step: '1'">
+        <li>
+          <p>Ubuntu で実行 → VS Code が開く</p>
+          <div class="cmd"><code data-tip="アプリのフォルダに移動し，VS Code で開く／開いたら Ubuntu の画面は閉じてよい">cd ~/berry-watch && code .</code><button class="copy">コピー</button></div>
+        </li>
+        <li>
+          <p>メニュー「ターミナル」→「新しいターミナル」（1つ目＝サーバー）</p>
+          <div class="cmd"><code data-tip="アプリを起動／Application startup complete. で完了">docker compose up</code><button class="copy">コピー</button></div>
+        </li>
+        <li>
+          <p>ターミナル右上の <b>＋</b>（2つ目＝センサー）</p>
+          <div class="cmd"><code data-tip="センサーの代わりを起動">python3 sensor.py</code><button class="copy">コピー</button></div>
+        </li>
+        <li>
+          <p>ブラウザで <a href="http://localhost:8000" target="_blank">localhost:8000</a></p>
+        </li>
+      </ol>
+      <details>
+        <summary>うまくいかないとき</summary>
+        <div class="detail-body">
+          <p><b>No such file or directory</b><br>→ アプリが未取得．第2回の「アプリの取得」から</p>
+          <p><b>左下に「WSL: Ubuntu」が出ない</b><br>→ VS Code を閉じて，1-1 をもう一度</p>
+          <p><b>permission denied</b>（docker）→ メンターと確認</p>
+        </div>
+      </details>
+      <div class="check-row">
+        <p class="done">8棟の温度の表示</p>
+        <label class="check"><input type="checkbox" data-step="1"><span class="check-off">確認したら押す</span><span class="check-on">✓ 確認済</span></label>
+      </div>
+    </section>
+
+    <section class="card" id="step-2">
+      <div class="step-head">
+        <span class="step-num">2</span>
+        <h2>仲間の Pull request をレビュー</h2>
+        <span class="where gh-where">GitHub</span>
+      </div>
+      <div class="picture">
+        <div class="overlay">
+          <img src="../images/11/concept_review.jpg" alt="同じ紙を一緒に見る2人">
+        </div>
+      </div>
+      <p class="hint">担当：メンターが決めた相手の1つ（自分のものは見ない）</p>
+      <ol class="actions" style="--step: '2'">
+        <li>
+          <p><a data-team href="https://github.com/{team}/pulls" target="_blank">github.com/{team}/pulls</a> → 担当の Pull request → Files changed</p>
+        </li>
+        <li>
+          <p>差分の中で，3つを確認</p>
+          <ul>
+            <li>数える条件の行 <code>if row["temperature"] … COLD_LIMIT:</code> を発見</li>
+            <li>記号が <code>&lt;</code>（7.9℃ は数える・8.0℃ は数えない）</li>
+            <li>ほかに，説明のない変更がない</li>
+          </ul>
+          <p class="hint">判断できない → コメントで質問（例：「この行は何のための変更ですか？」）</p>
+        </li>
+        <li>
+          <p>右上の「Review changes」→ 下の型で書く →「Approve」→「Submit review」</p>
+          <div class="cmd block"><code>確認したこと：
+- 数える条件が「8℃ 未満」（&lt;）
+-
+
+気になった所：
+- なし</code><button class="copy">コピー</button></div>
+        </li>
+      </ol>
+      <div class="gh">
+        <div class="gh-tabs"><span>Conversation</span><span>Commits</span><span class="on">Files changed</span></div>
+        <div class="gh-body" style="text-align:right;"><span class="gh-btn primary is-target">Review changes ▾</span></div>
+      </div>
+      <div class="check-row">
+        <p class="done">担当の Pull request に Approve</p>
+        <label class="check"><input type="checkbox" data-step="2"><span class="check-off">確認したら押す</span><span class="check-on">✓ 確認済</span></label>
+      </div>
+    </section>
+
+    <section class="card" id="step-3">
+      <div class="step-head">
+        <span class="step-num">3</span>
+        <h2>ステージング＝リハーサル</h2>
+        <span class="where br">スマホ</span>
+      </div>
+      <div class="picture">
+        <div class="overlay wide">
+          <img src="../images/11/concept_staging.jpg" alt="リハーサル用のハウスと本番のハウス">
+          <span class="on-pic label" style="left:29%; top:88%;">ステージング（確認用）</span><span class="on-pic label red" style="left:70%; top:88%;">本番（園主が見る）</span>
+        </div>
+      </div>
+      <div class="m2" data-hl="mentor phone">
         <div class="m2-pc">
           <span class="m2-name">自分の PC（Windows）</span>
           <div class="m2-row"><span class="m2-item k-vscode">VS Code</span><span class="m2-item k-browser">ブラウザ</span></div>
@@ -99,148 +201,289 @@
         <div class="m2-out k-phone">スマホ<small>園主の画面</small></div>
         </div>
       </div>
-      <p class="m2-cap">11回で使った場所．どこで何をしたか，指でたどって説明できる？</p>
-      <div class="predict">
-        <p class="predict-q">9月に園主が本当に欲しかったのは？</p>
-        <div class="predict-options">
-          <button type="button">1分ごとの記録</button>
-          <button type="button" data-right>冷え込みに早く気づくこと</button>
-        </div>
-        <div class="predict-answer" hidden><b>冷え込みに早く気づくこと</b>　1分ごとは，そのための手段の1つ<br>「それはつまり，急に冷えたらすぐ知りたい，ということですか？」と聞き返せば，別の作り方もありえた</div>
-      </div>
-      <label class="note-label" for="september">9月の変更のとき，何をしていれば防げた？</label>
-      <textarea class="note" data-id="september" id="september" placeholder="例：記録の数を見積もる／……"></textarea>
-      <div class="check-row">
-        <p class="done">防ぐ方法を記入</p>
-        <label class="check"><input type="checkbox" data-step="1"><span class="check-off">確認したら押す</span><span class="check-on">✓ 確認済</span></label>
-      </div>
-    </section>
+      <p class="m2-cap">ステージングも本番も，メンターの PC の中．園主が見るのは本番だけ</p>
+      <ol class="actions" style="--step: '3'">
+        <li><div class="wait-mentor">採用候補をステージングに反映．URL が届いたら <span style="white-space:nowrap">3-2 へ</span></div></li>
+        <li><p>スマホで開く → 一覧 → 3号棟の「低温の回数」→ 棟の画面</p></li>
+      </ol>
+      <textarea class="note" data-id="staging" id="staging" style="min-height:60px;" placeholder="園主の目で気づいたこと"></textarea>
 
-    <!-- ===== ② 道具の選び方 ===== -->
-    <section class="card printable" id="step-2">
-      <div class="step-head">
-        <span class="step-num">2</span>
-        <h2>なぜ，この道具だった？</h2>
-      </div>
-      <p>11回で使った道具は，園主の条件から選んでいた</p>
-      <div class="pick">
-        <span class="pick-head">条件</span><span></span><span class="pick-head">選んだ道具</span>
-        <div class="pick-need">農園は1つ<br>測るのは8棟</div><span class="pick-arrow">→</span>
-        <div class="pick-tool"><b>SQLite</b>ファイル1つで動く</div>
-        <div class="pick-need">作るのは学生<br>人も時間も少ない</div><span class="pick-arrow">→</span>
-        <div class="pick-tool"><b>Python ＋ FastAPI</b>読みやすく，API を短く書ける</div>
-        <div class="pick-need">画面は一覧とカードだけ</div><span class="pick-arrow">→</span>
-        <div class="pick-tool"><b>HTML ＋ JavaScript</b>ほかの道具を足さない</div>
-        <div class="pick-need">誰の PC でも<br>同じに動かしたい</div><span class="pick-arrow">→</span>
-        <div class="pick-tool"><b>docker</b>箱ごと配る（第2回）</div>
-      </div>
-      <div class="predict">
-        <p class="predict-q">データベースに SQLite を選んだ，一番の理由は？</p>
-        <div class="predict-options">
-          <button type="button">いちばん速いから</button>
-          <button type="button" data-right>この規模なら，ファイル1つで足りるから</button>
-          <button type="button">有名だから</button>
-        </div>
-        <div class="predict-answer" hidden><b>この規模なら，ファイル1つで足りるから</b>　データベース用のサーバーを別に立てなくてよい<br>条件が変われば選び直す．例：100の農園に広げて，サーバーを何台にも分けたら，ファイル1つの SQLite は共有しにくい → PostgreSQL などの，データベース専用のサーバーへ</div>
-      </div>
-      <p style="margin-top:14px;">道具を選ぶときに見るもの</p>
-      <ul class="look">
-        <li>条件（規模・人数・期限）</li>
-        <li>チームで扱えるか</li>
-        <li>使う人が多いか（調べれば答えが見つかる）</li>
-        <li>お金</li>
-      </ul>
-      <label class="note-label" for="pick" style="margin-top:14px;">自分が何かを作るなら，どの条件で道具を選ぶ？</label>
-      <textarea class="note" data-id="pick" id="pick" placeholder="例：作るもの：……／条件：……／選ぶ道具：……"></textarea>
       <div class="check-row">
-        <p class="done">SQLite を選んだ理由を予想</p>
-        <label class="check"><input type="checkbox" data-step="2"><span class="check-off">確認したら押す</span><span class="check-on">✓ 確認済</span></label>
-      </div>
-    </section>
-
-    <!-- ===== ③ 次の相談 ===== -->
-    <section class="card printable" id="step-3">
-      <div class="step-head">
-        <span class="step-num">3</span>
-        <h2>次の相談「土の水分も測りたい」</h2>
-      </div>
-      <div class="picture"><div class="overlay"><img src="../images/11/concept_soil.jpg" alt="いちごの株の横に挿した土の水分センサー"></div></div>
-      <p>メンターが園主の役．まず聞き取り（何が・いつから・どのくらい・何に困る・いつまでに）</p>
-      <p>変わりそうな部品は？（当てはまるものを全部）</p>
-      <div class="parts-check">
-        <label><input type="checkbox">センサー</label>
-        <label><input type="checkbox">データベースの表</label>
-        <label><input type="checkbox">サーバー</label>
-        <label><input type="checkbox">画面</label>
-      </div>
-      <details>
-        <summary>答えの例</summary>
-        <div class="detail-body">
-          <div class="terms">
-            <div class="term-row"><code>センサー</code><span>土の水分を測って送る（sensor.py の送る値）</span></div>
-            <div class="term-row"><code>データベースの表</code><span>readings に「土の水分」の列（schema.sql）</span></div>
-            <div class="term-row"><code>サーバー</code><span>受け取る値・返す値に追加（app.py の Reading と返事）</span></div>
-            <div class="term-row"><code>画面</code><span>カードに表示（index.html・list.js）</span></div>
-          </div>
-          <p>全部．「低温の回数」を足したときと同じく，部品を順にたどる<br>記録の数は増えない（同じ1件に列が増えるだけ）？ → これも確認</p>
-        </div>
-      </details>
-      <label class="note-label" for="consult">相談のまとめ（何が問題か・根拠・まだ分からないこと・次にすること）</label>
-      <textarea class="note" data-id="consult" id="consult" style="min-height:140px;" placeholder="何が問題か：&#10;根拠：&#10;まだ分からないこと：&#10;次にすること："></textarea>
-      <label class="note-label" for="question">園主に確かめる質問（1つ）</label>
-      <textarea class="note" data-id="question" id="question" style="min-height:60px;" placeholder="例：水分が分かったら，何を判断したいですか？"></textarea>
-      <div class="check-row">
-        <p class="done">まとめと質問を記入</p>
+        <p class="done">スマホで「低温の回数」を確認</p>
         <label class="check"><input type="checkbox" data-step="3"><span class="check-off">確認したら押す</span><span class="check-on">✓ 確認済</span></label>
       </div>
     </section>
 
-    <!-- ===== ④ できるようになったこと ===== -->
-    <section class="card printable" id="step-4">
+    <section class="card" id="step-4">
       <div class="step-head">
         <span class="step-num">4</span>
-        <h2>できるようになったこと</h2>
+        <h2>同じ行を，2人が変えたら</h2>
+        
       </div>
-      <div class="skills">
-        <label><input type="checkbox" data-skill="1"> 変数・if・for・リスト・辞書のコードを読める</label>
-        <label><input type="checkbox" data-skill="2"> 入力を受け取り，答えを出すプログラムを書ける</label>
-        <label><input type="checkbox" data-skill="3"> 遅さを再現し，測って原因を絞れる</label>
-        <label><input type="checkbox" data-skill="4"> 差分を読み，何を変えたかを説明できる</label>
-        <label><input type="checkbox" data-skill="5"> ブランチ・コミット・Pull request で変更を提案できる</label>
-        <label><input type="checkbox" data-skill="6"> コンフリクトを，両方の意図で解消できる</label>
-        <label><input type="checkbox" data-skill="7"> 相談を聞き取り，Issue と受入基準にできる</label>
-        <label><input type="checkbox" data-skill="8"> 条件から道具を選び，理由を説明できる</label>
+      <div class="picture">
+        <div class="overlay">
+          <img src="../images/11/concept_conflict.jpg" alt="同じ行に2枚の付箋">
+          <span class="on-pic big" style="left:39%; top:57%; font-size:20px;">扉も</span><span class="on-pic big" style="left:59%; top:58%; font-size:20px;">すぐに</span><span class="on-pic note-s" style="left:15%; top:70%;">先輩（main）</span><span class="on-pic note-s" style="left:85%; top:70%;">自分（わき道）</span><span class="on-pic label" style="left:50%; top:22%;">警告文の同じ1行</span>
+        </div>
       </div>
-      <label class="note-label" for="next" style="margin-top:12px;">この先，自分で伸ばしたいこと</label>
-      <textarea class="note" data-id="next" id="next" placeholder="例：アルゴリズムの問題を週に〇問．……"></textarea>
-      <p class="hint">伸ばし方：自分で考える・仲間と議論する・得意な人に聞く</p>
-      <button type="button" class="print no-print">PDF に保存（印刷 → PDF に保存）</button>
+      <p>警告文の同じ1行を，2人が別々に変えた</p>
+      <div class="predict">
+        <p class="predict-q">先輩の変更が入った main を，自分のわき道に取り込むと？</p>
+        <div class="predict-options"><button type="button">先輩の文になる</button><button type="button">自分の文のまま</button><button type="button" data-right>自動では取り込めず，人が直す</button></div>
+        <div class="predict-answer" hidden><b>自動では取り込めず，人が直す</b>　これが<span data-tip="同じ場所の変更が重なり，自動で取り込めない状態" data-tip-head="用語｜コンフリクト">コンフリクト</span>．失敗ではなく，相談の合図</div>
+      </div>
+      <p class="lead">正解：両方の意図を1行に<br>…暖房・換気窓・<span style="background:rgba(3,175,122,.3);">扉</span>を<span style="background:rgba(3,175,122,.3);">すぐに</span>確認してください．</p>
+
       <div class="check-row">
-        <p class="done">チェックと記入をして，PDF に保存</p>
+        <p class="done">理由と，目指す1行を確認</p>
         <label class="check"><input type="checkbox" data-step="4"><span class="check-off">確認したら押す</span><span class="check-on">✓ 確認済</span></label>
+      </div>
+    </section>
+
+    <section class="card" id="step-5">
+      <div class="step-head">
+        <span class="step-num">5</span>
+        <h2>コンフリクトの解消</h2>
+        <span class="where vs">VS Code</span>
+      </div>
+      <ol class="actions" style="--step: '5'">
+        <li>
+          <p>main から自分の枝を作る</p>
+          <div class="cmd"><code data-tip="main を最新にし，「alert-ユーザー名」の枝を作って移動">git switch main && git pull && git switch -c "alert-$(git config user.name)"</code><button class="copy">コピー</button></div>
+        </li>
+        <li>
+          <p><code>static/list.js</code> で「確認してください」→「すぐに確認してください」→ Ctrl + S</p>
+          <p class="hint">Ctrl + F →「確認してください」</p>
+        </li>
+        <li>
+          <p>記録</p>
+          <div class="cmd"><code data-tip="変更を記録">git commit -am "低温の警告文を「すぐに確認」に変更"</code><button class="copy">コピー</button></div>
+        </li>
+        <li>
+          <div class="wait-mentor">先輩の変更を main に取り込み中．合図が出たら <span style="white-space:nowrap">5-5 へ</span></div>
+        </li>
+        <li>
+          <p>main の最新を，自分の枝に取り込む</p>
+          <div class="cmd"><code data-tip="チームの最新を取得し，main の変更を今の枝に取り込む">git fetch && git merge origin/main</code><button class="copy">コピー</button></div>
+          <p class="hint"><code>CONFLICT (content): Merge conflict in static/list.js</code> → 予定どおり</p>
+        </li>
+        <li>
+          <p><code>static/list.js</code> を開く → 重なった所（色付きの5行）</p>
+          <div class="vsc big">
+            <div class="vsc-bar">static/list.js</div>
+            <div class="vsc-editor">
+              <span class="cl" style="display:block;">現在の変更を採用 | 入力側の変更を採用 | 両方の変更を採用 | 変更の比較</span>
+              <span class="cur">&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD (現在の変更)</span>
+              <span class="cur">  alertBar.textContent = `… 暖房と換気窓をすぐに確認してください．`;</span>
+              <span style="display:block;">=======</span>
+              <span class="inc">  alertBar.textContent = `… 暖房・換気窓・扉を確認してください．`;</span>
+              <span class="inc">&gt;&gt;&gt;&gt;&gt;&gt;&gt; origin/main (入力側の変更)</span>
+            </div>
+          </div>
+          <div class="terms">
+            <div class="term-row"><code>緑（現在の変更）</code><span>自分の枝の文．「すぐに」</span></div>
+            <div class="term-row"><code>青（入力側の変更）</code><span>main の文．先輩の「扉」</span></div>
+            <div class="term-row"><code>&lt;&lt;&lt; === &gt;&gt;&gt;</code><span>Git が付けた区切りの印．最後は全部消す</span></div>
+          </div>
+        </li>
+        <li>
+          <p><code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code> の行の先頭から，<code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code> の行の末尾までをドラッグで選択 → 貼り付け → Ctrl + S</p>
+          <div class="cmd"><code>  alertBar.textContent = `${coldHouseNames.join("・")} が ${coldLimit}℃ を下回っています．暖房・換気窓・扉をすぐに確認してください．`;</code><button class="copy">コピー</button></div>
+          <div class="before-after">
+            <span class="ba-label is-after">後</span><div class="code"><span class="line" style="white-space:pre-wrap;">  alertBar.textContent = `${coldHouseNames.join("・")} が ${coldLimit}℃ を下回っています．暖房・換気窓・<span class="hl">扉</span>を<span class="hl">すぐに</span>確認してください．`;</span></div>
+          </div>
+          <p class="hint">5行が1行に．上に出る「現在の変更を採用」などのボタンは使わない</p>
+        </li>
+        <li>
+          <p>解消を記録して送信</p>
+          <div class="cmd"><code data-tip="解消した結果を記録し，チームのリポジトリに送る">git commit -am "警告文の変更（扉・すぐに）を統合" && git push -u origin HEAD</code><button class="copy">コピー</button></div>
+          <p class="hint">→ GitHub の「Compare &amp; pull request」→ Create<br>（警告文の変更も，メンターが1つを採用）</p>
+        </li>
+      </ol>
+      <details>
+        <summary>うまくいかないとき</summary>
+        <div class="detail-body">
+          <p><b>CONFLICT が出ない（Already up to date）</b><br>→ 先輩の変更がまだ main にない．メンターと確認</p>
+          <p><b>途中で分からなくなった</b><br>→ 次で取り込む前に戻る → 5-5 から</p>
+          <div class="cmd"><code data-tip="取り込みを中止し，取り込む前の状態に戻す">git merge --abort</code><button class="copy">コピー</button></div>
+        </div>
+      </details>
+      <div class="check-row">
+        <p class="done">印 <code>&lt;&lt;&lt;</code>・<code>===</code>・<code>&gt;&gt;&gt;</code> がすべて消えた<br>警告文が「…扉をすぐに確認してください．」<br>（3号棟に 7.9℃ を送ると表示）</p>
+        <label class="check"><input type="checkbox" data-step="5"><span class="check-off">確認したら押す</span><span class="check-on">✓ 確認済</span></label>
+      </div>
+    </section>
+
+    <section class="card" id="step-6">
+      <div class="step-head">
+        <span class="step-num">6</span>
+        <h2>戻し方を決める</h2>
+        
+      </div>
+      <div class="picture">
+        <div class="overlay">
+          <img src="../images/11/concept_revert.jpg" alt="巻き戻しのボタン">
+          <span class="on-pic label" style="left:50%; top:88%;">戻るのはコードの変更だけ</span>
+        </div>
+        <div class="picture-labels"><span class="chip">記録（データ）は残る</span></div>
+      </div>
+      <ol class="actions" style="--step: '6'">
+        <li><p><b>チーム</b>　取り込んだ Pull request の「Revert」→ 戻す Pull request を Merge → 本番に反映</p></li>
+        <li><p><b>確認</b>　スマホで，カードから「低温の回数」が消えた</p></li>
+        <li><p><b>連絡</b>　園主に「戻した」→ 原因を調べ，直して出し直す</p></li>
+      </ol>
+      <div class="predict">
+        <p class="predict-q">Revert すると，データベースの記録も消える？</p>
+        <div class="predict-options"><button type="button">消える</button><button type="button" data-right>消えない</button></div>
+        <div class="predict-answer" hidden><b>消えない</b>　戻るのはコードだけ</div>
+      </div>
+
+      <div class="check-row">
+        <p class="done">戻す手順を確認</p>
+        <label class="check"><input type="checkbox" data-step="6"><span class="check-off">確認したら押す</span><span class="check-on">✓ 確認済</span></label>
+      </div>
+    </section>
+
+    <section class="card" id="step-7">
+      <div class="step-head">
+        <span class="step-num">7</span>
+        <h2>再納品</h2>
+        
+      </div>
+      <div class="wait-mentor">採用する Pull request を取り込み，本番に反映．合図が出たらスマホで確認</div>
+    <aside class="memo person">
+      <img src="../images/people/owner_happy.jpg" alt="">
+      <div><b>園主｜再納品</b><p>今朝は2回冷えたのか．<br>これなら見回りの順番が決められる．</p></div>
+    </aside>
+
+      <label class="note-label" for="mail">園主への連絡</label>
+      <textarea class="note" data-id="mail" id="mail" style="min-height:100px;" placeholder="変えたこと：&#10;確認したこと：&#10;困ったときの連絡先："></textarea>
+
+      <div class="check-row">
+        <p class="done">本番で確認・連絡を記入</p>
+        <label class="check"><input type="checkbox" data-step="7"><span class="check-off">確認したら押す</span><span class="check-on">✓ 確認済</span></label>
+      </div>
+    </section>
+
+    <section class="card practice" id="step-8">
+      <div class="step-head">
+        <span class="step-num">8</span>
+        <h2>解き直し</h2>
+      </div>
+      <p class="lead">3問から1問を選ぶ．前に解けなかった型から</p>
+
+      <h3>問1　判定の型</h3>
+      <p>湿度を受け取り，90.0 以上なら <code>多湿</code>，それ以外は <code>適正</code></p>
+      <div class="io">
+        <div><b>入力例</b><pre>92.5</pre></div>
+        <div><b>出力例</b><pre>多湿</pre></div>
+      </div>
+      <div class="judge" data-id="10-1">
+        <script type="text/plain" class="starter">humidity = float(input())
+
+</script>
+        <script type="application/json" class="tests">[
+          {"in": "92.5", "out": "多湿"},
+          {"in": "90.0", "out": "多湿"},
+          {"in": "89.9", "out": "適正"}
+        ]</script>
+      </div>
+      <details>
+        <summary>解答例</summary>
+        <div class="detail-body">
+<div class="code"><span class="line">humidity = float(input())</span><span class="line"><span class="k">if</span> humidity &gt;= 90.0:</span><span class="line">    print(<span class="s">"多湿"</span>)</span><span class="line"><span class="k">else</span>:</span><span class="line">    print(<span class="s">"適正"</span>)</span></div>
+        </div>
+      </details>
+
+      <h3>問2　リストと for の型</h3>
+      <p>温度のリストの平均を，小数第1位まで出力（<code>sum</code> は使わない）</p>
+      <div class="io">
+        <div><b>入力例</b><pre>3
+9.0
+7.0
+11.0</pre></div>
+        <div><b>出力例</b><pre>9.0</pre></div>
+      </div>
+      <div class="judge" data-id="10-2">
+        <script type="text/plain" class="starter">n = int(input())
+temperatures = []
+for i in range(n):
+    temperatures.append(float(input()))
+
+# 小数第1位までの出力：print(round(値, 1))
+</script>
+        <script type="application/json" class="tests">[
+          {"in": "3\n9.0\n7.0\n11.0", "out": "9.0"},
+          {"in": "2\n8.0\n9.5", "out": "8.8"},
+          {"in": "1\n-2.0", "out": "-2.0"}
+        ]</script>
+      </div>
+      <details>
+        <summary>解答例</summary>
+        <div class="detail-body">
+<div class="code"><span class="line">total = 0</span><span class="line"><span class="k">for</span> t <span class="k">in</span> temperatures:</span><span class="line">    total = total + t</span><span class="line">print(round(total / n, 1))</span></div>
+        </div>
+      </details>
+
+      <h3>問3　辞書の型</h3>
+      <p>記録の数を，棟の番号の小さい順に「棟 件数」で出力（記録のある棟だけ）</p>
+      <div class="io">
+        <div><b>入力例</b><pre>4
+3 7.2
+1 9.1
+3 7.5
+1 10.0</pre></div>
+        <div><b>出力例</b><pre>1 2
+3 2</pre></div>
+      </div>
+      <div class="judge" data-id="10-3">
+        <script type="text/plain" class="starter">n = int(input())
+readings = []
+for i in range(n):
+    house_id, temperature = input().split()
+    readings.append({"house_id": int(house_id), "temperature": float(temperature)})
+
+</script>
+        <script type="application/json" class="tests">[
+          {"in": "4\n3 7.2\n1 9.1\n3 7.5\n1 10.0", "out": "1 2\n3 2"},
+          {"in": "3\n8 1.0\n2 2.0\n8 3.0", "out": "2 1\n8 2"},
+          {"in": "1\n5 9.9", "out": "5 1"}
+        ]</script>
+      </div>
+      <details>
+        <summary>ヒント</summary>
+        <div class="detail-body"><p>辞書で数える：<code>counts = {}</code>．棟の番号を名前に<br>名前があるかは <code>house_id in counts</code>．小さい順は <code>sorted(counts)</code></p></div>
+      </details>
+      <details>
+        <summary>解答例</summary>
+        <div class="detail-body">
+<div class="code"><span class="line">counts = {}</span><span class="line"><span class="k">for</span> reading <span class="k">in</span> readings:</span><span class="line">    house_id = reading[<span class="s">"house_id"</span>]</span><span class="line">    <span class="k">if</span> house_id <span class="k">in</span> counts:</span><span class="line">        counts[house_id] = counts[house_id] + 1</span><span class="line">    <span class="k">else</span>:</span><span class="line">        counts[house_id] = 1</span><span class="line"><span class="k">for</span> house_id <span class="k">in</span> sorted(counts):</span><span class="line">    print(house_id, counts[house_id])</span></div>
+        </div>
+      </details>
+      <div class="check-row">
+        <p class="done">どれか1問が全問正解</p>
+        <label class="check"><input type="checkbox" data-step="8"><span class="check-off">確認したら押す</span><span class="check-on">✓ 確認済</span></label>
       </div>
     </section>
 
     <section class="card finish" id="finish" hidden>
       <img src="https://raw.githubusercontent.com/KokiWakatsuki/berry-watch/main/static/images/farm.jpg" alt="">
-      <span class="stamp">全11回 完了</span>
-      <h2>おつかれさまでした</h2>
+      <span class="stamp">第11回 完了</span>
+      <h2>再納品できた</h2>
       <ul class="goal">
-        <li>アプリを動かし，読み，直し，届けた</li>
-        <li>園主の相談を，記録と基準にした</li>
+        <li>仲間の目・園主の目</li>
+        <li>コンフリクトの解消</li>
+        <li>戻し方と再納品</li>
       </ul>
+    </section>
+
+    <section class="card">
+      <h2>終了</h2>
+      <p class="closable">各ターミナルで Ctrl + C → VS Code・ブラウザを閉じる</p>
     </section>
 
   </main>
 
-  <script>
-    // できるようになったことのチェックも保存する
-    for (const box of document.querySelectorAll("[data-skill], .parts-check input")) {
-      const key = `mentor-study-11-${box.dataset.skill || box.parentElement.textContent.trim()}`;
-      box.checked = localStorage.getItem(key) === "1";
-      box.addEventListener("change", () => localStorage.setItem(key, box.checked ? "1" : "0"));
-    }
-  </script>
   <script src="../tip.js?v=20261201g"></script>
   <script src="../page.js?v=20261201g"></script>
   <script src="../lesson.js?v=20261201g"></script>

@@ -12,10 +12,10 @@
 index.html        講義資料の一覧
 02/〜11/          各回の資料（index.html）
 style.css         スタイル
-lesson.css        第3回以降の部品のスタイル（予想・コードを追う・練習問題など）
+lesson.css        第4回以降の部品のスタイル（予想・コードを追う・練習問題など）
 tip.js            用語の吹き出し
 page.js           コピーボタン・確認済のチェック・進捗
-lesson.js         第3回以降の部品の動き
+lesson.js         第4回以降の部品の動き
 judge-worker.js   練習問題の Python をブラウザ内で実行（Pyodide）
 config.js         期ごとの設定（チームのリポジトリ名・公開する回）
 gate.js           公開前の回を「準備中」にする（確認は URL に ?preview）

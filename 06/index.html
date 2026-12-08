@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>第6回 園主からの相談 | メンター勉強会</title>
+  <title>第6回 記録1件と変更の履歴 | メンター勉強会</title>
   <link rel="stylesheet" href="../style.css?v=20261201g">
   <link rel="stylesheet" href="../lesson.css?v=20261201g">
   <script src="../config.js?v=20261201g"></script>
@@ -17,18 +17,24 @@
   <section class="hero">
     <img src="https://raw.githubusercontent.com/KokiWakatsuki/berry-watch/main/static/images/farm.jpg" alt="ひだまり農園のビニールハウス">
     <div class="hero-text">
-      <h1>第6回　園主からの相談</h1>
-      <p>チームに参加し，相談を記録に残す</p>
+      <h1>第6回　記録1件と変更の履歴</h1>
+      <p>データの形と，前任者が変えたこと</p>
     </div>
   </section>
 
   <nav class="progress" aria-label="進捗">
     <div class="progress-groups">
-      <div class="progress-group"><span>GitHub</span>
-        <div class="progress-dots"><button class="dot" data-step="1">1</button><button class="dot" data-step="2">2</button><button class="dot" data-step="3">3</button></div>
+      <div class="progress-group"><span>準備</span>
+        <div class="progress-dots"><button class="dot" data-step="1">1</button></div>
       </div>
-      <div class="progress-group"><span>相談</span>
-        <div class="progress-dots"><button class="dot" data-step="4">4</button><button class="dot" data-step="5">5</button></div>
+      <div class="progress-group"><span>データ</span>
+        <div class="progress-dots"><button class="dot" data-step="2">2</button><button class="dot" data-step="3">3</button><button class="dot" data-step="4">4</button></div>
+      </div>
+      <div class="progress-group"><span>履歴</span>
+        <div class="progress-dots"><button class="dot" data-step="5">5</button></div>
+      </div>
+      <div class="progress-group"><span>書く</span>
+        <div class="progress-dots"><button class="dot" data-step="6">6</button></div>
       </div>
     </div>
     <div class="progress-count" id="progress-count"></div>
@@ -37,39 +43,78 @@
   <main class="page">
 
     <section class="card hook">
-      <img src="../images/06/owner_phone.jpg" alt="電話をかける園主" style="width:100%; border-radius:12px;">
-      <p class="hook-q">「朝いちばんに一覧を開くと，<br>なかなか出てこない．来週は寒波なんだ」</p>
+      <div class="flow">
+        <div class="flow-box"><img src="../images/parts/sensor.jpg" alt="" style="width:64px;"><small>センサー</small></div><span class="flow-arrow">→</span>
+        <div class="flow-box"><img src="../images/parts/database.jpg" alt="" style="width:64px;"><small>データベース</small></div><span class="flow-arrow">→</span>
+        <div class="flow-box"><img src="../images/parts/server.jpg" alt="" style="width:64px;"><small>サーバー</small></div><span class="flow-arrow">→</span>
+        <div class="flow-box"><img src="../images/parts/screen.jpg" alt="" style="width:64px;"><small>画面</small></div>
+      </div>
+      <p class="hook-q">1件の記録は，旅の途中で<br>どんな形をしている？</p>
     </section>
 
     <aside class="memo person">
       <img src="../images/people/senpai.jpg" alt="">
-      <div><b>先輩｜チームのリポジトリ</b><p>相談は記録に残す．<br>今回から，チーム専用の GitHub で．</p></div>
+      <div><b>先輩｜引き継ぎ 3</b><p>アプリは2025年2月に納品．<br>その後の変更は，全部履歴に残っている．</p></div>
     </aside>
 
+    <!-- ===== ① 起動 ===== -->
     <section class="card" id="step-1">
       <div class="step-head">
         <span class="step-num">1</span>
-        <h2>GitHub のアカウント</h2>
-        <span class="where br">ブラウザ</span>
+        <h2>アプリの起動</h2>
+        <span class="where vs">VS Code</span>
       </div>
-      <div class="picture">
-        <div class="overlay">
-          <img src="../images/06/concept_github.jpg" alt="クラウドとノートPCの間を行き来する矢印">
-          <span class="on-pic tag" style="left:46%; top:38%; font-size:clamp(12px, 3.1cqw, 14px);">berry-watch</span><span class="on-pic tag" style="left:18%; top:79%;">あなた</span><span class="on-pic tag" style="left:50%; top:79%;">仲間</span><span class="on-pic tag" style="left:82%; top:79%;">仲間</span>
+      <p class="hint">サーバーもセンサーも，VS Code の下のターミナルで</p>
+      <details>
+        <summary>画面の見本（どこに打つ？）</summary>
+        <div class="detail-body">
+      <div class="vsc">
+        <div class="vsc-bar">berry-watch [WSL: Ubuntu] - Visual Studio Code</div>
+        <div class="vsc-main">
+          <div class="vsc-icons"><span class="on">▤</span><span>⌕</span><span>⑂</span><span>▷</span><span>⊞</span></div>
+          <div class="vsc-side">BERRY-WATCH<br>▸ data<br>▸ static<br>app.py<br>sensor.py</div>
+          <div class="vsc-editor"><span class="cl">ファイルの中身</span></div>
         </div>
-        <div class="picture-labels"><span class="chip blue"><code>push</code>送る</span><span class="chip"><code>pull</code>受け取る</span></div>
+        <div class="vsc-term">
+          <div class="vsc-term-bar"><span>ターミナル</span><span><span class="mark">＋</span> ∨ 🗑 ✕</span></div>
+          <div class="vsc-term-body">
+<pre class="out">名前@PC名:~/berry-watch$ python3 sensor.py
+1号棟：10.2℃，75.3% を送信</pre>
+            <div class="vsc-tabs">bash<br><span class="on">bash</span></div>
+          </div>
+        </div>
+        <div class="vsc-status">&gt;&lt; WSL: Ubuntu　　main</div>
       </div>
-      <p class="hint">チームの共有の棚．3人の PC と行き来する．アカウントがある人は 1-3 だけ</p>
+          <p class="caption">下のターミナル：1つ目＝サーバー，2つ目＝センサー（右の一覧で切り替え）</p>
+        </div>
+      </details>
       <ol class="actions" style="--step: '1'">
-        <li><p><a href="https://github.com/signup" target="_blank">github.com/signup</a> → メール → パスワード → <span data-tip="英数字とハイフン．あとから変えにくい／本名でなくてよい" data-tip-head="入力｜Username">ユーザー名</span> → 届いた数字</p></li>
-        <li><p><span data-tip="パスワードに加えて，スマホでもう1段確認する仕組み" data-tip-head="用語｜2段階認証">2段階認証</span>（求められたら）→ スマホの認証アプリで QR</p>
-          <p class="caution">回復コード（recovery codes）は必ず保存</p></li>
-        <li><p>ユーザー名をメンターに</p>
-          <div class="wait-mentor">招待が届いたら <span style="white-space:nowrap">3-1 へ</span></div></li>
+        <li>
+          <p>Ubuntu で実行 → VS Code が開く</p>
+          <div class="cmd"><code data-tip="アプリのフォルダに移動し，VS Code で開く／開いたら Ubuntu の画面は閉じてよい">cd ~/berry-watch && code .</code><button class="copy">コピー</button></div>
+        </li>
+        <li>
+          <p>メニュー「ターミナル」→「新しいターミナル」（1つ目＝サーバー）</p>
+          <div class="cmd"><code data-tip="アプリを起動／Application startup complete. で完了">docker compose up</code><button class="copy">コピー</button></div>
+        </li>
+        <li>
+          <p>ターミナル右上の <b>＋</b>（2つ目＝センサー）</p>
+          <div class="cmd"><code data-tip="センサーの代わりを起動">python3 sensor.py</code><button class="copy">コピー</button></div>
+        </li>
+        <li>
+          <p>ブラウザで <a href="http://localhost:8000" target="_blank">localhost:8000</a></p>
+        </li>
       </ol>
-
+      <details>
+        <summary>うまくいかないとき</summary>
+        <div class="detail-body">
+          <p><b>No such file or directory</b><br>→ アプリが未取得．第2回の「アプリの取得」から</p>
+          <p><b>左下に「WSL: Ubuntu」が出ない</b><br>→ VS Code を閉じて，1-1 をもう一度</p>
+          <p><b>permission denied</b>（docker）→ メンターと確認</p>
+        </div>
+      </details>
       <div class="check-row">
-        <p class="done">GitHub にログインできる</p>
+        <p class="done">8棟の温度の表示</p>
         <label class="check"><input type="checkbox" data-step="1"><span class="check-off">確認したら押す</span><span class="check-on">✓ 確認済</span></label>
       </div>
     </section>
@@ -77,45 +122,32 @@
     <section class="card" id="step-2">
       <div class="step-head">
         <span class="step-num">2</span>
-        <h2>Ubuntu と GitHub の接続</h2>
-        <span class="where ub">Ubuntu</span>
+        <h2>記録1件＝項目名付きのカード</h2>
+        
       </div>
-      <p class="hint">Ubuntu の画面と，ブラウザを行き来する</p>
-      <ol class="actions" style="--step: '2'">
-        <li><div class="cmd"><code data-tip="GitHub の道具（gh）をインストール／パスワードは Ubuntu 用">sudo apt install -y gh</code><button class="copy">コピー</button></div></li>
-        <li><div class="cmd"><code data-tip="ブラウザで GitHub にログインし，この Ubuntu から使えるようにする">gh auth login --hostname github.com --git-protocol https --web</code><button class="copy">コピー</button></div>
-          <details open>
-            <summary>表示と操作</summary>
-            <div class="detail-body">
-              <p><span class="where ub">Ubuntu</span>　<code>Authenticate Git…?</code> → Y → Enter<br><code>one-time code: ABCD-1234</code> → 8文字を控えて Enter</p>
-              <p><span class="where br">ブラウザ</span>　開かない → <a href="https://github.com/login/device" target="_blank">github.com/login/device</a><br>8文字 → Continue → Authorize</p>
-              <p><span class="where ub">Ubuntu</span>　<code>✓ Logged in as あなたの名前</code></p>
-            </div>
-          </details></li>
-        <li><div class="cmd"><code data-tip="変更の記録（コミット）に付ける名前とメールを設定">curl -fsSL https://kokiwakatsuki.github.io/mentor-study/ubuntu/git-setup.sh | bash</code><button class="copy">コピー</button></div>
-          <p class="hint">「○ 設定完了」→ OK</p></li>
-      </ol>
-      <details>
-        <summary>うまくいかないとき</summary>
-        <div class="detail-body">
-          <p><b>Unable to locate package gh</b> → <code>sudo apt update</code> → 2-1</p>
-          <p><b>× GitHub に未ログイン</b> → 2-2 をもう一度</p>
+      <div class="picture">
+        <div class="overlay wide">
+          <img src="../images/06/concept_dict.jpg" alt="項目名の付いたカード">
+          <span class="on-pic tag white" style="left:24%; top:37%;">house_id</span><span class="on-pic big" style="left:60%; top:35%;">3</span><span class="on-pic tag white" style="left:25%; top:52%;">measured_at</span><span class="on-pic big small" style="left:60%; top:51%;">06:30</span><span class="on-pic tag white" style="left:26%; top:67%;">temperature</span><span class="on-pic big blue" style="left:61%; top:66%;">7.2</span>
         </div>
-      </details>
+      </div>
+<div class="code"><span class="line">reading = {<span class="s">"house_id"</span>: 3, <span class="s">"measured_at"</span>: <span class="s">"06:30"</span>, <span class="s">"temperature"</span>: 7.2}</span><span class="line">print(reading[<span class="s">"temperature"</span>])</span></div>
+      <p class="hint"><span data-tip="名前（キー）と値の組をまとめたもの" data-tip-head="用語｜辞書">辞書</span>：項目名で取り出す．リストは番号で取り出す</p>
+      <div class="predict">
+        <p class="predict-q">画面に出るのは？</p>
+        <div class="predict-options"><button type="button">3</button><button type="button" data-right>7.2</button><button type="button">temperature</button></div>
+        <div class="predict-answer" hidden><b>7.2</b>　temperature の欄の値</div>
+      </div>
 
       <div class="check-row">
-        <p class="done"><code>Logged in as</code>・「○ 設定完了」</p>
+        <p class="done">答えを確認</p>
         <label class="check"><input type="checkbox" data-step="2"><span class="check-off">確認したら押す</span><span class="check-on">✓ 確認済</span></label>
       </div>
     </section>
 
-    <section class="card" id="step-3">
-      <div class="step-head">
-        <span class="step-num">3</span>
-        <h2>チームのリポジトリに参加</h2>
-        <span class="where vs">VS Code</span>
-      </div>
-      <div class="m2" data-hl="git public team">
+    <section class="card">
+      <h2>PC の中の地図</h2>
+      <div class="m2" data-hl="db git public">
         <div class="m2-pc">
           <span class="m2-name">自分の PC（Windows）</span>
           <div class="m2-row"><span class="m2-item k-vscode">VS Code</span><span class="m2-item k-browser">ブラウザ</span></div>
@@ -131,27 +163,39 @@
           </div>
         </div>
         <div class="m2-side">
-          <div class="m2-cloud k-github"><b>GitHub</b><span class="m2-item k-public">手本（公開）</span><span class="m2-item k-team">チーム（非公開）</span></div>
+          <div class="m2-cloud k-github"><b>GitHub</b><span class="m2-item k-public">手本（公開）</span></div>
         </div>
       </div>
-      <p class="m2-cap">手元の .git の行き先（origin）を，手本（公開）→ チーム（非公開）に変える</p>
+      <p class="m2-cap">今日見る3か所：箱の中のサーバーが書く house.db／手元の履歴 .git／GitHub の手本の Issue・PR</p>
+    </section>
+
+    <section class="card" id="step-3">
+      <div class="step-head">
+        <span class="step-num">3</span>
+        <h2>表＝カードの束</h2>
+        <span class="where vs">VS Code</span>
+      </div>
+      <div class="db" style="border:1px solid var(--line); border-radius:10px; overflow:hidden;">
+        <table>
+          <thead><tr><th>house_id</th><th>measured_at</th><th>temperature</th></tr></thead>
+          <tbody>
+            <tr class="read"><td>3</td><td>2026-11-24 06:30</td><td>7.2</td></tr>
+            <tr><td>4</td><td>2026-11-24 06:30</td><td>9.1</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>1行＝カード1枚．列＝項目名</p>
       <ol class="actions" style="--step: '3'">
-        <li><p><a data-team href="https://github.com/{team}/invitations" target="_blank">招待のページ</a> → Accept invitation</p></li>
-        <li><p>Ubuntu で <code>cd ~/berry-watch && code .</code> → VS Code のターミナル</p></li>
-        <li><div class="cmd"><code data-team data-tip="取得・送信先（origin）を，チームのリポジトリに">git remote set-url origin https://github.com/{team}.git</code><button class="copy">コピー</button></div></li>
-        <li><div class="cmd"><code data-tip="チームの最新を受け取る">git pull</code><button class="copy">コピー</button></div>
-          <p class="hint">左の一覧に <code>sample_data.py</code>（先輩の追加）</p></li>
+        <li><p>左の一覧 → <code>data</code> → <code>house.db</code></p></li>
+        <li><p>左上の一覧 → <code>readings</code></p></li>
       </ol>
       <details>
         <summary>うまくいかないとき</summary>
-        <div class="detail-body">
-          <p><b>Repository not found</b> → 3-1 の承諾を確認</p>
-          <p><b>Not possible to fast-forward</b> → 自分の変更が残っている．メンターと確認</p>
-        </div>
+        <div class="detail-body"><p><b>文字化けした画面</b> → 拡張機能「SQLite Viewer」がない．第2回の ⑥-3</p></div>
       </details>
 
       <div class="check-row">
-        <p class="done"><code>sample_data.py</code> が届いた</p>
+        <p class="done">センサーの記録の行</p>
         <label class="check"><input type="checkbox" data-step="3"><span class="check-off">確認したら押す</span><span class="check-on">✓ 確認済</span></label>
       </div>
     </section>
@@ -159,22 +203,27 @@
     <section class="card" id="step-4">
       <div class="step-head">
         <span class="step-num">4</span>
-        <h2>相談の聞き取り</h2>
-        
+        <h2>サーバーの返事＝封筒の中身</h2>
+        <span class="where br">ブラウザ</span>
       </div>
-      <p>メンターが園主の役．5つを聞く</p>
-      <div class="picture-labels" style="margin:0 0 12px;">
-        <span class="chip">何が</span><span class="chip">いつから</span><span class="chip">どのくらい</span><span class="chip">何に困る</span><span class="chip">いつまでに</span>
+      <p><a href="http://localhost:8000/api/houses/3/today" target="_blank">localhost:8000/api/houses/3/today</a> を開く</p>
+      <p class="hint">1行で出たら，上の「プリティプリント」（整形）にチェック</p>
+      <div class="pair">
+<div class="code"><span class="line">{</span><span class="line">  <span class="s">"house_id"</span>: 3,</span><span class="line">  <span class="s">"has_data"</span>: true,</span><span class="line">  <span class="s">"measured_at"</span>: <span class="s">"… 21:12"</span>,</span><span class="line is-mark">  <span class="s">"temperature"</span>: 10.4,</span><span class="line">  <span class="s">"humidity"</span>: 76.1,</span><span class="line is-mark">  <span class="s">"max"</span>: 10.9,</span><span class="line is-mark">  <span class="s">"min"</span>: 9.6,</span><span class="line">  <span class="s">"is_cold"</span>: false</span><span class="line">}</span></div>
+        <div class="flow" style="flex-direction:column; align-items:stretch; margin:0;">
+          <div class="flow-box"><small>temperature</small><b>大きな温度</b></div>
+          <div class="flow-box"><small>max ／ min</small><b>本日最高・最低</b></div>
+        </div>
       </div>
-      <p class="hint">「遅い」→ 何秒？　園主の言葉は「 」，自分の推測は（推測）</p>
-      <details>
-        <summary>質問の例</summary>
-        <div class="detail-body"><p>どの画面で？　ほかの画面は？<br>急に？　だんだん？<br>最近，何か変えたことは？</p></div>
-      </details>
-      <textarea class="note" data-id="hearing" id="hearing" style="min-height:140px;" placeholder="聞き取りのメモ"></textarea>
+      <p class="hint" style="margin-top:10px;">画面が裏で受け取る封筒の中身．形は辞書と同じ（<span data-tip="サーバーと画面の間で，辞書の形のデータを送る書き方" data-tip-head="用語｜JSON">JSON</span>）</p>
+      <div class="predict">
+        <p class="predict-q">URL の 3 を 9 にしたら？</p>
+        <div class="predict-options"><button type="button">9号棟の値</button><button type="button">何も出ない</button><button type="button" data-right>「ない」という返事</button></div>
+        <div class="predict-answer" hidden><b>「ない」という返事</b>　<code>{"detail":"9 という棟はありません"}</code></div>
+      </div>
 
       <div class="check-row">
-        <p class="done">5つをメモ</p>
+        <p class="done">3号棟のカードと数値が一致</p>
         <label class="check"><input type="checkbox" data-step="4"><span class="check-off">確認したら押す</span><span class="check-on">✓ 確認済</span></label>
       </div>
     </section>
@@ -182,48 +231,131 @@
     <section class="card" id="step-5">
       <div class="step-head">
         <span class="step-num">5</span>
-        <h2>Issue に記録</h2>
-        <span class="where gh-where">GitHub</span>
+        <h2>履歴＝変更のアルバム</h2>
+        <span class="where vs">VS Code</span>
+      </div>
+      <div class="picture">
+        <div class="overlay wide">
+          <img src="../images/06/concept_history.jpg" alt="変更の写真が並ぶ時間の線">
+          <span class="on-pic note-s" style="left:12%; top:42%;">25/02<br>作成</span><span class="on-pic note-s" style="left:31%; top:42%;">26/03<br>警告文</span><span class="on-pic note-s red" style="left:50%; top:42%;">26/09<br>10分<br>→1分</span><span class="on-pic note-s" style="left:69%; top:42%;">26/09<br>取り込み</span><span class="on-pic note-s" style="left:88%; top:42%;">26/11<br>設定</span>
+        </div>
       </div>
       <ol class="actions" style="--step: '5'">
-        <li><p><b>代表1人</b>　<a data-team href="https://github.com/{team}/issues/new" target="_blank">新しい Issue</a> → 下の型を貼って埋める → Create</p>
-          <div class="cmd block"><code>## 相談の内容（園主の言葉）
-
-## 聞き取り
-- 何が：
-- いつから：
-- どのくらい：
-- 何に困る：
-- いつまでに：
-- そのほか：
-
-## 受入基準（直ったと言える条件）
-- [ ] </code><button class="copy">コピー</button></div></li>
-        <li><p><b>全員</b>　受入基準を園主と決める</p>
-          <p class="hint">例：一覧の表示時間 1秒未満／表示内容は今と同じ</p></li>
-        <li><p><b>ほかの2人</b>　足りない情報をコメント</p></li>
+        <li><p>ソース管理 → 上の <span data-tip="線と点のアイコン（View Git Graph）／見つからない → Ctrl + Shift + P →「Git Graph: View Git Graph」" data-tip-head="場所｜Git Graph">Git Graph</span> → 1行＝1枚の写真（<span data-tip="変更をまとめて記録したもの．日時・作者・説明つき" data-tip-head="用語｜コミット">コミット</span>）</p></li>
+        <li><p>「センサーの送信間隔を10分から1分に変更」→ <code>sensor.py</code></p>
+<pre class="diff">
+-INTERVAL_SECONDS = 600                             # 送信間隔（秒）
++INTERVAL_SECONDS = 60                              # 送信間隔（秒）
+</pre>
+        </li>
+        <li><p>理由を GitHub で：<a href="https://github.com/KokiWakatsuki/berry-watch/issues/1" target="_blank">Issue #1</a>（相談の記録）→ <a href="https://github.com/KokiWakatsuki/berry-watch/pull/2" target="_blank">PR #2</a>（変更の提案）</p></li>
       </ol>
+      <label class="note-label" for="history">いつ・誰の要望で・何を変えた？</label>
+      <textarea class="note" data-id="history" id="history" style="min-height:60px;"></textarea>
 
       <div class="check-row">
-        <p class="done">Issue に受入基準まで</p>
+        <p class="done">9月の変更を記入</p>
         <label class="check"><input type="checkbox" data-step="5"><span class="check-off">確認したら押す</span><span class="check-on">✓ 確認済</span></label>
+      </div>
+    </section>
+
+    <section class="card practice" id="step-6">
+      <div class="step-head">
+        <span class="step-num">6</span>
+        <h2>記録を数える</h2>
+      </div>
+      <p class="hint">入力は受け取り済み（readings に，辞書のリストで）．続きを書く</p>
+
+      <h3>問1　3号棟の記録の数</h3>
+      <p>記録のうち，house_id が 3 のものの数を出力</p>
+      <div class="io">
+        <div><b>入力例（1行目は記録の数．以降は「棟 温度」）</b><pre>4
+3 7.2
+4 9.1
+3 7.5
+1 10.0</pre></div>
+        <div><b>出力例</b><pre>2</pre></div>
+      </div>
+      <div class="judge" data-id="05-1">
+        <script type="text/plain" class="starter">n = int(input())
+readings = []
+for i in range(n):
+    house_id, temperature = input().split()
+    readings.append({"house_id": int(house_id), "temperature": float(temperature)})
+
+# ここから書く（readings の1件は {"house_id": 3, "temperature": 7.2} の形）
+</script>
+        <script type="application/json" class="tests">[
+          {"in": "4\n3 7.2\n4 9.1\n3 7.5\n1 10.0", "out": "2"},
+          {"in": "2\n1 9.0\n2 8.5", "out": "0"},
+          {"in": "5\n3 1.0\n3 2.0\n3 3.0\n3 4.0\n3 5.0", "out": "5"}
+        ]</script>
+      </div>
+      <details>
+        <summary>ヒント</summary>
+        <div class="detail-body"><p><code>for reading in readings:</code> で1件ずつ<br><code>reading["house_id"] == 3</code> なら数を増やす（<code>==</code> は「等しい」）</p></div>
+      </details>
+      <details>
+        <summary>解答例</summary>
+        <div class="detail-body">
+<div class="code"><span class="line">count = 0</span><span class="line"><span class="k">for</span> reading <span class="k">in</span> readings:</span><span class="line">    <span class="k">if</span> reading[<span class="s">"house_id"</span>] == 3:</span><span class="line">        count = count + 1</span><span class="line">print(count)</span></div>
+        </div>
+      </details>
+
+      <h3>問2　3号棟の最低（続き）</h3>
+      <p>3号棟の記録の中で，最低の温度を出力．3号棟の記録は必ず1件以上</p>
+      <div class="io">
+        <div><b>入力例</b><pre>4
+3 7.2
+4 6.1
+3 7.5
+1 10.0</pre></div>
+        <div><b>出力例</b><pre>7.2</pre></div>
+      </div>
+      <div class="judge" data-id="05-2">
+        <script type="text/plain" class="starter">n = int(input())
+readings = []
+for i in range(n):
+    house_id, temperature = input().split()
+    readings.append({"house_id": int(house_id), "temperature": float(temperature)})
+
+</script>
+        <script type="application/json" class="tests">[
+          {"in": "4\n3 7.2\n4 6.1\n3 7.5\n1 10.0", "out": "7.2"},
+          {"in": "3\n1 2.0\n3 9.9\n2 1.0", "out": "9.9"},
+          {"in": "4\n3 8.0\n3 8.5\n5 3.0\n3 7.9", "out": "7.9"}
+        ]</script>
+      </div>
+      <details>
+        <summary>ヒント</summary>
+        <div class="detail-body"><p>先に3号棟の温度だけのリストを作る → 先頭を仮の最低にして，for で比べる<br>リストへの追加は <code>リスト.append(値)</code></p></div>
+      </details>
+      <details>
+        <summary>解答例</summary>
+        <div class="detail-body">
+<div class="code"><span class="line">temperatures = []</span><span class="line"><span class="k">for</span> reading <span class="k">in</span> readings:</span><span class="line">    <span class="k">if</span> reading[<span class="s">"house_id"</span>] == 3:</span><span class="line">        temperatures.append(reading[<span class="s">"temperature"</span>])</span><span class="line">lowest = temperatures[0]</span><span class="line"><span class="k">for</span> t <span class="k">in</span> temperatures:</span><span class="line">    <span class="k">if</span> t &lt; lowest:</span><span class="line">        lowest = t</span><span class="line">print(lowest)</span></div>
+        </div>
+      </details>
+      <div class="check-row">
+        <p class="done">問1 が全問正解（問2 は続き）</p>
+        <label class="check"><input type="checkbox" data-step="6"><span class="check-off">確認したら押す</span><span class="check-on">✓ 確認済</span></label>
       </div>
     </section>
 
     <section class="card finish" id="finish" hidden>
       <img src="https://raw.githubusercontent.com/KokiWakatsuki/berry-watch/main/static/images/farm.jpg" alt="">
       <span class="stamp">第6回 完了</span>
-      <h2>相談を記録に残せた</h2>
+      <h2>データと履歴を読めた</h2>
       <ul class="goal">
-        <li>チームのリポジトリに参加</li>
-        <li>聞き取りと Issue</li>
-        <li>受入基準</li>
+        <li>記録1件＝項目名付きのカード（辞書）</li>
+        <li>表＝カードの束，返事＝封筒の中身</li>
+        <li>履歴＝変更のアルバム</li>
       </ul>
     </section>
 
     <section class="card">
       <h2>終了</h2>
-      <p class="closable">VS Code・ブラウザ・Ubuntu を閉じる</p>
+      <p class="closable">各ターミナルで Ctrl + C → VS Code・ブラウザを閉じる</p>
     </section>
 
   </main>

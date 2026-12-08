@@ -1,4 +1,4 @@
-/* 第3回以降の部品のスタイル（style.css の続き）
+/* 第4回以降の部品のスタイル（style.css の続き）
    予想・コードの表示・コードを追う・差分・練習問題・書く欄・GitHub の画面の見本 */
 
 
@@ -270,7 +270,7 @@ textarea.note:focus { outline: none; border-color: var(--blue); }
 .vsc .inc { background: rgba(56, 139, 253, 0.25); display: block; }
 .mark-time { padding: 1px 6px; outline: 2px solid var(--orange); border-radius: 4px; color: var(--gray); }
 
-/* ===== 絵が中心の部品（第3回以降） ===== */
+/* ===== 絵が中心の部品（第4回以降） ===== */
 
 /* 今日の問い：大きな絵と，1行の問い */
 .hook { text-align: center; }
@@ -348,7 +348,7 @@ textarea.note:focus { outline: none; border-color: var(--blue); }
 .pcmap-link small { font-size: 12px; font-weight: bold; }
 @media (max-width: 720px) { .pcmap { grid-template-columns: 1fr; } .pcmap-arrow::before { content: "⇅"; } }
 
-/* 第3回以降：長いコマンドは折り返して全文を見せる（コピーの中身は同じ） */
+/* 第4回以降：長いコマンドは折り返して全文を見せる（コピーの中身は同じ） */
 .cmd code { white-space: pre-wrap; overflow-wrap: anywhere; }
 /* コンフリクトの画面の見本は大きく */
 .vsc.big { font-size: 14px; }
@@ -498,7 +498,7 @@ textarea.note:focus { outline: none; border-color: var(--blue); }
 .scene { margin: 36px 0 14px; padding-left: 12px; border-left: 5px solid #8A4B00; font-size: 20px; }
 
 
-/* ===== PC の中：どこで，何をする？（第3回） ===== */
+/* ===== PC の中：どこで，何をする？（第4回） ===== */
 
 .role { display: inline-block; padding: 1px 10px; border-radius: 999px; color: var(--white); font-size: 12px; font-weight: bold; vertical-align: middle; }
 .role.fix { background: #005AFF; }
@@ -594,7 +594,7 @@ textarea.note:focus { outline: none; border-color: var(--blue); }
 .hook-cards .hc-temp { font-size: 28px; }
 .ed-note pre { white-space: pre-wrap; }
 
-/* ターミナルとシェル：ブラウザと並べる（第3回） */
+/* ターミナルとシェル：ブラウザと並べる（第4回） */
 .ts2 { position: relative; display: grid; grid-template-columns: 1fr 1fr; column-gap: 14px; row-gap: 6px; margin: 10px 0 8px; }
 .ts2 input { position: absolute; top: 40px; right: 20px; opacity: 0; pointer-events: none; }
 .ts2-head { font-weight: bold; text-align: center; }

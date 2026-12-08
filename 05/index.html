@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>第5回 記録1件と変更の履歴 | メンター勉強会</title>
+  <title>第5回 本日の最高・最低 | メンター勉強会</title>
   <link rel="stylesheet" href="../style.css?v=20261201g">
   <link rel="stylesheet" href="../lesson.css?v=20261201g">
   <script src="../config.js?v=20261201g"></script>
@@ -17,8 +17,8 @@
   <section class="hero">
     <img src="https://raw.githubusercontent.com/KokiWakatsuki/berry-watch/main/static/images/farm.jpg" alt="ひだまり農園のビニールハウス">
     <div class="hero-text">
-      <h1>第5回　記録1件と変更の履歴</h1>
-      <p>データの形と，前任者が変えたこと</p>
+      <h1>第5回　本日の最高・最低</h1>
+      <p>たくさんの記録から，1つを選ぶ</p>
     </div>
   </section>
 
@@ -27,14 +27,11 @@
       <div class="progress-group"><span>準備</span>
         <div class="progress-dots"><button class="dot" data-step="1">1</button></div>
       </div>
-      <div class="progress-group"><span>データ</span>
+      <div class="progress-group"><span>読む</span>
         <div class="progress-dots"><button class="dot" data-step="2">2</button><button class="dot" data-step="3">3</button><button class="dot" data-step="4">4</button></div>
       </div>
-      <div class="progress-group"><span>履歴</span>
-        <div class="progress-dots"><button class="dot" data-step="5">5</button></div>
-      </div>
       <div class="progress-group"><span>書く</span>
-        <div class="progress-dots"><button class="dot" data-step="6">6</button></div>
+        <div class="progress-dots"><button class="dot" data-step="5">5</button></div>
       </div>
     </div>
     <div class="progress-count" id="progress-count"></div>
@@ -44,17 +41,16 @@
 
     <section class="card hook">
       <div class="flow">
-        <div class="flow-box"><img src="../images/parts/sensor.jpg" alt="" style="width:64px;"><small>センサー</small></div><span class="flow-arrow">→</span>
-        <div class="flow-box"><img src="../images/parts/database.jpg" alt="" style="width:64px;"><small>データベース</small></div><span class="flow-arrow">→</span>
-        <div class="flow-box"><img src="../images/parts/server.jpg" alt="" style="width:64px;"><small>サーバー</small></div><span class="flow-arrow">→</span>
-        <div class="flow-box"><img src="../images/parts/screen.jpg" alt="" style="width:64px;"><small>画面</small></div>
+        <div class="flow-box"><small>3号棟の今日の記録</small><b>1440件</b></div>
+        <span class="flow-arrow">→</span>
+        <div class="flow-box"><small>カードに出るのは</small><b>最高・最低</b></div>
       </div>
-      <p class="hook-q">1件の記録は，旅の途中で<br>どんな形をしている？</p>
+      <p class="hook-q">1440件から，1つを選ぶには？</p>
     </section>
 
     <aside class="memo person">
       <img src="../images/people/senpai.jpg" alt="">
-      <div><b>先輩｜引き継ぎ 3</b><p>アプリは2025年2月に納品．<br>その後の変更は，全部履歴に残っている．</p></div>
+      <div><b>先輩｜引き継ぎ 2</b><p>人なら目で探す．<br>プログラムは，1枚ずつ比べるだけ．</p></div>
     </aside>
 
     <!-- ===== ① 起動 ===== -->
@@ -122,21 +118,22 @@
     <section class="card" id="step-2">
       <div class="step-head">
         <span class="step-num">2</span>
-        <h2>記録1件＝項目名付きのカード</h2>
+        <h2>リスト＝棚に並んだカード</h2>
         
       </div>
       <div class="picture">
-        <div class="overlay wide">
-          <img src="../images/05/concept_dict.jpg" alt="項目名の付いたカード">
-          <span class="on-pic tag white" style="left:24%; top:37%;">house_id</span><span class="on-pic big" style="left:60%; top:35%;">3</span><span class="on-pic tag white" style="left:25%; top:52%;">measured_at</span><span class="on-pic big small" style="left:60%; top:51%;">06:30</span><span class="on-pic tag white" style="left:26%; top:67%;">temperature</span><span class="on-pic big blue" style="left:61%; top:66%;">7.2</span>
+        <div class="overlay">
+          <img src="../images/05/concept_list.jpg" alt="棚に並んだ3枚のカード">
+          <span class="on-pic big" style="left:22%; top:42%;">9.0</span><span class="on-pic big" style="left:50%; top:42%;">7.0</span><span class="on-pic big" style="left:78%; top:42%;">11.0</span>
         </div>
+        <div class="picture-labels"><span class="chip"><code>[0]</code>9.0</span><span class="chip"><code>[1]</code>7.0</span><span class="chip"><code>[2]</code>11.0</span></div>
       </div>
-<div class="code"><span class="line">reading = {<span class="s">"house_id"</span>: 3, <span class="s">"measured_at"</span>: <span class="s">"06:30"</span>, <span class="s">"temperature"</span>: 7.2}</span><span class="line">print(reading[<span class="s">"temperature"</span>])</span></div>
-      <p class="hint"><span data-tip="名前（キー）と値の組をまとめたもの" data-tip-head="用語｜辞書">辞書</span>：項目名で取り出す．リストは番号で取り出す</p>
+<div class="code"><span class="line">temperatures = [9.0, 7.0, 11.0]</span><span class="line">print(temperatures[1])</span></div>
+      <p class="hint">番号は 0 から</p>
       <div class="predict">
         <p class="predict-q">画面に出るのは？</p>
-        <div class="predict-options"><button type="button">3</button><button type="button" data-right>7.2</button><button type="button">temperature</button></div>
-        <div class="predict-answer" hidden><b>7.2</b>　temperature の欄の値</div>
+        <div class="predict-options"><button type="button">9.0</button><button type="button" data-right>7.0</button><button type="button">11.0</button></div>
+        <div class="predict-answer" hidden><b>7.0</b>　[0] が 9.0，[1] が 7.0</div>
       </div>
 
       <div class="check-row">
@@ -145,57 +142,55 @@
       </div>
     </section>
 
-    <section class="card">
-      <h2>PC の中の地図</h2>
-      <div class="m2" data-hl="db git public">
-        <div class="m2-pc">
-          <span class="m2-name">自分の PC（Windows）</span>
-          <div class="m2-row"><span class="m2-item k-vscode">VS Code</span><span class="m2-item k-browser">ブラウザ</span></div>
-          <div class="m2-ub">
-            <span class="m2-name">Ubuntu（WSL2 で動く）</span>
-            <div class="m2-row">
-              <div class="m2-folder k-folder"><b>~/berry-watch</b><small>app.py・static/・sensor.py</small>
-                <div class="m2-row"><span class="m2-item k-db">data/house.db</span><span class="m2-item k-git">.git（履歴）</span></div>
-              </div>
-              <div class="m2-box k-docker"><b>docker の箱</b><small>サーバー（app.py）<br>← フォルダを共有</small></div>
-            </div>
-            <div class="m2-row"><span class="m2-item k-term">ターミナル</span><span class="m2-item k-sensor">センサーの代わり</span></div>
-          </div>
-        </div>
-        <div class="m2-side">
-          <div class="m2-cloud k-github"><b>GitHub</b><span class="m2-item k-public">手本（公開）</span></div>
-        </div>
-      </div>
-      <p class="m2-cap">今日見る3か所：箱の中のサーバーが書く house.db／手元の履歴 .git／GitHub の手本の Issue・PR</p>
-    </section>
-
     <section class="card" id="step-3">
       <div class="step-head">
         <span class="step-num">3</span>
-        <h2>表＝カードの束</h2>
-        <span class="where vs">VS Code</span>
+        <h2>for＝1枚ずつ流れてくる</h2>
+        
       </div>
-      <div class="db" style="border:1px solid var(--line); border-radius:10px; overflow:hidden;">
-        <table>
-          <thead><tr><th>house_id</th><th>measured_at</th><th>temperature</th></tr></thead>
-          <tbody>
-            <tr class="read"><td>3</td><td>2026-11-24 06:30</td><td>7.2</td></tr>
-            <tr><td>4</td><td>2026-11-24 06:30</td><td>9.1</td></tr>
-          </tbody>
-        </table>
+      <div class="picture">
+        <div class="overlay">
+          <img src="../images/05/concept_for.jpg" alt="流れてくるカードを1枚ずつ比べるいちご">
+          <span class="on-pic big blue" style="left:50%; top:35%;">9.0</span><span class="on-pic big" style="left:48%; top:66%;">7.0</span><span class="on-pic big" style="left:67%; top:66%;">11.0</span><span class="on-pic big" style="left:86%; top:66%;">…</span><span class="on-pic label blue-l" style="left:52%; top:14%;">highest（手に持つ）</span><span class="on-pic label" style="left:52%; top:94%;">t（次に来る）</span>
+        </div>
       </div>
-      <p>1行＝カード1枚．列＝項目名</p>
-      <ol class="actions" style="--step: '3'">
-        <li><p>左の一覧 → <code>data</code> → <code>house.db</code></p></li>
-        <li><p>左上の一覧 → <code>readings</code></p></li>
-      </ol>
-      <details>
-        <summary>うまくいかないとき</summary>
-        <div class="detail-body"><p><b>文字化けした画面</b> → 拡張機能「SQLite Viewer」がない．第2回の ⑥-3</p></div>
-      </details>
+      <p>大きいカードが来たら持ち替える．「次へ」で1行ずつ</p>
+      <div class="trace">
+        <div class="trace-body">
+          <div class="code trace-code"><span class="line">temperatures = [9.0, 7.0, 11.0]</span><span class="line">highest = temperatures[0]</span><span class="line"><span class="k">for</span> t <span class="k">in</span> temperatures:</span><span class="line">    <span class="k">if</span> t &gt; highest:</span><span class="line">        highest = t</span><span class="line">print(highest)</span></div>
+          <div class="trace-side">
+            <h4>箱の中身</h4>
+            <div class="trace-vars"></div>
+          </div>
+        </div>
+        <p class="trace-note"></p>
+        <div class="trace-nav">
+          <button type="button" class="trace-prev">前へ</button>
+          <button type="button" class="trace-next">次へ</button>
+          <button type="button" class="trace-restart">⟲ 最初から</button>
+          <span class="trace-count"></span>
+        </div>
+        <script type="application/json" class="trace-steps">[
+          {"line": 1, "vars": {"temperatures": "[9.0, 7.0, 11.0]"}, "changed": ["temperatures"], "note": "3枚のカードを棚に"},
+          {"line": 2, "vars": {"temperatures": "[9.0, 7.0, 11.0]", "highest": "9.0"}, "changed": ["highest"], "note": "ひとまず先頭の 9.0 を持つ"},
+          {"line": 3, "vars": {"temperatures": "[9.0, 7.0, 11.0]", "highest": "9.0", "t": "9.0"}, "changed": ["t"], "note": "1枚目が来た：9.0"},
+          {"line": 4, "vars": {"temperatures": "[9.0, 7.0, 11.0]", "highest": "9.0", "t": "9.0"}, "note": "9.0 > 9.0？ → いいえ．持ち替えない"},
+          {"line": 3, "vars": {"temperatures": "[9.0, 7.0, 11.0]", "highest": "9.0", "t": "7.0"}, "changed": ["t"], "note": "2枚目が来た：7.0"},
+          {"line": 4, "vars": {"temperatures": "[9.0, 7.0, 11.0]", "highest": "9.0", "t": "7.0"}, "note": "7.0 > 9.0？ → いいえ"},
+          {"line": 3, "vars": {"temperatures": "[9.0, 7.0, 11.0]", "highest": "9.0", "t": "11.0"}, "changed": ["t"], "note": "3枚目が来た：11.0"},
+          {"line": 4, "vars": {"temperatures": "[9.0, 7.0, 11.0]", "highest": "9.0", "t": "11.0"}, "note": "11.0 > 9.0？ → はい"},
+          {"line": 5, "vars": {"temperatures": "[9.0, 7.0, 11.0]", "highest": "11.0", "t": "11.0"}, "changed": ["highest"], "note": "11.0 に持ち替える"},
+          {"line": 6, "vars": {"temperatures": "[9.0, 7.0, 11.0]", "highest": "11.0", "t": "11.0"}, "note": "カードが尽きた → 持っている 11.0 が最高"}
+        ]</script>
+      </div>
+      <div class="predict">
+        <p class="predict-q">4行目の <code>&gt;</code> を <code>&lt;</code> にしたら？</p>
+        <div class="predict-options"><button type="button">11.0</button><button type="button" data-right>7.0</button><button type="button">9.0</button></div>
+        <div class="predict-answer" hidden><b>7.0</b>　小さいカードに持ち替える → 最低</div>
+      </div>
 
       <div class="check-row">
-        <p class="done">センサーの記録の行</p>
+        <p class="done">最後まで追った</p>
         <label class="check"><input type="checkbox" data-step="3"><span class="check-off">確認したら押す</span><span class="check-on">✓ 確認済</span></label>
       </div>
     </section>
@@ -203,153 +198,121 @@
     <section class="card" id="step-4">
       <div class="step-head">
         <span class="step-num">4</span>
-        <h2>サーバーの返事＝封筒の中身</h2>
-        <span class="where br">ブラウザ</span>
+        <h2>アプリの中の最高・最低</h2>
+        <span class="where vs">VS Code</span>
       </div>
-      <p><a href="http://localhost:8000/api/houses/3/today" target="_blank">localhost:8000/api/houses/3/today</a> を開く</p>
-      <p class="hint">1行で出たら，上の「プリティプリント」（整形）にチェック</p>
-      <div class="pair">
-<div class="code"><span class="line">{</span><span class="line">  <span class="s">"house_id"</span>: 3,</span><span class="line">  <span class="s">"has_data"</span>: true,</span><span class="line">  <span class="s">"measured_at"</span>: <span class="s">"… 21:12"</span>,</span><span class="line is-mark">  <span class="s">"temperature"</span>: 10.4,</span><span class="line">  <span class="s">"humidity"</span>: 76.1,</span><span class="line is-mark">  <span class="s">"max"</span>: 10.9,</span><span class="line is-mark">  <span class="s">"min"</span>: 9.6,</span><span class="line">  <span class="s">"is_cold"</span>: false</span><span class="line">}</span></div>
-        <div class="flow" style="flex-direction:column; align-items:stretch; margin:0;">
-          <div class="flow-box"><small>temperature</small><b>大きな温度</b></div>
-          <div class="flow-box"><small>max ／ min</small><b>本日最高・最低</b></div>
-        </div>
+      <p>アプリのカードは，数だけでなく記録1件（時刻・温度・湿度）</p>
+      <div class="flow">
+        <div class="flow-box"><small>記録カード1枚 ＝ row</small><b style="font-size:16px;">06:30　<span style="color:var(--blue);">7.2℃</span>　88%</b></div>
+        <span class="flow-arrow">→</span>
+        <div class="flow-box"><small>温度の欄だけ</small><b style="color:var(--blue);">row["temperature"]</b></div>
       </div>
-      <p class="hint" style="margin-top:10px;">画面が裏で受け取る封筒の中身．形は辞書と同じ（<span data-tip="サーバーと画面の間で，辞書の形のデータを送る書き方" data-tip-head="用語｜JSON">JSON</span>）</p>
-      <div class="predict">
-        <p class="predict-q">URL の 3 を 9 にしたら？</p>
-        <div class="predict-options"><button type="button">9号棟の値</button><button type="button">何も出ない</button><button type="button" data-right>「ない」という返事</button></div>
-        <div class="predict-answer" hidden><b>「ない」という返事</b>　<code>{"detail":"9 という棟はありません"}</code></div>
+      <p><code>app.py</code> で Ctrl + F →「highest」</p>
+<span class="code-file">app.py（today_summary）</span>
+<div class="code"><span class="line">    highest = today_rows[0][<span class="s">"temperature"</span>]</span><span class="line">    lowest = today_rows[0][<span class="s">"temperature"</span>]</span><span class="line is-mark">    <span class="k">for</span> row <span class="k">in</span> today_rows:</span><span class="line is-mark">        <span class="k">if</span> row[<span class="s">"temperature"</span>] &gt; highest:</span><span class="line is-mark">            highest = row[<span class="s">"temperature"</span>]</span><span class="line">        <span class="k">if</span> row[<span class="s">"temperature"</span>] &lt; lowest:</span><span class="line">            lowest = row[<span class="s">"temperature"</span>]</span></div>
+      <div class="flow">
+        <div class="flow-box"><small>today_rows</small><b>今日の記録</b></div><span class="flow-arrow">→</span>
+        <div class="flow-box"><small>for で1件ずつ</small><b>&gt; と &lt;</b></div><span class="flow-arrow">→</span>
+        <div class="flow-box"><small>カード</small><b>最高・最低</b></div>
       </div>
+      <p class="hint"><code>row["temperature"]</code>：その記録の温度．1回の for で，最高と最低を同時に</p>
 
       <div class="check-row">
-        <p class="done">3号棟のカードと数値が一致</p>
+        <p class="done">黄色の3行＝ ③ と同じ形</p>
         <label class="check"><input type="checkbox" data-step="4"><span class="check-off">確認したら押す</span><span class="check-on">✓ 確認済</span></label>
       </div>
     </section>
 
-    <section class="card" id="step-5">
+    <section class="card practice" id="step-5">
       <div class="step-head">
         <span class="step-num">5</span>
-        <h2>履歴＝変更のアルバム</h2>
-        <span class="where vs">VS Code</span>
+        <h2>最高を求める</h2>
       </div>
-      <div class="picture">
-        <div class="overlay wide">
-          <img src="../images/05/concept_history.jpg" alt="変更の写真が並ぶ時間の線">
-          <span class="on-pic note-s" style="left:12%; top:42%;">25/02<br>作成</span><span class="on-pic note-s" style="left:31%; top:42%;">26/03<br>警告文</span><span class="on-pic note-s red" style="left:50%; top:42%;">26/09<br>10分<br>→1分</span><span class="on-pic note-s" style="left:69%; top:42%;">26/09<br>取り込み</span><span class="on-pic note-s" style="left:88%; top:42%;">26/11<br>設定</span>
-        </div>
-      </div>
-      <ol class="actions" style="--step: '5'">
-        <li><p>ソース管理 → 上の <span data-tip="線と点のアイコン（View Git Graph）／見つからない → Ctrl + Shift + P →「Git Graph: View Git Graph」" data-tip-head="場所｜Git Graph">Git Graph</span> → 1行＝1枚の写真（<span data-tip="変更をまとめて記録したもの．日時・作者・説明つき" data-tip-head="用語｜コミット">コミット</span>）</p></li>
-        <li><p>「センサーの送信間隔を10分から1分に変更」→ <code>sensor.py</code></p>
-<pre class="diff">
--INTERVAL_SECONDS = 600                             # 送信間隔（秒）
-+INTERVAL_SECONDS = 60                              # 送信間隔（秒）
-</pre>
-        </li>
-        <li><p>理由を GitHub で：<a href="https://github.com/KokiWakatsuki/berry-watch/issues/1" target="_blank">Issue #1</a>（相談の記録）→ <a href="https://github.com/KokiWakatsuki/berry-watch/pull/2" target="_blank">PR #2</a>（変更の提案）</p></li>
-      </ol>
-      <label class="note-label" for="history">いつ・誰の要望で・何を変えた？</label>
-      <textarea class="note" data-id="history" id="history" style="min-height:60px;"></textarea>
+      <p class="hint">入力は受け取り済み（temperatures にリストで）．続きを書く</p>
 
-      <div class="check-row">
-        <p class="done">9月の変更を記入</p>
-        <label class="check"><input type="checkbox" data-step="5"><span class="check-off">確認したら押す</span><span class="check-on">✓ 確認済</span></label>
-      </div>
-    </section>
-
-    <section class="card practice" id="step-6">
-      <div class="step-head">
-        <span class="step-num">6</span>
-        <h2>記録を数える</h2>
-      </div>
-      <p class="hint">入力は受け取り済み（readings に，辞書のリストで）．続きを書く</p>
-
-      <h3>問1　3号棟の記録の数</h3>
-      <p>記録のうち，house_id が 3 のものの数を出力</p>
+      <h3>問1　本日の最高</h3>
+      <p>温度のリストから最高を出力．<code>max( )</code> は使わない</p>
       <div class="io">
-        <div><b>入力例（1行目は記録の数．以降は「棟 温度」）</b><pre>4
-3 7.2
-4 9.1
-3 7.5
-1 10.0</pre></div>
-        <div><b>出力例</b><pre>2</pre></div>
+        <div><b>入力例（1行目は記録の数）</b><pre>3
+9.0
+7.0
+11.0</pre></div>
+        <div><b>出力例</b><pre>11.0</pre></div>
       </div>
-      <div class="judge" data-id="05-1">
-        <script type="text/plain" class="starter">n = int(input())
-readings = []
+      <div class="judge" data-id="04-1">
+        <script type="text/plain" class="starter">n = int(input())                           # 記録の数
+temperatures = []
 for i in range(n):
-    house_id, temperature = input().split()
-    readings.append({"house_id": int(house_id), "temperature": float(temperature)})
+    temperatures.append(float(input()))    # 温度を1つずつリストに追加
 
-# ここから書く（readings の1件は {"house_id": 3, "temperature": 7.2} の形）
+# ここから書く（max は使わない）
 </script>
         <script type="application/json" class="tests">[
-          {"in": "4\n3 7.2\n4 9.1\n3 7.5\n1 10.0", "out": "2"},
-          {"in": "2\n1 9.0\n2 8.5", "out": "0"},
-          {"in": "5\n3 1.0\n3 2.0\n3 3.0\n3 4.0\n3 5.0", "out": "5"}
+          {"in": "3\n9.0\n7.0\n11.0", "out": "11.0"},
+          {"in": "1\n5.5", "out": "5.5"},
+          {"in": "4\n-2.0\n-5.0\n-1.0\n-3.0", "out": "-1.0"},
+          {"in": "5\n12.4\n8.0\n15.1\n15.1\n9.9", "out": "15.1"}
         ]</script>
       </div>
       <details>
         <summary>ヒント</summary>
-        <div class="detail-body"><p><code>for reading in readings:</code> で1件ずつ<br><code>reading["house_id"] == 3</code> なら数を増やす（<code>==</code> は「等しい」）</p></div>
+        <div class="detail-body"><p>③ のコードの2〜6行目と同じ形<br>最初の最高を 0 にすると，全部マイナスのときに失敗</p></div>
       </details>
       <details>
         <summary>解答例</summary>
         <div class="detail-body">
-<div class="code"><span class="line">count = 0</span><span class="line"><span class="k">for</span> reading <span class="k">in</span> readings:</span><span class="line">    <span class="k">if</span> reading[<span class="s">"house_id"</span>] == 3:</span><span class="line">        count = count + 1</span><span class="line">print(count)</span></div>
+<div class="code"><span class="line">highest = temperatures[0]</span><span class="line"><span class="k">for</span> t <span class="k">in</span> temperatures:</span><span class="line">    <span class="k">if</span> t &gt; highest:</span><span class="line">        highest = t</span><span class="line">print(highest)</span></div>
         </div>
       </details>
 
-      <h3>問2　3号棟の最低（続き）</h3>
-      <p>3号棟の記録の中で，最低の温度を出力．3号棟の記録は必ず1件以上</p>
+      <h3>問2　最低と低温の回数（続き）</h3>
+      <p>1行目に最低，2行目に 8.0 未満の回数を出力</p>
       <div class="io">
         <div><b>入力例</b><pre>4
-3 7.2
-4 6.1
-3 7.5
-1 10.0</pre></div>
-        <div><b>出力例</b><pre>7.2</pre></div>
+9.0
+7.0
+11.0
+7.5</pre></div>
+        <div><b>出力例</b><pre>7.0
+2</pre></div>
       </div>
-      <div class="judge" data-id="05-2">
+      <div class="judge" data-id="04-2">
         <script type="text/plain" class="starter">n = int(input())
-readings = []
+temperatures = []
 for i in range(n):
-    house_id, temperature = input().split()
-    readings.append({"house_id": int(house_id), "temperature": float(temperature)})
+    temperatures.append(float(input()))
 
 </script>
         <script type="application/json" class="tests">[
-          {"in": "4\n3 7.2\n4 6.1\n3 7.5\n1 10.0", "out": "7.2"},
-          {"in": "3\n1 2.0\n3 9.9\n2 1.0", "out": "9.9"},
-          {"in": "4\n3 8.0\n3 8.5\n5 3.0\n3 7.9", "out": "7.9"}
+          {"in": "4\n9.0\n7.0\n11.0\n7.5", "out": "7.0\n2"},
+          {"in": "3\n12.0\n10.5\n9.0", "out": "9.0\n0"},
+          {"in": "3\n8.0\n7.9\n8.1", "out": "7.9\n1"}
         ]</script>
       </div>
       <details>
         <summary>ヒント</summary>
-        <div class="detail-body"><p>先に3号棟の温度だけのリストを作る → 先頭を仮の最低にして，for で比べる<br>リストへの追加は <code>リスト.append(値)</code></p></div>
+        <div class="detail-body"><p>回数は <code>count = 0</code> から始め，低温のたびに <code>count = count + 1</code></p></div>
       </details>
       <details>
         <summary>解答例</summary>
         <div class="detail-body">
-<div class="code"><span class="line">temperatures = []</span><span class="line"><span class="k">for</span> reading <span class="k">in</span> readings:</span><span class="line">    <span class="k">if</span> reading[<span class="s">"house_id"</span>] == 3:</span><span class="line">        temperatures.append(reading[<span class="s">"temperature"</span>])</span><span class="line">lowest = temperatures[0]</span><span class="line"><span class="k">for</span> t <span class="k">in</span> temperatures:</span><span class="line">    <span class="k">if</span> t &lt; lowest:</span><span class="line">        lowest = t</span><span class="line">print(lowest)</span></div>
+<div class="code"><span class="line">lowest = temperatures[0]</span><span class="line">count = 0</span><span class="line"><span class="k">for</span> t <span class="k">in</span> temperatures:</span><span class="line">    <span class="k">if</span> t &lt; lowest:</span><span class="line">        lowest = t</span><span class="line">    <span class="k">if</span> t &lt; 8.0:</span><span class="line">        count = count + 1</span><span class="line">print(lowest)</span><span class="line">print(count)</span></div>
         </div>
       </details>
       <div class="check-row">
         <p class="done">問1 が全問正解（問2 は続き）</p>
-        <label class="check"><input type="checkbox" data-step="6"><span class="check-off">確認したら押す</span><span class="check-on">✓ 確認済</span></label>
+        <label class="check"><input type="checkbox" data-step="5"><span class="check-off">確認したら押す</span><span class="check-on">✓ 確認済</span></label>
       </div>
     </section>
 
     <section class="card finish" id="finish" hidden>
       <img src="https://raw.githubusercontent.com/KokiWakatsuki/berry-watch/main/static/images/farm.jpg" alt="">
       <span class="stamp">第5回 完了</span>
-      <h2>データと履歴を読めた</h2>
+      <h2>1枚ずつ比べて選べた</h2>
       <ul class="goal">
-        <li>記録1件＝項目名付きのカード（辞書）</li>
-        <li>表＝カードの束，返事＝封筒の中身</li>
-        <li>履歴＝変更のアルバム</li>
+        <li>リスト＝棚に並んだカード</li>
+        <li>for＝1枚ずつ流れてくる</li>
+        <li>最高を求めるプログラム</li>
       </ul>
     </section>
 

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>第9回 AI の提案を読む | メンター勉強会</title>
+  <title>第9回 修正と納品 | メンター勉強会</title>
   <link rel="stylesheet" href="../style.css?v=20261201g">
   <link rel="stylesheet" href="../lesson.css?v=20261201g">
   <script src="../config.js?v=20261201g"></script>
@@ -17,24 +17,24 @@
   <section class="hero">
     <img src="https://raw.githubusercontent.com/KokiWakatsuki/berry-watch/main/static/images/farm.jpg" alt="ひだまり農園のビニールハウス">
     <div class="hero-text">
-      <h1>第9回　AI の提案を読む</h1>
-      <p>差分を読み，確かめ，指示し直す</p>
+      <h1>第9回　修正と納品</h1>
+      <p>寒波の前に，直して本番に届ける</p>
     </div>
   </section>
 
   <nav class="progress" aria-label="進捗">
     <div class="progress-groups">
       <div class="progress-group"><span>準備</span>
-        <div class="progress-dots"><button class="dot" data-step="1">1</button><button class="dot" data-step="2">2</button></div>
-      </div>
-      <div class="progress-group"><span>読む・確かめる</span>
-        <div class="progress-dots"><button class="dot" data-step="3">3</button><button class="dot" data-step="4">4</button></div>
+        <div class="progress-dots"><button class="dot" data-step="1">1</button><button class="dot" data-step="2">2</button><button class="dot" data-step="3">3</button></div>
       </div>
       <div class="progress-group"><span>直す</span>
-        <div class="progress-dots"><button class="dot" data-step="5">5</button></div>
+        <div class="progress-dots"><button class="dot" data-step="4">4</button><button class="dot" data-step="5">5</button><button class="dot" data-step="6">6</button><button class="dot" data-step="7">7</button></div>
+      </div>
+      <div class="progress-group"><span>届ける</span>
+        <div class="progress-dots"><button class="dot" data-step="8">8</button><button class="dot" data-step="9">9</button></div>
       </div>
       <div class="progress-group"><span>書く</span>
-        <div class="progress-dots"><button class="dot" data-step="6">6</button></div>
+        <div class="progress-dots"><button class="dot" data-step="10">10</button></div>
       </div>
     </div>
     <div class="progress-count" id="progress-count"></div>
@@ -43,13 +43,17 @@
   <main class="page">
 
     <section class="card hook">
-      <img src="../images/09/card_count.jpg" alt="低温の回数が出たカード" style="width:100%; max-width:420px; display:block; margin:0 auto; border-radius:12px; border:1px solid var(--line);">
-      <p class="hook-q">「今日何回冷えたかも，カードに出してほしい」<br>AI に作らせたら，そのまま出してよい？</p>
+      <div class="flow">
+        <div class="flow-box yes"><small>今の一覧</small><b>数秒</b></div>
+        <span class="flow-arrow">→</span>
+        <div class="flow-box"><small>寒波の前に</small><b>一瞬で</b></div>
+      </div>
+      <p class="hook-q">寒波まで，あと数日．<br>直して，本番に届ける</p>
     </section>
 
     <aside class="memo person">
       <img src="../images/people/owner.jpg" alt="">
-      <div><b>園主｜次の要望</b><p>一覧が速くなって助かった．<br>次は，今日何回冷えたかも見たい．</p></div>
+      <div><b>園主｜寒波の予報</b><p>寒波は来週の月曜から．<br>金曜までに直ると助かる．</p></div>
     </aside>
 
     <!-- ===== ① 起動 ===== -->
@@ -117,24 +121,20 @@
     <section class="card" id="step-2">
       <div class="step-head">
         <span class="step-num">2</span>
-        <h2>正しい答えを先に決める</h2>
-        
+        <h2>直す前を記録</h2>
+        <span class="where br">ブラウザ</span>
       </div>
-      <div class="picture">
-        <div class="overlay">
-          <img src="../images/09/concept_target.jpg" alt="的とチェックリスト">
-        </div>
-        <div class="picture-labels"><span class="chip red"><code>7.9℃</code>回数 +1</span><span class="chip"><code>8.0℃</code>回数そのまま</span></div>
-      </div>
-      <p class="hint">提案を見る前に決める．見た後だと，提案に引っ張られる</p>
-      <div class="predict">
-        <p class="predict-q">8.0℃ ちょうどは，数える？</p>
-        <div class="predict-options"><button type="button">数える</button><button type="button" data-right>数えない</button></div>
-        <div class="predict-answer" hidden><b>数えない</b>　低温の札は「8℃ 未満」．札と回数をそろえる</div>
-      </div>
+      <div class="gh"><div class="gh-body"><span class="gh-btn">更新</span>　<span class="mark-time">表示時間：3.12 秒</span></div></div>
+      <p>「更新」を3回 → 表示時間．3号棟の温度・最高・最低も</p>
+      <textarea class="note" data-id="before" id="before" style="min-height:60px;" placeholder="表示時間：〇秒，〇秒，〇秒&#10;3号棟：〇℃・最高 〇℃・最低 〇℃"></textarea>
+      <details>
+        <summary>表示時間が 1秒未満のとき</summary>
+        <div class="detail-body"><p>試験データが未作成．3つ目のターミナルで実行 → 2 から</p>
+          <div class="cmd"><code data-tip="本番と同じ件数の試験データを作成（1分ほど）">docker compose exec app python sample_data.py</code><button class="copy">コピー</button></div></div>
+      </details>
 
       <div class="check-row">
-        <p class="done">2つの答えを決めた</p>
+        <p class="done">表示時間と3号棟の値を記録</p>
         <label class="check"><input type="checkbox" data-step="2"><span class="check-off">確認したら押す</span><span class="check-on">✓ 確認済</span></label>
       </div>
     </section>
@@ -142,51 +142,23 @@
     <section class="card" id="step-3">
       <div class="step-head">
         <span class="step-num">3</span>
-        <h2>AI の提案を読む</h2>
-        <span class="where gh-where">GitHub</span>
+        <h2>ブランチ＝わき道で作業</h2>
+        <span class="where vs">VS Code</span>
       </div>
       <div class="picture">
-        <div class="overlay">
-          <img src="../images/09/concept_ai.jpg" alt="提案を差し出すロボットと，虫眼鏡で調べるいちご">
-          <span class="on-pic note-s" style="left:41%; top:63%;">AI の<br>提案</span>
+        <div class="overlay wide">
+          <img src="../images/09/concept_branch.jpg" alt="本道から分かれて，また合流するわき道">
+          <span class="on-pic label" style="left:19%; top:92%;">main（本道）</span><span class="on-pic label" style="left:40%; top:8%;">わき道（ブランチ）</span><span class="on-pic label blue-l" style="left:76%; top:27%;">PR＝合流のお願い</span><span class="on-pic label" style="left:75%; top:92%;">Merge＝採用して合流</span>
         </div>
       </div>
-      <p><a data-team href="https://github.com/{team}/pulls" target="_blank">github.com/{team}/pulls</a> →「【AI の提案】一覧のカードに，本日の低温の回数を表示」→ Files changed</p>
-      <p class="hint">練習用に用意した AI の提案（メンターが作成）</p>
-<pre class="diff">
-@ app.py（today_summary）
-             lowest = row["temperature"]
+      <p class="hint">わき道で直して確かめる → PR でお願い → 採用（Merge）で本道に合流</p>
+      <ol class="actions" style="--step: '3'">
+        <li><div class="cmd"><code data-tip="main に移動し，チームの最新を受け取る">git switch main && git pull</code><button class="copy">コピー</button></div></li>
+        <li><div class="cmd"><code data-tip="「fix-list-speed-ユーザー名」のわき道を作り，移動">git switch -c "fix-list-speed-$(git config user.name)"</code><button class="copy">コピー</button></div></li>
+      </ol>
 
-+    # 4. 本日の低温の回数を数える
-+    cold_count = 0
-+    for row in today_rows:
-+        if row["temperature"] <= COLD_LIMIT:
-+            cold_count = cold_count + 1
-+
--    # 4. 集計結果を返す
-+    # 5. 集計結果を返す
-     return {
-@ （中略）
-         "is_cold": latest["temperature"] < COLD_LIMIT,
-+        "cold_count": cold_count,
-     }
-@ static/list.js（makeCard）
-   let humidityText = "－";
-+  let coldCountText = "－";
-   let timeText = "本日の記録なし";
-   if (today.has_data) {
-     humidityText = `${today.humidity}%`;
-+    coldCountText = `${today.cold_count}回`;
-@ （中略）
-+  card.querySelector(".card-cold-count").textContent = coldCountText;
-@ static/index.html（カードのひな形）
-           &lt;div&gt;&lt;dt&gt;本日最低&lt;/dt&gt;&lt;dd class="card-min"&gt;&lt;/dd&gt;&lt;/div&gt;
-+          &lt;div&gt;&lt;dt&gt;低温の回数&lt;/dt&gt;&lt;dd class="card-cold-count"&gt;&lt;/dd&gt;&lt;/div&gt;
-</pre>
-      <label class="note-label" for="read">4つの点で説明（入力・出力・数える条件・変えない所）</label>
-      <textarea class="note" data-id="read" id="read" style="min-height:110px;" placeholder="入力：本日の記録&#10;出力：……&#10;数える条件：……&#10;変えない所：……"></textarea>
       <div class="check-row">
-        <p class="done">4つの点を記入</p>
+        <p class="done">VS Code の左下が <code>fix-list-speed-…</code></p>
         <label class="check"><input type="checkbox" data-step="3"><span class="check-off">確認したら押す</span><span class="check-on">✓ 確認済</span></label>
       </div>
     </section>
@@ -194,44 +166,37 @@
     <section class="card" id="step-4">
       <div class="step-head">
         <span class="step-num">4</span>
-        <h2>動かして確認</h2>
+        <h2>読む量を減らす</h2>
         <span class="where vs">VS Code</span>
-        <span class="where br">ブラウザ</span>
       </div>
+      <p class="lead">日記の「今日のページ」だけを受け取る</p>
+      <p>左の一覧 → <code>app.py</code> → Ctrl + F →「def today」</p>
       <ol class="actions" style="--step: '4'">
         <li>
-          <p>センサーを止める（2つ目のターミナルで Ctrl + C）</p>
-          <p class="hint">理由：自分で送る記録だけで，数の増え方を見るため</p>
+          <p><code>house_id = ?</code> の直後をクリック → 貼り付け</p>
+          <div class="cmd"><code data-tip="先頭に半角スペース1つ／今日の 0時以降の記録だけ"> AND measured_at &gt;= ?</code><button class="copy">コピー</button></div>
+          <div class="before-after">
+            <span class="ba-label">前</span><div class="code"><span class="line">…WHERE house_id = ? ORDER BY id"</span></div>
+            <span class="ba-label is-after">後</span><div class="code"><span class="line">…WHERE house_id = ? <span class="hl">AND measured_at &gt;= ?</span> ORDER BY id"</span></div>
+          </div>
         </li>
         <li>
-          <p>提案の枝に移動<span class="where vs" style="margin-left:6px;">3つ目のターミナル</span></p>
-          <div class="cmd"><code data-tip="チームの最新の枝の一覧を取得し，提案の枝に移動">git fetch && git switch ai/cold-count</code><button class="copy">コピー</button></div>
+          <p>「# 1.」の <code>#</code> から，次の行の末尾 <code>))</code> までをドラッグで選択 → 貼り付け</p>
+          <div class="cmd block"><code># 1. この棟の本日の記録を取得する（古い順）
+    today_rows = fetch_all(sql, (house_id, today))</code><button class="copy">コピー</button></div>
+          <div class="before-after">
+            <span class="ba-label">前</span><div class="code"><span class="line">    <span class="sel"># 1. この棟の全記録を取得する（古い順）</span></span><span class="line">    <span class="sel">rows = fetch_all(sql, (house_id,))</span></span></div>
+            <span class="ba-label is-after">後</span><div class="code"><span class="line">    # 1. この棟の<span class="hl">本日の記録</span>を取得する（古い順）</span><span class="line">    <span class="hl">today_rows</span> = fetch_all(sql, (house_id<span class="hl">, today</span>))</span></div>
+          </div>
+          <p class="hint">黄色の枠が選ぶ範囲（行頭の空白は選ばない）</p>
         </li>
         <li>
-          <p>一覧を「更新」→ 3号棟の「低温の回数」を控える</p>
-        </li>
-        <li>
-          <p>API の試験画面で，3号棟に 7.9℃ を送る</p>
-          <p><a href="http://localhost:8000/docs" target="_blank">http://localhost:8000/docs</a> →「POST /api/readings」→「Try it out」<br>→ Request body を次に置き換え →「Execute」</p>
-          <div class="cmd"><code>{"house_id": 3, "temperature": 7.9, "humidity": 70}</code><button class="copy">コピー</button></div>
-          <img src="../images/09/docs_try.jpg" alt="API の試験画面．Request body と Execute" style="width:100%; margin-top:8px; border:1px solid var(--line); border-radius:10px;">
-          <p class="hint">下に <code>200</code> と <code>{"ok": true}</code> → 送信成功<br>→ 一覧を「更新」→ 3号棟の回数</p>
-        </li>
-        <li>
-          <p>同じ手順で 8.0℃ を送る</p>
-          <div class="cmd"><code>{"house_id": 3, "temperature": 8.0, "humidity": 70}</code><button class="copy">コピー</button></div>
+          <p>Ctrl + S（保存）</p>
         </li>
       </ol>
-      <div class="predict">
-        <p class="predict-q">8.0℃ を送った後の回数は，② で決めた動作どおり？</p>
-        <div class="predict-options">
-          <button type="button">どおり（変わらない）</button>
-          <button type="button" data-right>違う（1 増えた）</button>
-        </div>
-        <div class="predict-answer" hidden><b>違う</b>　札は「正常」なのに，回数は増える<br>原因：<code>&lt;=</code>（以下）．低温の判定は <code>&lt;</code>（未満）</div>
-      </div>
+
       <div class="check-row">
-        <p class="done">7.9℃ で +1，8.0℃ でも +1（期待と違う）</p>
+        <p class="done">2か所を，上の「後」と同じに</p>
         <label class="check"><input type="checkbox" data-step="4"><span class="check-off">確認したら押す</span><span class="check-on">✓ 確認済</span></label>
       </div>
     </section>
@@ -239,101 +204,320 @@
     <section class="card" id="step-5">
       <div class="step-head">
         <span class="step-num">5</span>
-        <h2>指示し直して，直す</h2>
+        <h2>いらない処理を消す</h2>
+        <span class="where vs">VS Code</span>
       </div>
-      <label class="note-label" for="order">AI への指示（何が・どう違い・どうしてほしいか）</label>
-      <textarea class="note" data-id="order" id="order" style="min-height:90px;" placeholder="例：8.0℃ ちょうどの記録も数えています．低温の札は 8℃ 未満なので，……"></textarea>
+      <p class="lead">今日の分を自分で選ぶ6行は，もう不要</p>
       <ol class="actions" style="--step: '5'">
         <li>
-          <p>提案の Pull request に，指示をコメント<span class="where gh-where" style="margin-left:6px;">GitHub</span></p>
-          <p class="hint">Conversation の下の欄 → 書く →「Comment」</p>
+          <p>「# 2. 本日の記録だけを抽出する」の6行を選択 → Delete</p>
+          <div class="before-after">
+            <span class="ba-label">前</span><div class="code"><span class="line sel-line">    # 2. 本日の記録だけを抽出する</span><span class="line sel-line">    today_rows = []</span><span class="line sel-line">    <span class="k">for</span> row <span class="k">in</span> rows:</span><span class="line sel-line">        <span class="k">if</span> row["measured_at"].startswith(today):</span><span class="line sel-line">            today_rows.append(row)</span><span class="line sel-line"> </span><span class="line">    # 3. 本日の記録がなければ…</span></div>
+          </div>
+          <p class="hint">データベースが今日の分だけ返すので，自分で選ぶ必要なし</p>
         </li>
         <li>
-          <p>自分の枝を作る<span class="where vs" style="margin-left:6px;">VS Code</span></p>
-          <div class="cmd"><code data-tip="提案の枝をもとに，「cold-count-ユーザー名」の枝を作って移動">git switch -c "cold-count-$(git config user.name)"</code><button class="copy">コピー</button></div>
+          <p>残りのコメントの番号を詰める</p>
+          <p class="hint">「# 3.」→「# 2.」　「# 4.」→「# 3.」　「# 5.」→「# 4.」</p>
         </li>
         <li>
-          <p><code>app.py</code> の <code>&lt;=</code> を <code>&lt;</code> に → Ctrl + S</p>
-          <p class="hint">Ctrl + F →「&lt;= COLD」</p>
-        </li>
-        <li>
-          <p>8.0℃ をもう一度送る → 回数が変わらないことを確認</p>
-        </li>
-        <li>
-          <p>記録して送信</p>
-          <div class="cmd"><code data-tip="変更を記録し，チームのリポジトリに送る">git commit -am "低温の回数を，低温の判定と同じ「8℃ 未満」で数える" && git push -u origin HEAD</code><button class="copy">コピー</button></div>
-        </li>
-        <li>
-          <p>Pull request の作成<span class="where gh-where" style="margin-left:6px;">GitHub</span></p>
-          <p class="hint">黄色の帯の「Compare &amp; pull request」→ 本文に確かめたこと → Create</p>
+          <p>Ctrl + S（保存）</p>
         </li>
       </ol>
       <details>
-        <summary>続き｜自分の AI でも試す</summary>
-        <div class="detail-body"><p>ChatGPT・Claude・Gemini などに，上の指示と <code>today_summary</code> を渡す<br>返ってきた差分を，② の動作で確認．毎回同じ答えとは限らない</p></div>
+        <summary>直し終えた差分（ソース管理の表示と比べる）</summary>
+        <div class="detail-body">
+<pre class="diff">
+@ app.py
+     today = datetime.now().strftime("%Y-%m-%d")
+-    sql = "SELECT measured_at, temperature, humidity FROM readings WHERE house_id = ? ORDER BY id"
++    sql = "SELECT measured_at, temperature, humidity FROM readings WHERE house_id = ? AND measured_at >= ? ORDER BY id"
+ 
+-    # 1. この棟の全記録を取得する（古い順）
+-    rows = fetch_all(sql, (house_id,))
++    # 1. この棟の本日の記録を取得する（古い順）
++    today_rows = fetch_all(sql, (house_id, today))
+ 
+-    # 2. 本日の記録だけを抽出する
+-    today_rows = []
+-    for row in rows:
+-        if row["measured_at"].startswith(today):
+-            today_rows.append(row)
+-
+-    # 3. 本日の記録がなければ「記録なし」を返す
++    # 2. 本日の記録がなければ「記録なし」を返す
+@ （中略）
+-    # 4. 最新の記録と，本日の最高・最低を求める
++    # 3. 最新の記録と，本日の最高・最低を求める
+@ （中略）
+-    # 5. 集計結果を返す
++    # 4. 集計結果を返す
+</pre>
+          <p class="hint">ソース管理（左端の上から3つ目）→ app.py で同じ表示</p>
+        </div>
       </details>
+      <p class="hint">一覧を「更新」→ 温度が出れば OK（出ない → 差分と見比べる）</p>
+
       <div class="check-row">
-        <p class="done">8.0℃ で回数が変わらない<br>自分の Pull request が Open</p>
+        <p class="done">ソース管理の差分が，上の差分と一致</p>
         <label class="check"><input type="checkbox" data-step="5"><span class="check-off">確認したら押す</span><span class="check-on">✓ 確認済</span></label>
       </div>
     </section>
 
-    <section class="card practice" id="step-6">
+    <section class="card" id="step-6">
       <div class="step-head">
         <span class="step-num">6</span>
-        <h2>急な冷え込みの検出</h2>
+        <h2>索引を追加</h2>
+        <span class="where vs">VS Code</span>
       </div>
-      <p class="hint">初めて見る形の問題．ヒントを開く前に，まず5分</p>
+      <div class="picture">
+        <div class="overlay">
+          <img src="../images/09/concept_index.jpg" alt="索引の付箋で目的のページへ直行する本">
+          <span class="on-pic label blue-l" style="left:40%; top:96%;">青い付箋＝3号棟・今日</span>
+        </div>
+      </div>
+      <div class="picture-labels" style="margin:0 0 10px;"><span class="chip">今日だけ読む＝読む量を減らす</span><span class="chip blue">索引＝読む場所をすぐ探す</span></div>
+      <ol class="actions" style="--step: '6'">
+        <li>
+          <p>左の一覧 → <code>schema.sql</code></p>
+        </li>
+        <li>
+          <p>readings の定義の終わり <code>);</code> のすぐ下の空行をクリック → 貼り付け → Ctrl + S</p>
+          <div class="cmd block"><code>-- 索引．棟と日時で，記録をすぐ探せるようにする
+CREATE INDEX IF NOT EXISTS readings_house_time ON readings (house_id, measured_at);</code><button class="copy" data-text="&#10;-- 索引．棟と日時で，記録をすぐ探せるようにする&#10;CREATE INDEX IF NOT EXISTS readings_house_time ON readings (house_id, measured_at);&#10;">コピー</button></div>
+          <div class="before-after">
+            <span class="ba-label is-after">後</span><div class="code"><span class="line">  humidity    REAL    NOT NULL   <span class="c">-- 湿度（%）</span></span><span class="line">);</span><span class="line"> </span><span class="line hl-line">-- 索引．棟と日時で，記録をすぐ探せるようにする</span><span class="line hl-line">CREATE INDEX IF NOT EXISTS readings_house_time ON …;</span><span class="line"> </span><span class="line"> </span><span class="line"><span class="c">-- 初期データ（棟）</span></span></div>
+          </div>
+        </li>
+      </ol>
+      <div class="check-row">
+        <p class="done">上の「後」と同じ並び（前後に空行）</p>
+        <label class="check"><input type="checkbox" data-step="6"><span class="check-off">確認したら押す</span><span class="check-on">✓ 確認済</span></label>
+      </div>
+    </section>
 
-      <h3>問1　急な冷え込み</h3>
-      <p>10分ごとの記録（古い順）で，1つ前より 3.0℃ 以上下がった最初の時刻を出力．なければ <code>なし</code></p>
-      <div class="io">
-        <div><b>入力例</b><pre>4
-02:00 11.0
-02:10 10.5
-02:20 7.4
-02:30 7.0</pre></div>
-        <div><b>出力例</b><pre>02:20</pre></div>
+    <section class="card" id="step-7">
+      <div class="step-head">
+        <span class="step-num">7</span>
+        <h2>受入基準で確認</h2>
+        <span class="where vs">VS Code</span>
       </div>
-      <div class="judge" data-id="09-1">
-        <script type="text/plain" class="starter">n = int(input())
+      <ol class="actions" style="--step: '7'">
+        <li><p>サーバーのターミナルで Ctrl + C → <code>docker compose up</code></p>
+          <p class="caution">再起動は必須．付箋（索引）は起動のときに作る</p></li>
+      </ol>
+      <div class="predict">
+        <p class="predict-q">直した後の表示時間は？</p>
+        <div class="predict-options"><button type="button">2秒くらい</button><button type="button">1秒くらい</button><button type="button" data-right>0.1秒未満</button></div>
+        <div class="predict-answer" hidden><b>0.1秒未満</b>　確かめる → 7-2</div>
+      </div>
+      <ol class="actions" style="--step: '7'">
+        <li style="counter-set: action 1;"><p>「更新」を3回 → 表示時間．3号棟の値も</p></li>
+      </ol>
+      <div class="timebar">
+        <figure><figcaption>直す前</figcaption><img src="../images/09/time_before.jpg" alt="表示時間 1.84 秒"></figure>
+        <figure><figcaption>直した後</figcaption><img src="../images/09/time_after.jpg" alt="表示時間 0.06 秒"></figure>
+      </div>
+      <p class="hint">先輩の Mac での例．3号棟の温度・最高・最低は，直す前と同じかも確認</p>
+      <textarea class="note" data-id="after" id="after" style="min-height:60px; margin-top:12px;" placeholder="表示時間：〇秒，〇秒，〇秒&#10;3号棟：直す前と同じ／違う"></textarea>
+      <details>
+        <summary>豆知識｜付箋だけでは速くならない</summary>
+        <div class="detail-body"><p>先輩の Mac での実測（この試験データ・8棟分）：直す前 0.85秒／付箋だけ 1.19秒／今日だけ 0.37秒／両方 0.005秒<br>付箋で3号棟は開けても，1年分を全部読むのは同じ</p></div>
+      </details>
+
+      <div class="check-row">
+        <p class="done">受入基準を満たす・3号棟の値が同じ</p>
+        <label class="check"><input type="checkbox" data-step="7"><span class="check-off">確認したら押す</span><span class="check-on">✓ 確認済</span></label>
+      </div>
+    </section>
+
+    <section class="card" id="step-8">
+      <div class="step-head">
+        <span class="step-num">8</span>
+        <h2>記録して，提案する</h2>
+        <span class="where vs">VS Code</span>
+        <span class="where gh-where">GitHub</span>
+      </div>
+      <ol class="actions" style="--step: '8'">
+        <li>
+          <p>変更を記録（コミット）</p>
+          <div class="cmd"><code data-tip="2つのファイルの変更を，説明つきで記録">git commit -am "一覧の高速化：本日の記録だけを読み，棟と日時の索引を追加"</code><button class="copy">コピー</button></div>
+        </li>
+        <li>
+          <p>チームのリポジトリに送信</p>
+          <div class="cmd"><code data-tip="今の枝を，チームのリポジトリ（origin）に送る">git push -u origin HEAD</code><button class="copy">コピー</button></div>
+        </li>
+        <li>
+          <p>Pull request の作成<span class="where br" style="margin-left:6px;">ブラウザ</span></p>
+          <p><a data-team href="https://github.com/{team}/pulls" target="_blank">github.com/{team}/pulls</a> → 黄色の帯の「Compare &amp; pull request」</p>
+          <div class="gh">
+            <div class="gh-body"><div class="gh-warn">fix-list-speed-名前 had recent pushes　<span class="gh-btn primary is-target">Compare &amp; pull request</span></div></div>
+          </div>
+          <p class="hint">本文に下の型をコピーして埋める → 「Create pull request」</p>
+          <div class="cmd block"><code>## 変更
+- 一覧の要求で，本日の記録だけを読む
+- 棟と日時の索引を追加
+
+## 確かめたこと
+- 表示時間：〇秒 → 〇秒（自分の PC・3回）
+- 3号棟の温度・最高・最低：直す前と同じ
+
+Closes #1</code><button class="copy">コピー</button></div>
+          <p class="hint"><code>Closes #1</code>：取り込むと Issue #1 も完了に（番号は相談の Issue）</p>
+        </li>
+      </ol>
+      <div class="check-row">
+        <p class="done">自分の Pull request が Open（緑）</p>
+        <label class="check"><input type="checkbox" data-step="8"><span class="check-off">確認したら押す</span><span class="check-on">✓ 確認済</span></label>
+      </div>
+    </section>
+
+    <section class="card" id="step-9">
+      <div class="step-head">
+        <span class="step-num">9</span>
+        <h2>採用と本番</h2>
+        
+      </div>
+      <ol class="actions" style="--step: '9'">
+        <li><div class="wait-mentor">3つを見比べて1つを採用（Merge）．合図が出たら <span style="white-space:nowrap">9-2 へ</span></div>
+          <p class="hint">ほかは Close．同じ変更の練習なので，不採用は失敗ではない</p></li>
+        <li><div class="cmd"><code data-tip="main に移動し，採用された変更を受け取る">git switch main && git pull</code><button class="copy">コピー</button></div></li>
+        <li><div class="wait-mentor">本番に反映．URL が届いたらスマホで</div></li>
+      </ol>
+      <div class="m2" data-hl="git team mentor phone">
+        <div class="m2-pc">
+          <span class="m2-name">自分の PC（Windows）</span>
+          <div class="m2-row"><span class="m2-item k-vscode">VS Code</span><span class="m2-item k-browser">ブラウザ</span></div>
+          <div class="m2-ub">
+            <span class="m2-name">Ubuntu（WSL2 で動く）</span>
+            <div class="m2-row">
+              <div class="m2-folder k-folder"><b>~/berry-watch</b><small>app.py・static/・sensor.py</small>
+                <div class="m2-row"><span class="m2-item k-db">data/house.db</span><span class="m2-item k-git">.git（履歴）</span></div>
+              </div>
+              <div class="m2-box k-docker"><b>docker の箱</b><small>サーバー（app.py）<br>← フォルダを共有</small></div>
+            </div>
+            <div class="m2-row"><span class="m2-item k-term">ターミナル</span><span class="m2-item k-sensor">センサーの代わり</span></div>
+          </div>
+        </div>
+        <div class="m2-side">
+          <div class="m2-cloud k-github"><b>GitHub</b><span class="m2-item k-public">手本（公開）</span><span class="m2-item k-team">チーム（非公開）</span></div>
+        <div class="m2-out k-mentor">メンターの PC<small>本番</small></div>
+        <div class="m2-out k-phone">スマホ<small>園主の画面</small></div>
+        </div>
+      </div>
+      <p class="m2-cap">push で GitHub へ → メンターが本番に反映 → スマホで確認．push だけでは本番は変わらない</p>
+    <aside class="memo person">
+      <img src="../images/people/owner_happy.jpg" alt="">
+      <div><b>園主｜届いた</b><p>朝の一覧が，すぐ出るようになった！</p></div>
+    </aside>
+
+      <label class="note-label" for="mail">園主への連絡</label>
+      <textarea class="note" data-id="mail" id="mail" style="min-height:100px;" placeholder="変えたこと：&#10;結果（〇秒 → 〇秒）：&#10;原因：&#10;困ったときの連絡先："></textarea>
+
+      <div class="check-row">
+        <p class="done">本番が速い・連絡を記入</p>
+        <label class="check"><input type="checkbox" data-step="9"><span class="check-off">確認したら押す</span><span class="check-on">✓ 確認済</span></label>
+      </div>
+    </section>
+
+    <section class="card practice" id="step-10">
+      <div class="step-head">
+        <span class="step-num">10</span>
+        <h2>今日の分だけ集計</h2>
+      </div>
+
+      <p class="lead">2段で：① 今日の記録を選ぶ → ② 選んだ中から最高・最低</p>
+
+      <h3>問1　今日の記録の数</h3>
+      <p>1行目は今日の日付．今日の記録の数を出力</p>
+      <div class="io">
+        <div><b>入力例（日付・記録の数・「日付 温度」）</b><pre>11-24
+3
+11-23 5.0
+11-24 9.0
+11-24 7.5</pre></div>
+        <div><b>出力例</b><pre>2</pre></div>
+      </div>
+      <div class="judge" data-id="08-0">
+        <script type="text/plain" class="starter">today = input()                 # 今日の日付（例：11-24）
+n = int(input())
 records = []
 for i in range(n):
-    time, temperature = input().split()
-    records.append({"time": time, "temperature": float(temperature)})
+    date, temperature = input().split()
+    records.append({"date": date, "temperature": float(temperature)})
 
+# ここから書く
 </script>
         <script type="application/json" class="tests">[
-          {"in": "4\n02:00 11.0\n02:10 10.5\n02:20 7.4\n02:30 7.0", "out": "02:20"},
-          {"in": "3\n01:00 9.0\n01:10 7.0\n01:20 5.0", "out": "なし"},
-          {"in": "3\n03:00 12.0\n03:10 9.0\n03:20 5.0", "out": "03:10"},
-          {"in": "1\n04:00 8.0", "out": "なし"}
+          {"in": "11-24\n3\n11-23 5.0\n11-24 9.0\n11-24 7.5", "out": "2"},
+          {"in": "11-24\n2\n11-23 5.0\n11-22 6.0", "out": "0"},
+          {"in": "11-25\n1\n11-25 -1.0", "out": "1"}
         ]</script>
       </div>
       <details>
         <summary>ヒント</summary>
-        <div class="detail-body"><p>「1つ前」と比べる → 番号で回す <code>for i in range(1, n):</code><br><code>records[i - 1]</code> が1つ前．下がった幅 ＝ 前 − 今</p></div>
+        <div class="detail-body"><p><code>record["date"] == today</code> のときだけ数を増やす</p></div>
       </details>
       <details>
         <summary>解答例</summary>
         <div class="detail-body">
-<div class="code"><span class="line">answer = <span class="s">"なし"</span></span><span class="line"><span class="k">for</span> i <span class="k">in</span> range(1, n):</span><span class="line">    drop = records[i - 1][<span class="s">"temperature"</span>] - records[i][<span class="s">"temperature"</span>]</span><span class="line">    <span class="k">if</span> drop &gt;= 3.0:</span><span class="line">        answer = records[i][<span class="s">"time"</span>]</span><span class="line">        <span class="k">break</span></span><span class="line">print(answer)</span></div>
+<div class="code"><span class="line">count = 0</span><span class="line"><span class="k">for</span> record <span class="k">in</span> records:</span><span class="line">    <span class="k">if</span> record[<span class="s">"date"</span>] == today:</span><span class="line">        count = count + 1</span><span class="line">print(count)</span></div>
+        </div>
+      </details>
+
+      <h3>問2　本日の最高と最低</h3>
+      <p>1行目は今日の日付．記録のうち今日の分だけで，最高と最低を1行ずつ出力．<br>今日の記録がなければ <code>記録なし</code>．for は1回だけ</p>
+      <div class="io">
+        <div><b>入力例（日付・記録の数・「日付 温度」）</b><pre>11-24
+4
+11-23 5.0
+11-24 9.0
+11-24 7.5
+11-24 12.0</pre></div>
+        <div><b>出力例</b><pre>12.0
+7.5</pre></div>
+      </div>
+      <div class="judge" data-id="08-1">
+        <script type="text/plain" class="starter">today = input()                 # 今日の日付（例：11-24）
+n = int(input())
+records = []
+for i in range(n):
+    date, temperature = input().split()
+    records.append({"date": date, "temperature": float(temperature)})
+
+# ここから書く（for は1回だけ）
+</script>
+        <script type="application/json" class="tests">[
+          {"in": "11-24\n4\n11-23 5.0\n11-24 9.0\n11-24 7.5\n11-24 12.0", "out": "12.0\n7.5"},
+          {"in": "11-24\n2\n11-23 5.0\n11-22 6.0", "out": "記録なし"},
+          {"in": "11-25\n3\n11-25 -1.0\n11-24 20.0\n11-25 -3.0", "out": "-1.0\n-3.0"},
+          {"in": "11-24\n1\n11-24 8.0", "out": "8.0\n8.0"}
+        ]</script>
+      </div>
+      <details>
+        <summary>ヒント</summary>
+        <div class="detail-body"><p>最初の値がないので，<code>highest = None</code> から始める<br>今日の記録で，<code>highest is None</code>（まだない）か，より大きければ更新</p></div>
+      </details>
+      <details>
+        <summary>解答例</summary>
+        <div class="detail-body">
+<div class="code"><span class="line">highest = None</span><span class="line">lowest = None</span><span class="line"><span class="k">for</span> record <span class="k">in</span> records:</span><span class="line">    <span class="k">if</span> record[<span class="s">"date"</span>] != today:</span><span class="line">        <span class="k">continue</span>                    <span class="c"># 今日でなければ次へ</span></span><span class="line">    t = record[<span class="s">"temperature"</span>]</span><span class="line">    <span class="k">if</span> highest <span class="k">is</span> None <span class="k">or</span> t &gt; highest:</span><span class="line">        highest = t</span><span class="line">    <span class="k">if</span> lowest <span class="k">is</span> None <span class="k">or</span> t &lt; lowest:</span><span class="line">        lowest = t</span><span class="line"><span class="k">if</span> highest <span class="k">is</span> None:</span><span class="line">    print(<span class="s">"記録なし"</span>)</span><span class="line"><span class="k">else</span>:</span><span class="line">    print(highest)</span><span class="line">    print(lowest)</span></div>
         </div>
       </details>
       <div class="check-row">
-        <p class="done">問1 が全問正解</p>
-        <label class="check"><input type="checkbox" data-step="6"><span class="check-off">確認したら押す</span><span class="check-on">✓ 確認済</span></label>
+        <p class="done">問1 が全問正解（問2 は続き）</p>
+        <label class="check"><input type="checkbox" data-step="10"><span class="check-off">確認したら押す</span><span class="check-on">✓ 確認済</span></label>
       </div>
     </section>
 
     <section class="card finish" id="finish" hidden>
       <img src="https://raw.githubusercontent.com/KokiWakatsuki/berry-watch/main/static/images/farm.jpg" alt="">
       <span class="stamp">第9回 完了</span>
-      <h2>AI の提案を確かめて直せた</h2>
+      <h2>寒波の前に届けた</h2>
       <ul class="goal">
-        <li>正しい答えを先に決める</li>
-        <li>差分を読んで説明</li>
-        <li>指示し直して直す</li>
+        <li>ブランチ＝わき道</li>
+        <li>日記の今日のページだけ＋付箋</li>
+        <li>Pull request と本番への反映</li>
       </ul>
     </section>
 
