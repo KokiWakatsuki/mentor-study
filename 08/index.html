@@ -209,9 +209,9 @@
         <div class="predict-options predict-long">
           <button type="button">ア　画面がアプリに何回も問い合わせている</button>
           <button type="button" data-right>イ　1回の問い合わせごとに，これまでの記録を全部読んでいる</button>
-          <button type="button">ウ　データベースに索引がない</button>
+          <button type="button">ウ　データベースに<span data-tip="本の巻末の索引のように，探す記録の場所をすぐ見つけるための仕組み" data-tip-head="用語｜索引">索引</span>がない</button>
         </div>
-        <div class="predict-answer" hidden><b>イ</b>（④⑤⑥で確かめる）　測ると，10回のうち時間がかかっているのは棟ごとの today．中を読むと，今日の分を選ぶのに，これまでの記録を全部読んでいる．ウの索引は，読む量を減らしたあとの直し方で使う</div>
+        <div class="predict-answer" hidden><b>イ</b>（④⑤⑥で確かめる）　どこに時間がかかっているかは，④で測って確かめる．なぜかは，⑥でコードを読んで確かめる．ウの索引は，読む量を減らしたあとの直し方で使う</div>
       </div>
       <div class="check-row">
         <p class="done">予想を声に出した</p>
@@ -258,7 +258,7 @@
       <p class="hint">ブラウザとアプリのやりとりは HTTP．画面が要求（リクエスト）を出し，アプリが応答（レスポンス）を返す．1行＝要求1回</p>
       <textarea class="note" data-id="devtools" id="devtools" style="min-height:50px;" placeholder="today 1回 〇秒 × 8回 ≒ 表示時間 〇秒"></textarea>
       <div class="check-row">
-        <p class="done">遅いのは today と分かった</p>
+        <p class="done">どの問い合わせに時間がかかっているかを測った</p>
         <label class="check"><input type="checkbox" data-step="4"><span class="check-off">確認したら押す</span><span class="check-on">✓ 確認済</span></label>
       </div>
     </section>
@@ -284,7 +284,7 @@
       </div>
       <p class="hint after-predict" hidden>見積もりと②の「完了：記録は全部で …件」がほぼ同じ．見積もりが合えば，数字を信じて次へ進める</p>
       <div class="check-row">
-        <p class="done">見積もりと，作った件数がほぼ同じ</p>
+        <p class="done">見積もりと，②で作った件数を比べた</p>
         <label class="check"><input type="checkbox" data-step="5"><span class="check-off">確認したら押す</span><span class="check-on">✓ 確認済</span></label>
       </div>
     </section>

@@ -56,7 +56,7 @@
       <div class="chat team">
         <div class="chat-head">チーム内のチャット <small>開発チーム</small></div>
         <div class="chat-body">
-          <div class="msg"><img src="../images/people/senpai.jpg" alt=""><div><span class="msg-name">先輩</span><p class="msg-text">最低の時刻の件，一覧の遅さを先に直すことにした．園主さんには連絡済み．</p></div></div>
+          <div class="msg"><img src="../images/people/senpai.jpg" alt=""><div><span class="msg-name">先輩</span><p class="msg-text">園主さんから頼まれてた「最低の時刻」の件，一覧の遅さを先に直すことにした．園主さんには連絡済み．</p></div></div>
           <div class="msg"><img src="../images/people/senpai.jpg" alt=""><div><span class="msg-name">先輩</span><p class="msg-text">今回から，チームのリポジトリでやろう．招待を送る．</p></div></div>
           <div class="msg"><img src="../images/people/senpai.jpg" alt=""><div><span class="msg-name">先輩</span><p class="msg-text">相談は Issue に残す．</p></div></div>
           <div class="msg"><img src="../images/people/senpai.jpg" alt=""><div><span class="msg-name">先輩</span><p class="msg-text">園主さんの話を聞いて，受入基準まで書いてみて．</p></div></div>
@@ -95,7 +95,18 @@
       <ol class="actions" style="--step: '1'">
         <li><p><a href="https://github.com/signup" target="_blank">github.com/signup</a> → メール → パスワード → <span data-tip="英数字とハイフン．あとから変えにくい／本名でなくてよい" data-tip-head="入力｜Username">ユーザー名</span> → 届いた数字</p></li>
         <li><p><span data-tip="パスワードに加えて，スマホの認証アプリの6桁でもう1段確認する" data-tip-head="用語｜2段階認証">2段階認証</span>：右上のアイコン → Settings → Password and authentication → Enable two-factor authentication → スマホの認証アプリで QR</p>
-          <p class="caution">回復コード（recovery codes）は必ず保存．スマホをなくしたときの入口</p></li>
+          <p class="caution">回復コード（recovery codes）は必ず保存．スマホをなくしたときの入口</p>
+          <details>
+            <summary>認証アプリと回復コードの流れ</summary>
+            <div class="detail-body">
+              <p>① スマホに認証アプリ（Google Authenticator・Microsoft Authenticator など）を入れる<br>
+              ② アプリで「＋」（アカウントを追加）→ QR コードを読み取る → PC の画面の QR にスマホのカメラを向ける<br>
+              ③ アプリに GitHub の6桁の数字が出る（30秒ごとに変わる）→ その6桁を PC の画面の入力欄に入れる<br>
+              ④ 回復コードの画面 → Download で PC に保存（ファイル名 github-recovery-codes.txt など）．保存した場所をメモ<br>
+              ⑤ 「保存した」の確認を押して完了</p>
+              <p class="hint">GitHub の画面の文言は変わることがある．①〜⑤の順で，画面の指示に沿えばよい</p>
+            </div>
+          </details></li>
         <li><p>ユーザー名をメンターに伝える（チームに招待してもらう）</p></li>
       </ol>
       <details>
@@ -178,7 +189,23 @@
         <li>
           <p>タスクバーの VS Code で開く．始める前に，手元をそろえる：左下が <b>WSL: Ubuntu</b> と <b>main</b>，左端のソース管理の印に<b>数字なし</b></p>
           <div class="ready-bar"><span class="mark">&gt;&lt; WSL: Ubuntu</span><span class="mark">⑂ main</span><small>VS Code の左下</small></div>
-          <p class="hint">数字があると，次の pull が止まるか，変更が残ったままになる．数字があれば，ソース管理で ↶（変更を破棄）</p>
+          <p class="hint">数字があると，次の pull が止まるか，変更が残ったままになる</p>
+          <details>
+            <summary>違うとき（ソース管理に数字・main 以外）</summary>
+            <div class="detail-body">
+              <p><b>ソース管理の印に数字</b>（例：1）<br>→ 前に試した変更が残っている．ソース管理を開き，ファイルの右の ↶（変更を破棄）→「ファイルの破棄」．数字が消えたら完了</p>
+              <div class="sc-mock" aria-hidden="true">
+                <div class="sc-icons"><span>▤</span><span>⌕</span><span class="on">⑂</span><span>▷</span><span>⊞</span></div>
+                <div class="sc-panel">
+                  <div class="sc-title">ソース管理</div>
+                  <div class="sc-group">変更 <span class="sc-n">1</span></div>
+                  <div class="sc-file"><span>app.py</span><span class="sc-acts"><span class="on">↶</span><span>＋</span></span><span class="sc-m">M</span></div>
+                </div>
+                <div class="sc-note"><span>① 3つ目の印</span><span>② ↶ を押す</span></div>
+              </div>
+              <p><b>左下が main 以外</b>，または<b>見覚えのないファイル</b>が出ている<br>→ メンターと確認</p>
+            </div>
+          </details>
         </li>
         <li><p><span class="keys">Ctrl + Shift + @</span> でターミナルを開き，行き先をチームに変える</p>
           <div class="cmd"><code data-team data-tip="取得・送信先（origin）を，チームのリポジトリに">git remote set-url origin https://github.com/{team}.git</code><button class="copy">コピー</button></div>
