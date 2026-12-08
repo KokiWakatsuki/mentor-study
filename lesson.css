@@ -650,3 +650,15 @@ textarea.note:focus { outline: none; border-color: var(--blue); }
 .rd code.rd-new { padding: 1px 6px; border-radius: 4px; background: rgba(255, 241, 0, 0.18); box-shadow: inset 0 -2px 0 #FFF100; }
 .rd-row { color: #9FB2AA; font-size: 12px; font-weight: bold; }
 .rd small { color: #B8C7C0; font-size: 12px; }
+
+/* ===== 値に名札（第4回 ②）：値のカードに名前の札をひもで付ける ===== */
+.tagpair { display: flex; justify-content: center; gap: 48px; margin: 16px 0; }
+.tagval { display: flex; flex-direction: column; align-items: center; }
+.tagval .tag-name { padding: 4px 14px; border-radius: 8px; border: 2px solid var(--green); background: var(--white); color: var(--green); font-family: ui-monospace, Consolas, monospace; font-weight: bold; font-size: 16px; }
+.tagval .tag-string { width: 2px; height: 18px; background: var(--gray); }
+.tagval b { min-width: 96px; padding: 14px 18px; border-radius: 12px; background: var(--background); border: 2px solid #C9D1CC; text-align: center; font-size: 24px; }
+.tagval.blue .tag-name { border-color: var(--blue); color: var(--blue); }
+
+/* 流れ図の分かれ道（True／False の2つの行き先を縦に並べる） */
+.flow-split { display: flex; flex-direction: column; gap: 6px; }
+.flow-split .flow-box b { font-size: 16px; }
