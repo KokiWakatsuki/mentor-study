@@ -208,10 +208,10 @@
         <p class="predict-q">一覧が遅い一番の理由は，どれだと思う？</p>
         <div class="predict-options predict-long">
           <button type="button">ア　画面がアプリに何回も問い合わせている</button>
-          <button type="button" data-right>イ　1回の問い合わせごとに，1年分の記録を全部読んでいる</button>
+          <button type="button" data-right>イ　1回の問い合わせごとに，これまでの記録を全部読んでいる</button>
           <button type="button">ウ　データベースに索引がない</button>
         </div>
-        <div class="predict-answer" hidden><b>イ</b>（④⑤⑥で確かめる）　問い合わせは10回で，回数は多くない．1回ずつが遅い．中を読むと，今日の分を選ぶのに1年分を全部読んでいる．ウの索引は，読む量を減らしたあとの直し方で使う</div>
+        <div class="predict-answer" hidden><b>イ</b>（④⑤⑥で確かめる）　測ると，10回のうち時間がかかっているのは棟ごとの today．中を読むと，今日の分を選ぶのに，これまでの記録を全部読んでいる．ウの索引は，読む量を減らしたあとの直し方で使う</div>
       </div>
       <div class="check-row">
         <p class="done">予想を声に出した</p>
@@ -293,7 +293,7 @@
     <section class="card" id="step-6">
       <div class="step-head">
         <span class="step-num">6</span>
-        <h2>原因：毎回，1年分を最初から読む</h2>
+        <h2>原因：毎回，全部の記録を最初から読む</h2>
         <span class="where vs">VS Code</span>
       </div>
       <div class="picture">
@@ -307,9 +307,9 @@
 <div class="code"><span class="line is-mark">    sql = <span class="s">"SELECT measured_at, temperature, humidity FROM readings WHERE house_id = ? ORDER BY id"</span></span><span class="line"> </span><span class="line">    <span class="c"># 1. この棟の全記録を取得する（古い順）</span></span><span class="line is-mark">    rows = fetch_all(sql, (house_id,))</span><span class="line"> </span><span class="line">    <span class="c"># 2. 本日の記録だけを抽出する</span></span><span class="line">    today_rows = []</span><span class="line is-mark">    <span class="k">for</span> row <span class="k">in</span> rows:</span><span class="line">        <span class="k">if</span> row[<span class="s">"measured_at"</span>].startswith(today):</span><span class="line">            today_rows.append(row)</span></div>
       <div class="terms">
         <div class="term-row"><code>WHERE house_id = ?</code><span>この棟の記録を，日付を問わず全部（約18万件）</span></div>
-        <div class="term-row"><code>for row in rows:</code><span>全部の記録に1件ずつ名札を移し，今日の日付で始まるものだけ集める（今日の分は多くて1440件）</span></div>
+        <div class="term-row"><code>for row in rows:</code><span>全部の記録に1件ずつ名札を移し，今日の日付で始まるものだけ集める（1分ごとに1件なら，今日の分は1日で1440件）</span></div>
       </div>
-      <p class="lead">今日の分を選ぶのに，毎回，1年分を全部読む．それを棟ごとに8回</p>
+      <p class="lead">今日の分を選ぶのに，毎回，これまでの記録を全部読む．それを棟ごとに8回</p>
       <p class="hint">棟の画面（直近60件）は，新しい順に60件だけ読むので速い</p>
       <div class="check-row">
         <p class="done">黄色の3行で，全部を読む所を見つけた</p>
@@ -328,7 +328,7 @@
         <div class="predict-options predict-long">
           <button type="button">ア　原因はデータベースでした．直します．</button>
           <button type="button">イ　たぶん記録が増えたせいだと思います．</button>
-          <button type="button" data-right>ウ　ご相談の件，途中のご報告です．手元で本番と同じ件数の記録を作ると，一覧が出るまでに約1.5秒かかりました．9月から記録が1分ごとになって約146万件に増え，一覧を出すたびに棟ごとに1年分を全部読んでいるのが原因と見ています．直し方を決めて，水曜までにご連絡します．</button>
+          <button type="button" data-right>ウ　ご相談の件，途中のご報告です．手元で本番と同じ件数の記録を作ると，一覧が出るまでに約1.5秒かかりました．9月から記録が1分ごとになって約146万件に増え，一覧を出すたびに棟ごとにこれまでの記録を全部読んでいるのが原因と見ています．直し方を決めて，水曜までにご連絡します．</button>
         </div>
         <div class="predict-answer" hidden><b>ウ</b>　測った事実（約1.5秒・約146万件）／原因の見当（毎回全部読む）／次にすることといつ連絡するか，が分かれている．アは根拠がなく，イは推測だけ<br><small>秒数は，自分で測った値に</small></div>
       </div>
@@ -434,7 +434,7 @@ for i in range(n):
       <div class="predict">
         <p class="predict-q">出力されるのは？</p>
         <div class="predict-options"><button type="button">0</button><button type="button">2</button><button type="button" data-right>3</button><button type="button">4</button></div>
-        <div class="predict-answer" hidden><b>3</b>　最初に 10.0 未満になるのは 9.8（要素番号 3）．found ＝ 0 の間だけ付け替えるので，あとの 9.6 では変わらない（Python の break と同じ働き）<br><small>IPA の「擬似言語の記述形式」を参考にした入門問題（変数の宣言は省略）</small></div>
+        <div class="predict-answer" hidden><b>3</b>　最初に 10.0 未満になるのは 9.8（要素番号 3）．found ＝ 0 の間だけ付け替えるので，あとの 9.6 では変わらない（くり返しは最後まで続くが，答えは Python の break と同じになる）<br><small>IPA の「擬似言語の記述形式」を参考にした入門問題（変数の宣言は省略）</small></div>
       </div>
     </section>
 
@@ -495,7 +495,7 @@ for i in range(n):
       </div>
 
       <h3>問3</h3>
-      <p>報告の文：「手元で一覧に約1.5秒かかった．記録は約146万件．毎回1年分を読んでいるのが原因と見ている．」</p>
+      <p>報告の文：「手元で一覧に約1.5秒かかった．記録は約146万件．毎回これまでの記録を全部読んでいるのが原因と見ている．」</p>
       <div class="predict">
         <p class="predict-q">この報告で，まだ分からないことは？</p>
         <div class="predict-options predict-long">

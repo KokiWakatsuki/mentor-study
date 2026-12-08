@@ -327,7 +327,7 @@
         <li><p>提案の枝から，自分の枝を作る<span class="where vs" style="margin-left:6px;">ターミナル C</span></p>
           <div class="cmd"><code data-tip="今いる ai/cold-time のコミットに「cold-time-ユーザー名」の名札を付けて移る">git switch -c "cold-time-$(git config user.name)"</code><button class="copy">コピー</button></div></li>
         <li><p><code>app.py</code> で Ctrl + F →「&lt;= COLD」→ <code>&lt;=</code> を <code>&lt;</code> に → Ctrl + S</p></li>
-        <li><p><code>docs/要件定義書.md</code> の最後の行の下に貼り付け → Ctrl + S</p>
+        <li><p><code>docs/要件定義書.md</code> を開き，書式を整えた表示なら Ctrl + Shift + P →「reopen」→「表示: エディターを再度開くアプリケーションの選択...」→「テキスト エディター」→ 最後の行の下に貼り付け → Ctrl + S</p>
           <div class="cmd"><code>- 要件 9：一覧のカードに，本日 10.0℃ 未満だった時間（低温の時間）を出す．記録は1分ごとに1件として，件数を分として数える．警告の棟の名前にも添える</code><button class="copy">コピー</button></div>
           <p class="hint">最後の要件の番号が 8 でなければ，1つ大きい番号に</p></li>
         <li><p>10.0℃ をもう一度送る → 一覧を「更新」→ 低温の時間が<b>増えない</b>ことを確かめる．9.9℃ も送って 1 増えることも</p></li>
@@ -410,6 +410,7 @@ for i in range(n):
         <div class="term-row"><code>for i in range(1, n):</code><span>i に 1, 2, …, n−1 の番号を順に付ける（0 番は1つ前がないので飛ばす）</span></div>
         <div class="term-row"><code>records[i - 1]</code><span>i 番の1つ前の記録</span></div>
         <div class="term-row"><code>&gt;=</code><span>「以上」（等しいときも含む）</span></div>
+        <div class="term-row"><code>round(x, 1)</code><span>x を小数第1位にそろえる．小数の引き算は，10.2 − 7.2 が 2.9999… のように少しずれることがあるので，比べる前にそろえる</span></div>
       </div>
       <div class="io">
         <div><b>入力例</b><pre>4
@@ -431,17 +432,18 @@ for i in range(n):
           {"in": "4\n02:00 11.0\n02:10 10.5\n02:20 7.4\n02:30 7.0", "out": "02:20"},
           {"in": "3\n01:00 9.0\n01:10 7.0\n01:20 5.0", "out": "なし"},
           {"in": "3\n03:00 12.0\n03:10 9.0\n03:20 5.0", "out": "03:10"},
-          {"in": "1\n04:00 8.0", "out": "なし"}
+          {"in": "1\n04:00 8.0", "out": "なし"},
+          {"in": "2\n05:00 10.2\n05:10 7.2", "out": "05:10"}
         ]</script>
       </div>
       <details>
         <summary>ヒント</summary>
-        <div class="detail-body"><p>「1つ前」と比べる → 番号で回す <code>for i in range(1, n):</code>（1, 2, …, n−1）<br><code>records[i - 1]</code> が1つ前．下がった幅 ＝ 前 − 今</p></div>
+        <div class="detail-body"><p>「1つ前」と比べる → 番号で回す <code>for i in range(1, n):</code>（1, 2, …, n−1）<br><code>records[i - 1]</code> が1つ前．下がった幅 ＝ round(前 − 今, 1)</p></div>
       </details>
       <details>
         <summary>解答例</summary>
         <div class="detail-body">
-<div class="code"><span class="line">answer = <span class="s">"なし"</span></span><span class="line"><span class="k">for</span> i <span class="k">in</span> range(1, n):</span><span class="line">    drop = records[i - 1][<span class="s">"temperature"</span>] - records[i][<span class="s">"temperature"</span>]</span><span class="line">    <span class="k">if</span> drop &gt;= 3.0:</span><span class="line">        answer = records[i][<span class="s">"time"</span>]</span><span class="line">        <span class="k">break</span></span><span class="line">print(answer)</span></div>
+<div class="code"><span class="line">answer = <span class="s">"なし"</span></span><span class="line"><span class="k">for</span> i <span class="k">in</span> range(1, n):</span><span class="line">    drop = round(records[i - 1][<span class="s">"temperature"</span>] - records[i][<span class="s">"temperature"</span>], 1)</span><span class="line">    <span class="k">if</span> drop &gt;= 3.0:</span><span class="line">        answer = records[i][<span class="s">"time"</span>]</span><span class="line">        <span class="k">break</span></span><span class="line">print(answer)</span></div>
         </div>
       </details>
       <div class="check-row">
@@ -520,7 +522,7 @@ for i in range(n):
       <div class="predict">
         <p class="predict-q">間違った答えを出す入力は？</p>
         <div class="predict-options"><button type="button">[-1.0, -2.0]</button><button type="button" data-right>[9.6, 10.4]</button><button type="button">[0.0]</button></div>
-        <div class="predict-answer" hidden><b>[9.6, 10.4]</b>　0 より大きい値だけだと，一度も持ち替えず 0 を返す（正しくは 9.6）．ハウスの温度はいつもこの形<br><small>ほかを選んだら：0 から始めたとき，どの値なら持ち替えるかを1つずつ追う</small></div>
+        <div class="predict-answer" hidden><b>[9.6, 10.4]</b>　0 より大きい値だけだと，一度も持ち替えず 0 を返す（正しくは 9.6）．暖房のあるハウスの温度は，ふつうこの形<br><small>ほかを選んだら：0 から始めたとき，どの値なら持ち替えるかを1つずつ追う</small></div>
       </div>
 
       <h3>問2</h3>

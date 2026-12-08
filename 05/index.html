@@ -54,7 +54,7 @@
       <div class="chat farm">
         <div class="chat-head">農園とのチャット <small>ひだまり農園 × 開発チーム</small></div>
         <div class="chat-body">
-          <div class="msg"><img src="../images/people/owner.jpg" alt=""><div><span class="msg-name">園主</span><p class="msg-text">赤い札，10℃ で出るようになったね．ありがとう．</p></div></div>
+          <div class="msg"><img src="../images/people/owner.jpg" alt=""><div><span class="msg-name">園主</span><p class="msg-text">赤い札，10℃ を切ったら出るようになったね．ありがとう．</p></div></div>
           <div class="msg"><img src="../images/people/owner.jpg" alt=""><div><span class="msg-name">園主</span><p class="msg-text">今朝6時に見たら，3号棟の本日最低が 9.6℃ だったんだ．札は正常だったけど．</p></div></div>
           <div class="msg"><img src="../images/people/owner.jpg" alt=""><div><span class="msg-name">園主</span><p class="msg-text">夜中に一度 10℃ を切ってたってことだよね．これって何時ごろ？</p></div></div>
         </div>
@@ -295,7 +295,7 @@
           <span class="case2-tag">0 から</span>
           <div class="code"><span class="line">lowest = 0</span></div>
           <p><b>本日最低 0℃</b></p>
-          <small>ハウスの温度は 0℃ より上．並びにない，ありえない値</small>
+          <small>この並びはどれも 0℃ より上．並びにない値が答えになる</small>
         </div>
         <div class="case2-col const">
           <span class="case2-tag">最初の値から</span>
@@ -304,7 +304,7 @@
           <small>仮の答えは，並びの中の本物の値</small>
         </div>
       </div>
-      <p class="hint after-predict" hidden>最初の1つを仮の答えにすれば，どんな温度の並びでも，答えは並びの中の値になる</p>
+      <p class="hint after-predict" hidden>最初の1つを仮の答えにすれば，どんな温度の並びでも（1つ以上あれば），答えは並びの中の値になる</p>
       <div class="check-row">
         <p class="done">0 から始めると，どうなるかを確認</p>
         <label class="check"><input type="checkbox" data-step="4"><span class="check-off">確認したら押す</span><span class="check-on">✓ 確認済</span></label>
@@ -354,7 +354,7 @@
       </div>
 
       <p class="lead">アプリが画面に返すもの</p>
-<span class="code-file">app.py（155〜164行目）</span>
+<span class="code-file">app.py（154〜164行目）</span>
 <div class="code"><span class="line">    <span class="c"># 5. 集計結果を返す</span></span><span class="line">    <span class="k">return</span> {</span><span class="line">        <span class="s">"house_id"</span>: house_id,</span><span class="line">        <span class="s">"has_data"</span>: True,</span><span class="line is-mark">        <span class="s">"measured_at"</span>: latest[<span class="s">"measured_at"</span>],</span><span class="line">        <span class="s">"temperature"</span>: latest[<span class="s">"temperature"</span>],</span><span class="line">        <span class="s">"humidity"</span>: latest[<span class="s">"humidity"</span>],</span><span class="line">        <span class="s">"max"</span>: highest,</span><span class="line is-mark">        <span class="s">"min"</span>: lowest,</span><span class="line">        <span class="s">"is_cold"</span>: latest[<span class="s">"temperature"</span>] &lt; COLD_LIMIT,</span><span class="line">    }</span></div>
       <div class="predict">
         <p class="predict-q">カードの「測定：06:00」は，何の時刻？</p>
@@ -428,7 +428,7 @@
       <p class="hint">このページで動く（インストールなし．最初の1回はインターネットから準備するので少し待つ）．行のはじめで Tab を押すとインデント．書けたら「実行して判定」</p>
 
       <h3>問1　本日最低</h3>
-      <p>温度の並びから，一番低い値を出力．<code>min( )</code> は使わない</p>
+      <p>温度の並び（1つ以上）から，一番低い値を出力．<code>min( )</code> は使わない</p>
       <p class="hint">上の4行は用意済み．入力の温度が，temps に並ぶ（例：[10.4, 9.6, 10.1]）．その下から書く</p>
       <div class="io">
         <div><b>入力例（1行目は記録の数）</b><pre>3
@@ -467,7 +467,7 @@ for i in range(n):
       </details>
 
       <h3>問2　本日最低と，その時刻</h3>
-      <p>1行目に一番低い温度，2行目にその記録の時刻を出力．同じ最低が2回あれば，早いほうの時刻</p>
+      <p>1行目に一番低い温度，2行目にその記録の時刻を出力．同じ最低が2回あれば，早いほうの時刻（記録は古い順に並んでいる）</p>
       <p class="hint">1件目は用意済み（lowest に温度，lowest_time に時刻）．for の中の t がその記録の温度，time がその時刻．「ここから書く」の下に，インデントして書く</p>
       <div class="io">
         <div><b>入力例（1行目は記録の数．以降は「時刻 温度」）</b><pre>4

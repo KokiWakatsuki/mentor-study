@@ -83,7 +83,7 @@
         <li><b>2025年2月</b>ベリーウォッチを納品．記録は10分ごと</li>
         <li class="is-key"><b>2026年9月</b>園主の頼みで，記録を1分ごとに（9月の変更）．目的は書かれていなかった</li>
         <li><b>11〜12月</b>引き継ぎ（要件定義書を書き起こす）．赤い札の基準を 8℃ → 10℃ に</li>
-        <li><b>寒波の前</b>一覧が遅い．記録が約146万件に増え，毎回1年分を読んでいた → 今日の分だけ＋索引で，約1.5秒 → 約0.05秒（メンターの PC）</li>
+        <li><b>寒波の前</b>一覧が遅い．記録が約146万件に増え，毎回これまでの記録を全部読んでいた → 今日の分だけ＋索引で，約1.5秒 → 約0.05秒（メンターの PC）</li>
         <li><b>寒波の前</b>低温の時間．AI の提案の欠け（10.0℃ も数える・要件定義書の抜け）を見つけて直す</li>
         <li><b>再納品</b>先輩の扉と同じ1行でぶつかり，両方残す．園主は1号棟の冷えに気づいた</li>
       </ul>
@@ -235,10 +235,10 @@
         <div class="term-row"><code>分岐・繰り返し</code><span>if は「選択処理」，for は「繰返し処理」</span></div>
         <div class="term-row"><code>最大・最小</code><span>最初の1つを仮の答えにして比べる（科目B の定番の型）</span></div>
         <div class="term-row"><code>線形探索</code><span>前から順に探し，見つけたら止める</span></div>
-        <div class="term-row"><code>表・主キー</code><span>行（レコード）・列（フィールド）．1件を見分ける列</span></div>
-        <div class="term-row"><code>インデックス</code><span>索引．並べた順でしか引けない</span></div>
+        <div class="term-row"><code>表・主キー</code><span>行（レコード）・列（フィールド）．1件を見分ける列（または列の組み合わせ）</span></div>
+        <div class="term-row"><code>インデックス</code><span>索引．ふつうは並べた順の先頭から引く</span></div>
         <div class="term-row"><code>境界値分析</code><span>10.0 のような境目で試す</span></div>
-        <div class="term-row"><code>多要素認証</code><span>2段階認証．パスワードだけでは入れない</span></div>
+        <div class="term-row"><code>多要素認証</code><span>パスワード（知っているもの）と認証アプリの数字（持っているもの）のように，種類の違う確かめを組み合わせる．今回の2段階認証はこれ</span></div>
         <div class="term-row"><code>構成管理・レビュー</code><span>履歴・枝・PR．作った人以外が確かめる</span></div>
         <div class="term-row"><code>要件定義</code><span>園主との約束を，番号つきで書く</span></div>
       </div>
@@ -347,7 +347,7 @@
       </details>
 
       <h3>問2　リストと for の型（平均）</h3>
-      <p>温度の並びの平均を，小数第1位まで出力（<code>sum</code> は使わない）</p>
+      <p>温度の並び（1つ以上）の平均を，小数第1位まで出力（<code>sum</code> は使わない）</p>
       <div class="io">
         <div><b>入力例</b><pre>3
 9.0

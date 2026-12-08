@@ -224,7 +224,7 @@ question: </code><button class="copy">コピー</button></div></li>
       <div class="predict">
         <p class="predict-q">先輩の変更が入った main を，自分の枝に取り込むと？</p>
         <div class="predict-options predict-long"><button type="button">先輩の行になる</button><button type="button">自分の行のまま</button><button type="button" data-right>自動では決められず，止まって人に聞く</button></div>
-        <div class="predict-answer" hidden><b>止まって人に聞く</b>　これが衝突（コンフリクト）．同じ行のどちらを残すかは，git には分からない．別の行なら，自動で両方入る</div>
+        <div class="predict-answer" hidden><b>止まって人に聞く</b>　これが衝突（コンフリクト）．同じ行のどちらを残すかは，git には分からない．離れた行なら，自動で両方入る</div>
       </div>
       <p class="after-predict" hidden>自分の PR を開くと，下にこう出ている</p>
       <div class="gh after-predict" hidden>
@@ -292,7 +292,7 @@ Automatic merge failed; fix conflicts and then commit the result.</pre>
           <div class="before-after">
             <span class="ba-label is-after">後</span><div class="code"><span class="line" style="white-space:pre-wrap;">  alertBar.textContent = `${<span class="hl">coldTexts</span>.join("・")} が ${coldLimit}℃ を下回っています．<span class="hl">暖房・換気窓・扉</span>を確認してください．`;</span></div>
           </div>
-          <p class="hint">5行が1行に．上に出る「現在の変更を採用」などのボタンは使わない（片方が消える）</p>
+          <p class="hint">5行が1行に．上に出る「現在の変更を採用」などのボタンは使わない（片方だけを採ると片方が消え，両方を採っても2行が並ぶだけで正しい1行にならない）</p>
         </li>
         <li>
           <p>印が残っていないか確かめる</p>
@@ -400,7 +400,7 @@ Automatic merge failed; fix conflicts and then commit the result.</pre>
       <h2>今日のことの，試験での呼び名</h2>
       <div class="terms">
         <div class="term-row"><code>構成管理</code><span>どの版に何が入っているかを管理する．git の履歴・枝・PR は「バージョン管理」の道具</span></div>
-        <div class="term-row"><code>レビュー</code><span>作った人以外が確かめる．順に回す決め方は「ラウンドロビン」</span></div>
+        <div class="term-row"><code>レビュー</code><span>作った人以外が確かめる</span></div>
         <div class="term-row"><code>ロールバック</code><span>データベースで，まだ確定していない書き込みを取り消す．git の Revert（コードの変更を打ち消す）とは別物</span></div>
       </div>
       <div class="predict">
@@ -455,7 +455,7 @@ Automatic merge failed; fix conflicts and then commit the result.</pre>
       <div class="predict">
         <p class="predict-q">同じファイルの，A さんが10行目，B さんが50行目を変えた．両方を合流すると衝突する？</p>
         <div class="predict-options"><button type="button">する</button><button type="button" data-right>ふつうしない</button></div>
-        <div class="predict-answer" hidden><b>ふつうしない</b>　別の行なら自動で両方入る．ただし9行目と10行目のように隣り合う行だと，衝突になる<br><small>「する」を選んだら：④の予想をもう一度</small></div>
+        <div class="predict-answer" hidden><b>ふつうしない</b>　離れた行なら自動で両方入る．ただし9行目と10行目のように隣り合う行だと，衝突になる<br><small>「する」を選んだら：④の予想をもう一度</small></div>
       </div>
 
       <h3>問2</h3>

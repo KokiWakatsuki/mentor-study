@@ -191,7 +191,7 @@
       </div>
       <p class="hint">左下に出ている名前が，今いる枝．main の名札は動かないので，直している間も main は元のまま</p>
       <ol class="actions" style="--step: '3'">
-        <li><p>左下が「WSL: Ubuntu」か確かめる（Windows 側で触ると，改行が変わって全部の行が変わったことになる）</p></li>
+        <li><p>左下が「WSL: Ubuntu」か確かめる（Windows 側で開くと，設定によっては改行の形が変わり，全部の行が変わったことになる）</p></li>
         <li><p>ターミナル C で，自分の名前を確かめる</p>
           <div class="cmd"><code data-tip="コミットに付く名前．GitHub のユーザー名が出ればよい">git config user.name</code><button class="copy">コピー</button></div>
           <p class="hint">GitHub のユーザー名（例 <code>yamada-taro</code>）が出れば OK．何も出ない → 下の「うまくいかないとき」</p></li>
@@ -338,7 +338,7 @@
       <p class="hint">索引の見本．「3号棟・今日」は並びの中の1か所にまとまっているので，そこだけ開けばよい（黄色）</p>
       <div class="terms">
         <div class="term-row"><code>注意1：別のページを使う</code><span>索引も記録の写しを持つ．記録を足すたびに索引も直すので，書き込みは少し手間が増える</span></div>
-        <div class="term-row"><code>注意2：並べた順でしか引けない</code><span>先頭は棟．「日時だけ」で全部の棟を引くことはできない</span></div>
+        <div class="term-row"><code>注意2：ふつうは並べた順の先頭から引く</code><span>先頭は棟．「日時だけ」で全部の棟を引くのには向かない</span></div>
       </div>
       <ol class="actions" style="--step: '6'">
         <li><p>左の一覧 → <code>schema.sql</code></p></li>
@@ -365,16 +365,16 @@ CREATE INDEX IF NOT EXISTS readings_house_time ON readings (house_id, measured_a
         <span class="where vs">VS Code</span>
       </div>
       <ol class="actions" style="--step: '7'">
-        <li><p>左の一覧 → <code>docs</code> → <code>要件定義書.md</code> → 最後の行（要件 7）の下に貼り付け → Ctrl + S</p>
+        <li><p>左の一覧 → <code>docs</code> → <code>要件定義書.md</code> → 書式を整えた表示で開くので，Ctrl + Shift + P →「reopen」と入力 →「表示: エディターを再度開くアプリケーションの選択...」→「テキスト エディター」→ 最後の行（要件 7）の下に貼り付け → Ctrl + S</p>
           <div class="cmd"><code>- 要件 8：一覧の画面は，本番と同じ件数の記録があっても，1秒未満で出す</code><button class="copy">コピー</button></div>
           <p class="hint">園主との約束が1つ増えた．動きを変えるときは，要件定義書も一緒に直す</p></li>
         <li><p>ターミナル A で Ctrl + C → <code>docker compose up</code></p>
           <p class="caution">起動し直しは必須．索引は，起動のときに schema.sql から作られる</p></li>
       </ol>
       <div class="predict">
-        <p class="predict-q">直した後の表示時間は？</p>
+        <p class="predict-q">メンターの PC で測ると，直した後の表示時間は？</p>
         <div class="predict-options"><button type="button">直す前と同じくらい</button><button type="button">半分くらい</button><button type="button" data-right>0.1秒未満</button></div>
-        <div class="predict-answer" hidden><b>0.1秒未満</b>（メンターの PC で約1.5秒 → 約0.05秒）　読む量が1年分から今日の分に減り，索引でその場所にすぐ行ける</div>
+        <div class="predict-answer" hidden><b>0.1秒未満</b>（メンターの PC で約1.5秒 → 約0.05秒）　読む量がこれまでの全部の記録から今日の分に減り，索引でその場所にすぐ行ける</div>
       </div>
       <ol class="actions" style="--step: '7'; counter-reset: action 2">
         <li><p>一覧の「更新」を3回 → 表示時間．3号棟の値も②と見比べる</p></li>
@@ -647,7 +647,7 @@ for i in range(n):
       <div class="predict">
         <p class="predict-q">「棟 → 日時」の索引がある．「全部の棟の，今日の記録」を日時だけで探すのは，索引で速くなる？</p>
         <div class="predict-options"><button type="button">なる</button><button type="button" data-right>ならない</button></div>
-        <div class="predict-answer" hidden><b>ならない</b>　並べた順の先頭は棟．日時だけでは引けず，全部を読む（SQLite で確かめると，索引の後も SCAN のまま）<br><small>「なる」を選んだら：⑥の「注意2」をもう一度</small></div>
+        <div class="predict-answer" hidden><b>ならない</b>　並べた順の先頭は棟．日時だけでは先頭から引けず，全部を読む（このアプリの SQLite で確かめると，索引の後も SCAN のまま）<br><small>「なる」を選んだら：⑥の「注意2」をもう一度</small></div>
       </div>
 
       <h3>問2</h3>
@@ -682,7 +682,7 @@ for i in range(n):
       <h2>寒波の前に届けた</h2>
       <ul class="goal">
         <li>枝＝コミットに付けた名札</li>
-        <li>今日の分だけ読む＋索引（並べた順でしか引けない）</li>
+        <li>今日の分だけ読む＋索引（ふつうは並べた順の先頭から引く）</li>
         <li>受入基準で確かめ，PR で届け，採用後に pull</li>
         <li>納品の連絡と，先輩のチャット</li>
       </ul>

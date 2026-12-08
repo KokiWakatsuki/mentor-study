@@ -415,7 +415,7 @@ for i in range(n):
         <div class="term-row"><code>表（テーブル）</code><span>記録の束．アプリでは readings</span></div>
         <div class="term-row"><code>行（レコード）</code><span>記録1件</span></div>
         <div class="term-row"><code>列（フィールド）</code><span>項目名．house_id・measured_at など</span></div>
-        <div class="term-row"><code>主キー</code><span>1件ずつ違う値で，その行を1つに決める列</span></div>
+        <div class="term-row"><code>主キー</code><span>1件ずつ違う値で，その行を1つに決める列（列の組み合わせのこともある）</span></div>
       </div>
       <div class="predict">
         <p class="predict-q">readings の表で，記録1件を見分ける値（主キー）はどれ？</p>
@@ -450,6 +450,7 @@ for i in range(n):
         </div>
       </div>
       <p class="lead">コミット＝その時点の，全部のファイルの写真</p>
+      <p class="hint">写るのは，履歴に入れる設定のファイル．温度の記録（data/）のように入れない設定のものは写らない</p>
       <p class="hint">ふつうは1つ前の写真への矢印を持つ．合流（merge）の写真は，前が2つ．並べると，いつ・何を変えたかが分かる</p>
       <ol class="actions" style="--step: '6'">
         <li><p>左端のソース管理（上から3つ目）→ 上の <span data-tip="線と点のアイコン（View Git Graph）／見つからない → Ctrl + Shift + P →「Git Graph: View Git Graph」" data-tip-head="場所｜Git Graph">Git Graph</span> の印</p></li>
@@ -492,7 +493,7 @@ for i in range(n):
               <p>園主より電話（9/5）<br>・10分ごとだと遅い．1分ごとにしてほしい<br>対応：センサーの送信間隔を1分に変更する</p>
             </div>
           </div>
-          <p class="hint">PR #2 の本文の最後の <code>Closes #1</code>：この変更を採用したら，Issue #1 を閉じる印．GitHub の Issue・PR に出る日付は，記録を GitHub に移した日．変えた日は Git Graph の日付で見る</p>
+          <p class="hint">PR #2 の本文の最後の <code>Closes #1</code>：この変更を採用したら，Issue #1 を閉じる印．GitHub の Issue・PR に出る日付は，記録を GitHub に移した日．コードを変えた日は Git Graph の日付で見る</p>
         </li>
       </ol>
       <label class="note-label" for="history">いつ・誰の要望で・何を変えた？</label>
