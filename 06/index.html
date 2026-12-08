@@ -229,7 +229,7 @@
       </div>
       <p class="lead">アプリの中でも，項目名で取り出す</p>
 <span class="code-file">app.py（34行目）</span>
-<div class="code"><span class="line">    db.row_factory = sqlite3.Row             <span class="c"># 列名（例：row["temperature"]）で値を取得できるようにする</span></span></div>
+<div class="code"><span class="line">    db.row_factory = sqlite3.Row  <span class="c"># 列名（例：row["temperature"]）で値を取得できるようにする</span></span></div>
       <p class="hint">アプリが読んだ記録の行も，辞書と同じく，項目名で取り出せる</p>
 <span class="code-file">app.py（163行目）</span>
 <div class="code"><span class="line is-mark">        <span class="s">"is_cold"</span>: latest[<span class="s">"temperature"</span>] &lt; COLD_LIMIT,</span></div>
@@ -288,7 +288,7 @@
         <div class="detail-body"><p><b>文字化けした画面</b> → 拡張機能「SQLite Viewer」がない．第2回の「アプリの取得」で入れる拡張機能．メンターと確認</p></div>
       </details>
       <div class="check-row">
-        <p class="done">readings の表で，3号棟の記録が1分ごとと確認</p>
+        <p class="done">readings の表で，3号棟の行を確認</p>
         <label class="check"><input type="checkbox" data-step="3"><span class="check-off">確認したら押す</span><span class="check-on">✓ 確認済</span></label>
       </div>
     </section>
@@ -301,6 +301,13 @@
         <span class="where br">ブラウザ</span>
       </div>
       <p>一覧の画面は，棟ごとにアプリへ頼んで，答えを受け取っている．その答えを，ブラウザで直接見る</p>
+      <p class="lead">JSON＝送るために，辞書を文字にしたもの</p>
+      <p class="hint">app.py の答えは Python の辞書．そのままでは画面に送れないので，決まった形の文字にして送る．この形を JSON という</p>
+      <div class="predict">
+        <p class="predict-q">開く前に予想．app.py では <code>False</code>（大文字）．ブラウザに出た JSON では？</p>
+        <div class="predict-options"><button type="button">False</button><button type="button" data-right>false</button><button type="button">0</button></div>
+        <div class="predict-answer" hidden><b>false</b>　JSON の書き方では小文字（True は true）．次に開く答えの has_data・is_cold で確かめる</div>
+      </div>
       <p><a href="http://localhost:8000/api/houses/3/today" target="_blank">localhost:8000/api/houses/3/today</a> を開く</p>
       <div class="pair">
 <div class="code"><span class="line">{</span><span class="line">  <span class="s">"house_id"</span>: 3,</span><span class="line">  <span class="s">"has_data"</span>: true,</span><span class="line">  <span class="s">"measured_at"</span>: <span class="s">"2026-12-08 12:07"</span>,</span><span class="line">  <span class="s">"temperature"</span>: 9.7,</span><span class="line">  <span class="s">"humidity"</span>: 75.3,</span><span class="line is-mark">  <span class="s">"max"</span>: 9.7,</span><span class="line is-mark">  <span class="s">"min"</span>: 9.3,</span><span class="line">  <span class="s">"is_cold"</span>: false</span><span class="line">}</span></div>
@@ -311,14 +318,7 @@
           <div class="flow-box"><small>is_cold</small><b>赤い札を付けるか</b></div>
         </div>
       </div>
-      <p class="hint">例：手元の答え（値は毎回違う）．1行で出たら，上の「プリティプリント」（整形）にチェック</p>
-      <p class="lead">JSON＝送るために，辞書を文字にしたもの</p>
-      <p class="hint">app.py の答えは Python の辞書．そのままでは画面に送れないので，決まった形の文字にして送る．この形を JSON という</p>
-      <div class="predict">
-        <p class="predict-q">app.py では <code>False</code>（大文字）．ブラウザに出た JSON では？</p>
-        <div class="predict-options"><button type="button">False</button><button type="button" data-right>false</button><button type="button">0</button></div>
-        <div class="predict-answer" hidden><b>false</b>　JSON の書き方では小文字（True は true）．上の has_data・is_cold で確かめる</div>
-      </div>
+      <p class="hint">例：手元の答え（値は毎回違う）．1行で出たら，ページの左上の「プリティプリント」（整形）にチェック（Chrome の場合）</p>
       <div class="predict">
         <p class="predict-q">URL の 3 を 9 にしたら？（棟は8つ）</p>
         <div class="predict-options"><button type="button">9号棟の値</button><button type="button">何も出ない</button><button type="button" data-right>「ない」という返事</button></div>
@@ -341,10 +341,29 @@
         <span class="step-num">5</span>
         <h2>3号棟の記録を数える</h2>
       </div>
+      <p class="lead">数える＝0 から始めて，見つけるたびに1足す</p>
+<div class="code"><span class="line">temps = [10.4, 9.6, 10.4]</span><span class="line">count = 0</span><span class="line"><span class="k">for</span> t <span class="k">in</span> temps:</span><span class="line">    <span class="k">if</span> t &lt; 10.0:</span><span class="line">        count = count + 1</span><span class="line">print(count)</span></div>
+      <div class="terms">
+        <div class="term-row"><code>count = 0</code><span>まだ1つも見ていないので 0 から．最低を選ぶとき（並びの中から1つ選ぶ）は最初の値から始めたが，数えるときは 0 から</span></div>
+        <div class="term-row"><code>count = count + 1</code><span>右の <code>count + 1</code> を先に計算し，count の名札をその値に付け替える．1つ増える</span></div>
+      </div>
+      <div class="predict">
+        <p class="predict-q">画面に出るのは？</p>
+        <div class="predict-options"><button type="button">0</button><button type="button" data-right>1</button><button type="button">3</button></div>
+        <div class="predict-answer" hidden><b>1</b>　10.0 より小さいのは 9.6 だけ．そのときだけ count が 0 → 1 に付け替わる</div>
+      </div>
+      <div class="terms">
+        <div class="term-row"><code>==</code><span>等しい？（答えは True／False）．<code>=</code> は名前を付ける記号，<code>==</code> は比べる記号</span></div>
+      </div>
+      <div class="predict">
+        <p class="predict-q">4行目を <code>if t == 10.4:</code> にしたら，画面に出るのは？</p>
+        <div class="predict-options"><button type="button">1</button><button type="button" data-right>2</button><button type="button">10.4</button></div>
+        <div class="predict-answer" hidden><b>2</b>　10.4 と等しいのは1つ目と3つ目．数えた数が出る</div>
+      </div>
       <p class="hint">このページで動く（インストールなし．最初の1回はインターネットから準備するので少し待つ）．行のはじめで Tab を押すとインデント．書けたら「実行して判定」</p>
       <h3>問1　3号棟の記録の数</h3>
       <p>記録のうち，house_id が 3 のものの数を出力．1時間分なら 60件のはず</p>
-      <p class="hint">上の5行は用意済み．記録が records に，辞書の並びで入る（例：[{"house_id": 3, "temperature": 10.4}, …]）．その下から書く</p>
+      <p class="hint">用意済みの行で，記録が records に，辞書の並びで入る（例：[{"house_id": 3, "temperature": 10.4}, …]）．その下から書く</p>
       <div class="io">
         <div><b>入力例（1行目は記録の数．以降は「棟 温度」）</b><pre>4
 3 10.4
@@ -358,7 +377,10 @@
 records = []
 for i in range(n):
     house_id, temperature = input().split()
-    records.append({"house_id": int(house_id), "temperature": float(temperature)})
+    records.append({
+        "house_id": int(house_id),
+        "temperature": float(temperature),
+    })
 
 # ここから書く（records の1件は {"house_id": 3, "temperature": 10.4} の形）
 </script>
@@ -452,12 +474,12 @@ for i in range(n):
       </div>
       <ol class="actions" style="--step: '6'; counter-reset: action 1">
         <li>
-          <p>「センサーの送信間隔を10分から1分に変更」の行を押す → 下に出る <code>sensor.py</code> を押す</p>
+          <p>「センサーの送信間隔を10分から1分に変更」の行を押す → 下に出る，変わったファイルの名前を押す</p>
 <pre class="diff">
 -INTERVAL_SECONDS = 600                             # 送信間隔（秒）
 +INTERVAL_SECONDS = 60                              # 送信間隔（秒）
 </pre>
-          <p class="hint">赤（-）が前の写真，緑（+）が後の写真．600秒＝10分 → 60秒＝1分</p>
+          <p class="hint">赤（-）が前の写真，緑（+）が後の写真．600秒＝10分 → 60秒＝1分<br>VS Code で開く比べる画面は，左が前の写真，右が後の写真の<b>ファイル全体</b>．スクロールすれば，そのときのファイルが全部読める</p>
         </li>
         <li>
           <p>説明の「園主の要望（#1）．」→ GitHub の前任者の Issue（#1）と PR（#2）</p>
@@ -565,7 +587,7 @@ for i in range(n):
           <button type="button">sensor.py を，いつ・どう変えたか</button>
           <button type="button" data-right>house.db の温度の記録</button>
         </div>
-        <div class="predict-answer" hidden><b>house.db の温度の記録</b>　履歴に残るのは，ファイルの変更．温度の記録（data/）は，履歴に入れない設定（.gitignore）．記録は表（③）に残る</div>
+        <div class="predict-answer" hidden><b>house.db の温度の記録</b>　履歴に残るのは，ファイルの変更．温度の記録（data/）は，履歴に入れない設定（<span data-tip="履歴に入れないファイルの名前を書いておく設定ファイル．このアプリでは data/ を書いてある" data-tip-head="用語｜.gitignore">.gitignore</span>）．記録は表（③）に残る</div>
       </div>
       <p class="hint">点線の言葉にマウスを合わせると，説明と基本情報での呼び名</p>
       <div class="check-row">
@@ -627,7 +649,7 @@ for i in range(n):
       <span class="stamp">第6回 完了</span>
       <h2>記録の形と履歴が読めた</h2>
       <ul class="goal">
-        <li>記録1件＝項目名と値（辞書）</li>
+        <li>記録1件＝項目名と値（辞書）．番号ではなく項目名で取り出す</li>
         <li>表＝記録の束，JSON＝送るために文字にしたもの</li>
         <li>履歴＝写真の連なり．いつ・誰の要望で・何を</li>
         <li>園主への返事と，「何のために？」の質問</li>

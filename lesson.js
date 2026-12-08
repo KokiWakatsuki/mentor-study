@@ -44,7 +44,20 @@ function setupPredict(box) {
         option.classList.add("is-right");
       }
       answer.hidden = false;
+      revealAfterPredict(box);
     });
+  }
+}
+
+// 予想のあとに続く .after-predict（答えが分かってしまうカード・チャットなど）を，
+// 次の予想の手前まで表示する．選ぶ前に答えが目に入らないようにするため
+function revealAfterPredict(box) {
+  let next = box.nextElementSibling;
+  while (next && !next.classList.contains("predict")) {
+    if (next.classList.contains("after-predict")) {
+      next.hidden = false;
+    }
+    next = next.nextElementSibling;
   }
 }
 

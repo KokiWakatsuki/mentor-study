@@ -228,7 +228,7 @@
       <div class="terms">
         <div class="term-row"><code>for t in temps:</code><span>temps の値に，順に t という名前を付け，その下のインデントした行をくり返す</span></div>
         <div class="term-row"><code>lowest = t</code><span>今までより低い値が来たら，lowest をその値に付け替える（持ち替え）</span></div>
-        <div class="term-row"><code>print(lowest)</code><span>インデントが戻った行．値が尽きて for を抜けたあと，1回だけ実行</span></div>
+        <div class="term-row"><code>print(lowest)</code><span>インデントが戻った行．値が尽きて for を抜けたあと，1回だけ実行．for を抜けても，t は最後の値 10.1 に付いたまま（消えない）</span></div>
       </div>
       <div class="predict">
         <p class="predict-q">画面に出るのは？</p>
@@ -263,7 +263,7 @@
           {"line": 5, "vars": {"temps": "[10.4, 9.6, 10.1]", "lowest": "9.6", "t": "9.6"}, "changed": ["lowest"], "note": "lowest を 9.6 に付け替える（持ち替え）"},
           {"line": 3, "vars": {"temps": "[10.4, 9.6, 10.1]", "lowest": "9.6", "t": "10.1"}, "changed": ["t"], "note": "t の名札が，次の値 10.1 に移る"},
           {"line": 4, "vars": {"temps": "[10.4, 9.6, 10.1]", "lowest": "9.6", "t": "10.1"}, "note": "10.1 < 9.6？ → False．持ち替えない"},
-          {"line": 6, "vars": {"temps": "[10.4, 9.6, 10.1]", "lowest": "9.6", "t": "10.1"}, "out": "9.6", "note": "値が尽きたので for を抜ける．インデントが戻った print を1回だけ実行"}
+          {"line": 6, "vars": {"temps": "[10.4, 9.6, 10.1]", "lowest": "9.6", "t": "10.1"}, "out": "9.6", "note": "値が尽きたので for を抜ける．インデントが戻った print を1回だけ実行．t は最後の値 10.1 に付いたまま"}
         ]</script>
       </div>
       <div class="predict">
@@ -290,7 +290,7 @@
         <div class="predict-options"><button type="button">9.6</button><button type="button" data-right>0</button><button type="button">10.4</button></div>
         <div class="predict-answer" hidden><b>0</b>　どの値も 0 より小さくない（t &lt; 0 はいつも False）．一度も持ち替えず，0 のまま</div>
       </div>
-      <div class="case2">
+      <div class="case2 after-predict" hidden>
         <div class="case2-col">
           <span class="case2-tag">0 から</span>
           <div class="code"><span class="line">lowest = 0</span></div>
@@ -304,7 +304,7 @@
           <small>仮の答えは，並びの中の本物の値</small>
         </div>
       </div>
-      <p class="hint">最初の1つを仮の答えにすれば，どんな温度の並びでも，答えは並びの中の値になる</p>
+      <p class="hint after-predict" hidden>最初の1つを仮の答えにすれば，どんな温度の並びでも，答えは並びの中の値になる</p>
       <div class="check-row">
         <p class="done">0 から始めると，どうなるかを確認</p>
         <label class="check"><input type="checkbox" data-step="4"><span class="check-off">確認したら押す</span><span class="check-on">✓ 確認済</span></label>
@@ -343,14 +343,14 @@
         <div class="term-row"><code>row["measured_at"]</code><span>その記録の測定日時．例：2026-12-08 03:40</span></div>
         <div class="term-row"><code>.startswith(today)</code><span>今日の日付で始まる？　始まる記録だけを today_rows に集める</span></div>
       </div>
-      <div class="day">
-        <div><small>12月7日</small><b>23:50　9.4℃</b><small>前の日．入らない</small></div>
-        <div class="today"><small>12月8日の本日</small><b>0:00 から，見た時点まで</b><small>朝6時に見たら，0:00〜6:00 の記録</small></div>
-      </div>
       <div class="predict">
         <p class="predict-q">12月7日の 23:50 に 9.4℃ だった．12月8日の朝6時に見た「本日最低」は 9.4℃？</p>
         <div class="predict-options"><button type="button">9.4℃ になる</button><button type="button" data-right>ならない</button></div>
         <div class="predict-answer" hidden><b>ならない</b>　23:50 の記録は「2026-12-07」で始まる．本日は 0:00 からなので，前の日の夜は入らない</div>
+      </div>
+      <div class="day after-predict" hidden>
+        <div><small>12月7日</small><b>23:50　9.4℃</b><small>前の日．入らない</small></div>
+        <div class="today"><small>12月8日の本日</small><b>0:00 から，見た時点まで</b><small>朝6時に見たら，0:00〜6:00 の記録</small></div>
       </div>
 
       <p class="lead">アプリが画面に返すもの</p>
@@ -362,7 +362,7 @@
         <div class="predict-answer" hidden><b>最新の記録</b>　<code>latest</code>＝<code>today_rows[-1]</code>（並びの最後＝一番新しい記録）．返すのは最低の<b>値</b>（<code>"min"</code>）だけで，最低の時刻は返していない</div>
       </div>
       <div class="check-row">
-        <p class="done">黄色の行を発見．本日は 0:00 から．最低の時刻は返していない</p>
+        <p class="done">黄色の行を見つけ，2つの予想に答えた</p>
         <label class="check"><input type="checkbox" data-step="5"><span class="check-off">確認したら押す</span><span class="check-on">✓ 確認済</span></label>
       </div>
     </section>
@@ -388,8 +388,8 @@
         </div>
         <div class="predict-answer" hidden><b>ウ</b>　アは園主に通じない言葉．イは間違い（06:00 は最新の記録の時刻）．ウは「本日」がいつからと，今の画面で分かること・分からないことを，園主の言葉で返している</div>
       </div>
-      <p class="hint">ウを園主に送ると</p>
-      <div class="chats">
+      <p class="hint after-predict" hidden>ウを園主に送ると</p>
+      <div class="chats after-predict" hidden>
         <div class="chat farm">
           <div class="chat-head">農園とのチャット <small>ひだまり農園 × 開発チーム</small></div>
           <div class="chat-body">
@@ -403,7 +403,7 @@
             <div class="msg"><img src="../images/people/senpai.jpg" alt=""><div><span class="msg-name">先輩</span><p class="msg-text">いい返し方．「本日」がいつからかを先に言えたのがいい．</p></div></div>
             <div class="msg"><img src="../images/people/senpai.jpg" alt=""><div><span class="msg-name">先輩</span><p class="msg-text">記録には1件ずつ時刻が残ってる．</p></div></div>
             <div class="msg"><img src="../images/people/senpai.jpg" alt=""><div><span class="msg-name">先輩</span><p class="msg-text">最低を持ち替えるときに，その記録の時刻も一緒に覚えれば出せる．</p></div></div>
-            <div class="msg"><img src="../images/people/senpai.jpg" alt=""><div><span class="msg-name">先輩</span><p class="msg-text">入れるかどうかは，ほかの頼みと並べてチームで決めよう．まずは手元で書いてみて．</p></div></div>
+            <div class="msg"><img src="../images/people/senpai.jpg" alt=""><div><span class="msg-name">先輩</span><p class="msg-text">入れるかどうかは，ほかの頼みと並べてチームで決めよう．まずは小さい例で書いてみて．</p></div></div>
             <div class="msg me"><span class="avatar-me">自分</span><div><span class="msg-name">自分</span><p class="msg-text">やってみます．</p></div></div>
           </div>
         </div>
@@ -568,7 +568,7 @@ for i in range(n - 1):                  # 2件目から1件ずつ
         <div class="chat-head">チーム内のチャット <small>開発チーム</small></div>
         <div class="chat-body">
           <div class="msg"><img src="../images/people/senpai.jpg" alt=""><div><span class="msg-name">先輩</span><p class="msg-text">10℃ の件，チームで確認して<span data-tip="園主さんが実際に使っているアプリ．自分の PC（手元）とは別の所で動いている" data-tip-head="用語｜本番">本番</span>に入れた．園主さんへの連絡もしておいた．</p></div></div>
-          <div class="msg"><img src="../images/people/senpai.jpg" alt=""><div><span class="msg-name">先輩</span><p class="msg-text">手元はまだ 8℃ のまま．チームの<span data-tip="コードと，その変更の記録を入れておく所．チームの変更は，ここから手元に取り込む" data-tip-head="用語｜リポジトリ">リポジトリ</span>に移るときに届く．</p></div></div>
+          <div class="msg"><img src="../images/people/senpai.jpg" alt=""><div><span class="msg-name">先輩</span><p class="msg-text"><span data-tip="自分の PC で動いているアプリとファイル．本番とは別" data-tip-head="用語｜手元">手元</span>はまだ 8℃ のまま．チームの<span data-tip="コードと，その変更の記録を入れておく所．チームの変更は，ここから手元に取り込む" data-tip-head="用語｜リポジトリ">リポジトリ</span>に移るときに届く．</p></div></div>
           <div class="msg"><img src="../images/people/senpai.jpg" alt=""><div><span class="msg-name">先輩</span><p class="msg-text">最高・最低は app.py の <code><span data-tip="まとまった処理に付けた名前（関数）．画面が棟ごとに /api/houses/3/today のように頼むと動く．基本情報でも「関数」" data-tip-head="用語｜today_summary">today_summary</span></code>，148行目の <span data-tip="値に1つずつ名札を付け，同じ処理をくり返す．基本情報では「繰返し処理」" data-tip-head="用語｜for">for</span> で選んでる．</p></div></div>
           <div class="msg"><img src="../images/people/senpai.jpg" alt=""><div><span class="msg-name">先輩</span><p class="msg-text">時刻は今は<span data-tip="アプリが，画面からの頼みに答えとして渡すこと．app.py の return { … } の中身" data-tip-head="用語｜返す">返して</span>ない．</p></div></div>
         </div>
@@ -581,6 +581,15 @@ for i in range(n - 1):                  # 2件目から1件ずつ
           <button type="button">画面の表示が壊れている</button>
         </div>
         <div class="predict-answer" hidden><b>答えに項目がない</b>　記録には1件ずつ measured_at（測定日時）がある．返す答え（⑤の return）に，最低の時刻を入れていないだけ</div>
+      </div>
+      <div class="predict">
+        <p class="predict-q">先輩の「手元はまだ 8℃ のまま」は，どういうこと？</p>
+        <div class="predict-options predict-long">
+          <button type="button">本番の赤い札が，まだ 8℃ で出ている</button>
+          <button type="button" data-right>自分の PC で動くアプリは，COLD_LIMIT がまだ 8.0</button>
+          <button type="button">ハウスの温度が 8℃ のまま下がらない</button>
+        </div>
+        <div class="predict-answer" hidden><b>自分の PC のアプリ</b>　手元＝自分の PC で動くアプリ．本番＝園主さんが見ているアプリ．先輩が 10℃ にしたのは，チームのリポジトリと本番．手元の app.py は 8.0 のままで，チームのリポジトリから取り込むと届く</div>
       </div>
       <p class="hint">点線の言葉にマウスを合わせると，説明と基本情報での呼び名</p>
       <div class="check-row">
