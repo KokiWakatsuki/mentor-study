@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>第6回 記録1件と変更の履歴 | メンター勉強会</title>
-  <link rel="stylesheet" href="../style.css?v=20261208a">
-  <link rel="stylesheet" href="../lesson.css?v=20261208a">
+  <link rel="stylesheet" href="../style.css?v=20261208b">
+  <link rel="stylesheet" href="../lesson.css?v=20261208b">
   <script src="../config.js?v=20261208a"></script>
   <script src="../gate.js?v=20261208a" data-lesson="06"></script>
 </head>
@@ -18,7 +18,7 @@
     <img src="https://raw.githubusercontent.com/KokiWakatsuki/berry-watch/main/static/images/farm.jpg" alt="ひだまり農園のビニールハウス">
     <div class="hero-text">
       <h1>第6回　記録1件と変更の履歴</h1>
-      <p>データの形と，前任者が変えたこと</p>
+      <p>記録の形と，前の担当者が変えたこと</p>
     </div>
   </section>
 
@@ -27,14 +27,17 @@
       <div class="progress-group"><span>準備</span>
         <div class="progress-dots"><button class="dot" data-step="1">1</button></div>
       </div>
-      <div class="progress-group"><span>データ</span>
-        <div class="progress-dots"><button class="dot" data-step="2">2</button><button class="dot" data-step="3">3</button><button class="dot" data-step="4">4</button></div>
+      <div class="progress-group"><span>記録の形</span>
+        <div class="progress-dots"><button class="dot" data-step="2">2</button><button class="dot" data-step="3">3</button><button class="dot" data-step="4">4</button><button class="dot" data-step="5">5</button></div>
       </div>
       <div class="progress-group"><span>履歴</span>
-        <div class="progress-dots"><button class="dot" data-step="5">5</button></div>
+        <div class="progress-dots"><button class="dot" data-step="6">6</button><button class="dot" data-step="7">7</button></div>
       </div>
-      <div class="progress-group"><span>書く</span>
-        <div class="progress-dots"><button class="dot" data-step="6">6</button></div>
+      <div class="progress-group"><span>読み直す</span>
+        <div class="progress-dots"><button class="dot" data-step="8">8</button></div>
+      </div>
+      <div class="progress-group"><span>確かめる</span>
+        <div class="progress-dots"><button class="dot" data-step="9">9</button></div>
       </div>
     </div>
     <div class="progress-count" id="progress-count"></div>
@@ -42,20 +45,39 @@
 
   <main class="page">
 
+    <!-- ===== 今日のチャット ===== -->
+    <h2 class="scene">今日の話：園主が思い出した頼みごと</h2>
+    <div class="chats">
+      <div class="chat farm">
+        <div class="chat-head">農園とのチャット <small>ひだまり農園 × 開発チーム</small></div>
+        <div class="chat-body">
+          <div class="msg"><img src="../images/people/owner.jpg" alt=""><div><span class="msg-name">園主</span><p class="msg-text">そういえば，前の担当さんに「記録をもっと細かく」って頼んだことがあってね．</p></div></div>
+          <div class="msg"><img src="../images/people/owner.jpg" alt=""><div><span class="msg-name">園主</span><p class="msg-text">あれって今もそうなってる？いつからだったかな．</p></div></div>
+        </div>
+      </div>
+      <div class="chat team">
+        <div class="chat-head">チーム内のチャット <small>開発チーム</small></div>
+        <div class="chat-body">
+          <div class="msg"><img src="../images/people/senpai.jpg" alt=""><div><span class="msg-name">先輩</span><p class="msg-text">園主さんの件，今どうなってるかは，記録そのものを見れば分かる．</p></div></div>
+          <div class="msg"><img src="../images/people/senpai.jpg" alt=""><div><span class="msg-name">先輩</span><p class="msg-text">いつ・何を変えたかは，履歴に全部残ってる．ソース管理の Git Graph で見られる．</p></div></div>
+          <div class="msg"><img src="../images/people/senpai.jpg" alt=""><div><span class="msg-name">先輩</span><p class="msg-text">その前に，記録1件の形を見ておこう．</p></div></div>
+          <div class="msg me"><span class="avatar-me">自分</span><div><span class="msg-name">自分</span><p class="msg-text">見てみます．</p></div></div>
+        </div>
+      </div>
+    </div>
+    <p class="chat-note">先輩の言葉は，今は分からなくてよい．最後（⑧）にもう一度読む</p>
+
+    <!-- ===== 今日の問い ===== -->
     <section class="card hook">
       <div class="flow">
         <div class="flow-box"><img src="../images/parts/sensor.jpg" alt="" style="width:64px;"><small>センサー</small></div><span class="flow-arrow">→</span>
-        <div class="flow-box"><img src="../images/parts/database.jpg" alt="" style="width:64px;"><small>データベース</small></div><span class="flow-arrow">→</span>
-        <div class="flow-box"><img src="../images/parts/server.jpg" alt="" style="width:64px;"><small>サーバー</small></div><span class="flow-arrow">→</span>
+        <div class="flow-box"><img src="../images/parts/database.jpg" alt="" style="width:64px;"><small>記録の表</small></div><span class="flow-arrow">→</span>
+        <div class="flow-box"><img src="../images/parts/server.jpg" alt="" style="width:64px;"><small>アプリ</small></div><span class="flow-arrow">→</span>
         <div class="flow-box"><img src="../images/parts/screen.jpg" alt="" style="width:64px;"><small>画面</small></div>
       </div>
-      <p class="hook-q">1件の記録は，旅の途中で<br>どんな形をしている？</p>
+      <p class="hook-q">記録は今も細かい？　いつから？</p>
+      <p class="hint">前半：記録1件の形を見て，今を確かめる（②〜⑤）／後半：履歴で，いつ・なぜを確かめる（⑥⑦）</p>
     </section>
-
-    <aside class="memo person">
-      <img src="../images/people/senpai.jpg" alt="">
-      <div><b>先輩｜引き継ぎ 3</b><p>アプリは2025年2月に納品．<br>その後の変更は，全部履歴に残っている．</p></div>
-    </aside>
 
     <!-- ===== ① 起動 ===== -->
     <section class="card" id="step-1">
@@ -64,89 +86,83 @@
         <h2>アプリの起動</h2>
         <span class="where vs">VS Code</span>
       </div>
-      <p class="hint">サーバーもセンサーも，VS Code の下のターミナルで</p>
-      <details>
-        <summary>画面の見本（どこに打つ？）</summary>
-        <div class="detail-body">
-      <div class="vsc">
-        <div class="vsc-bar">berry-watch [WSL: Ubuntu] - Visual Studio Code</div>
-        <div class="vsc-main">
-          <div class="vsc-icons"><span class="on">▤</span><span>⌕</span><span>⑂</span><span>▷</span><span>⊞</span></div>
-          <div class="vsc-side">BERRY-WATCH<br>▸ data<br>▸ static<br>app.py<br>sensor.py</div>
-          <div class="vsc-editor"><span class="cl">ファイルの中身</span></div>
-        </div>
-        <div class="vsc-term">
-          <div class="vsc-term-bar"><span>ターミナル</span><span><span class="mark">＋</span> ∨ 🗑 ✕</span></div>
-          <div class="vsc-term-body">
-<pre class="out">名前@PC名:~/berry-watch$ python3 sensor.py
-1号棟：10.2℃，75.3% を送信</pre>
-            <div class="vsc-tabs">bash<br><span class="on">bash</span></div>
-          </div>
-        </div>
-        <div class="vsc-status">&gt;&lt; WSL: Ubuntu　　main</div>
-      </div>
-          <p class="caption">下のターミナル：1つ目＝サーバー，2つ目＝センサー（右の一覧で切り替え）</p>
-        </div>
-      </details>
       <ol class="actions" style="--step: '1'">
+        <li><p>タスクバーの VS Code で開く → 左下に「WSL: Ubuntu」，左に <code>app.py</code></p></li>
         <li>
-          <p>Ubuntu で実行 → VS Code が開く</p>
-          <div class="cmd"><code data-tip="アプリのフォルダに移動し，VS Code で開く／開いたら Ubuntu の画面は閉じてよい">cd ~/berry-watch && code .</code><button class="copy">コピー</button></div>
+          <p>始める前に，手元をそろえる：左下の枝の名前が <b>main</b>，左端のソース管理の印に<b>数字なし</b></p>
+          <div class="ready-bar"><span class="mark">&gt;&lt; WSL: Ubuntu</span><span class="mark">⑂ main</span><small>VS Code の左下</small></div>
+          <details>
+            <summary>違うとき（ソース管理に数字・main 以外）</summary>
+            <div class="detail-body">
+              <p><b>ソース管理の印に数字</b>（例：1）<br>→ 前に試した変更が残っている．ソース管理を開き，ファイルの右の ↶（変更を破棄）→「ファイルの破棄」．数字が消えたら完了</p>
+              <div class="sc-mock" aria-hidden="true">
+                <div class="sc-icons"><span>▤</span><span>⌕</span><span class="on">⑂</span><span>▷</span><span>⊞</span></div>
+                <div class="sc-panel">
+                  <div class="sc-title">ソース管理</div>
+                  <div class="sc-group">変更 <span class="sc-n">1</span></div>
+                  <div class="sc-file"><span>app.py</span><span class="sc-acts"><span class="on">↶</span><span>＋</span></span><span class="sc-m">M</span></div>
+                </div>
+                <div class="sc-note"><span>① 3つ目の印</span><span>② ↶ を押す</span></div>
+              </div>
+              <p class="hint">残っていると，あとでチームの変更を取り込むときに止まる．今日はファイルを変えないので，数字なしのまま終わる</p>
+              <p><b>左下が main 以外</b>，または<b>見覚えのないファイル</b>が出ている<br>→ メンターと確認</p>
+            </div>
+          </details>
         </li>
         <li>
-          <p>メニュー「ターミナル」→「新しいターミナル」（1つ目＝サーバー）</p>
-          <div class="cmd"><code data-tip="アプリを起動／Application startup complete. で完了">docker compose up</code><button class="copy">コピー</button></div>
+          <p><span class="keys">Ctrl + Shift + @</span> でターミナル A（アプリ）</p>
+          <div class="cmd"><code data-tip="アプリを起動">docker compose up</code><button class="copy">コピー</button></div>
+          <p class="hint">最後に <code>Application startup complete.</code> と出たら起動できた．A は動かしたままにする</p>
         </li>
         <li>
-          <p>ターミナル右上の <b>＋</b>（2つ目＝センサー）</p>
+          <p>もう一度 <span class="keys">Ctrl + Shift + @</span> でターミナル B（センサーの代わりに温度を送る）</p>
           <div class="cmd"><code data-tip="センサーの代わりを起動">python3 sensor.py</code><button class="copy">コピー</button></div>
         </li>
-        <li>
-          <p>ブラウザで <a href="http://localhost:8000" target="_blank">localhost:8000</a></p>
-        </li>
+        <li><p>ブラウザで <a href="http://localhost:8000" target="_blank">localhost:8000</a></p></li>
       </ol>
+      <details>
+        <summary>初めてのとき：画面の見本と，動いているかの見分け方</summary>
+        <div class="detail-body">
+          <div class="vsc">
+            <div class="vsc-bar">berry-watch [WSL: Ubuntu] - Visual Studio Code</div>
+            <div class="vsc-main">
+              <div class="vsc-icons"><span class="on">▤</span><span>⌕</span><span>⑂</span><span>▷</span><span>⊞</span></div>
+              <div class="vsc-side">BERRY-WATCH<br>▸ data<br>▸ static<br>app.py<br>sensor.py</div>
+              <div class="vsc-editor"><span class="cl">ファイルの中身</span></div>
+            </div>
+            <div class="vsc-term">
+              <div class="vsc-term-bar"><span>ターミナル</span><span>＋ ∨ 🗑 ✕</span></div>
+              <div class="vsc-term-body">
+<pre class="out">名前@PC名:~/berry-watch$ python3 sensor.py
+1号棟：10.2℃，75.3% を送信</pre>
+                <div class="vsc-tabs">A アプリ<br><span class="on">B センサー</span></div>
+              </div>
+            </div>
+            <div class="vsc-status"><span class="mark">&gt;&lt; WSL: Ubuntu</span>　⑂ main　<span class="ts2-tag">開けたら，ここを確認</span></div>
+          </div>
+          <p class="hint">タスクバーにないときは，検索で開いて，右クリック →「タスク バーにピン留めする」．次からはタスクバーで開ける</p>
+          <p class="hint">英字キーボードは Ctrl + Shift + `．メニュー「ターミナル」→「新しいターミナル」でも開ける</p>
+          <p class="hint">B に <code>1号棟：10.2℃，75.3% を送信</code> のような行が8棟分出たら動いている（温度は毎回違う）．ターミナルの一覧は，上が A，下が B</p>
+          <p class="hint">localhost:8000＝自分の PC で動くアプリのアドレス．起動直後は「記録なし」の棟があってもよい（センサーが送ると出る）</p>
+        </div>
+      </details>
       <details>
         <summary>うまくいかないとき</summary>
         <div class="detail-body">
-          <p><b>No such file or directory</b><br>→ アプリが未取得．第2回の「アプリの取得」から</p>
-          <p><b>左下に「WSL: Ubuntu」が出ない</b><br>→ VS Code を閉じて，1-1 をもう一度</p>
+          <p><b>No such file or directory</b><br>→ 開いている場所が違うか，アプリが未取得．下の「WSL: Ubuntu が出ない」と同じ開き方で開き直す．それでも出るときは，第2回の「アプリの取得」から</p>
+          <p><b>左下に「WSL: Ubuntu」が出ない</b><br>→ スタートで「Ubuntu」を開き，次を実行</p>
+          <div class="cmd"><code data-tip="アプリのフォルダに移動し，VS Code で開く／開いたら Ubuntu の画面は閉じてよい">cd ~/berry-watch &amp;&amp; code .</code><button class="copy">コピー</button></div>
           <p><b>permission denied</b>（docker）→ メンターと確認</p>
         </div>
       </details>
       <div class="check-row">
-        <p class="done">8棟の温度の表示</p>
+        <p class="done">左下が main，ソース管理に数字なし，8棟の温度の表示</p>
         <label class="check"><input type="checkbox" data-step="1"><span class="check-off">確認したら押す</span><span class="check-on">✓ 確認済</span></label>
       </div>
     </section>
 
-    <section class="card" id="step-2">
-      <div class="step-head">
-        <span class="step-num">2</span>
-        <h2>記録1件＝項目名付きのカード</h2>
-        
-      </div>
-      <div class="picture">
-        <div class="overlay wide">
-          <img src="../images/06/concept_dict.jpg" alt="項目名の付いたカード">
-          <span class="on-pic tag white" style="left:24%; top:37%;">house_id</span><span class="on-pic big" style="left:60%; top:35%;">3</span><span class="on-pic tag white" style="left:25%; top:52%;">measured_at</span><span class="on-pic big small" style="left:60%; top:51%;">06:30</span><span class="on-pic tag white" style="left:26%; top:67%;">temperature</span><span class="on-pic big blue" style="left:61%; top:66%;">7.2</span>
-        </div>
-      </div>
-<div class="code"><span class="line">reading = {<span class="s">"house_id"</span>: 3, <span class="s">"measured_at"</span>: <span class="s">"06:30"</span>, <span class="s">"temperature"</span>: 7.2}</span><span class="line">print(reading[<span class="s">"temperature"</span>])</span></div>
-      <p class="hint"><span data-tip="名前（キー）と値の組をまとめたもの" data-tip-head="用語｜辞書">辞書</span>：項目名で取り出す．リストは番号で取り出す</p>
-      <div class="predict">
-        <p class="predict-q">画面に出るのは？</p>
-        <div class="predict-options"><button type="button">3</button><button type="button" data-right>7.2</button><button type="button">temperature</button></div>
-        <div class="predict-answer" hidden><b>7.2</b>　temperature の欄の値</div>
-      </div>
-
-      <div class="check-row">
-        <p class="done">答えを確認</p>
-        <label class="check"><input type="checkbox" data-step="2"><span class="check-off">確認したら押す</span><span class="check-on">✓ 確認済</span></label>
-      </div>
-    </section>
-
     <section class="card">
-      <h2>PC の中の地図</h2>
+      <h2>今日見る3か所</h2>
       <div class="m2" data-hl="db git public">
         <div class="m2-pc">
           <span class="m2-name">自分の PC（Windows）</span>
@@ -157,205 +173,471 @@
               <div class="m2-folder k-folder"><b>~/berry-watch</b><small>app.py・static/・sensor.py</small>
                 <div class="m2-row"><span class="m2-item k-db">data/house.db</span><span class="m2-item k-git">.git（履歴）</span></div>
               </div>
-              <div class="m2-box k-docker"><b>docker の箱</b><small>サーバー（app.py）<br>← フォルダを共有</small></div>
+              <div class="m2-box k-docker"><b>docker の箱</b><small>アプリ（app.py）<br>← フォルダを共有</small></div>
             </div>
             <div class="m2-row"><span class="m2-item k-term">ターミナル</span><span class="m2-item k-sensor">センサーの代わり</span></div>
           </div>
         </div>
         <div class="m2-side">
-          <div class="m2-cloud k-github"><b>GitHub</b><span class="m2-item k-public">手本（公開）</span></div>
+          <div class="m2-cloud k-github"><b>GitHub</b><span class="m2-item k-public">ひな形（公開）</span></div>
         </div>
       </div>
-      <p class="m2-cap">今日見る3か所：箱の中のサーバーが書く house.db／手元の履歴 .git／GitHub の手本の Issue・PR</p>
+      <p class="m2-cap">前半：アプリが記録を書く house.db（記録の表）／後半：手元の履歴 .git と，GitHub の前任者の相談</p>
     </section>
 
+    <!-- ===== ② 記録1件 ===== -->
+    <section class="card" id="step-2">
+      <div class="step-head">
+        <span class="step-num">2</span>
+        <h2>記録1件＝項目名と値</h2>
+      </div>
+      <p class="lead">同じ記録1件を，2つの書き方で</p>
+      <div class="case2">
+        <div class="case2-col">
+          <span class="case2-tag">リスト</span>
+          <div class="code"><span class="line">[3, <span class="s">"2026-12-08 06:30"</span>, 10.4]</span></div>
+          <p>番号で取り出す</p>
+          <small>何番が何かを，覚えておく</small>
+        </div>
+        <div class="case2-col const">
+          <span class="case2-tag">辞書</span>
+          <div class="code"><span class="line">{<span class="s">"house_id"</span>: 3,</span><span class="line"> <span class="s">"measured_at"</span>: <span class="s">"2026-12-08 06:30"</span>,</span><span class="line"> <span class="s">"temperature"</span>: 10.4}</span></div>
+          <p>項目名で取り出す</p>
+          <small>値に，項目名の名札が付いている</small>
+        </div>
+      </div>
+      <div class="picture">
+        <div class="overlay wide">
+          <img src="../images/06/concept_dict.jpg" alt="項目名の欄が3つあるカード">
+          <span class="on-pic tag white" style="left:24%; top:37%;">house_id</span><span class="on-pic big" style="left:60%; top:35%;">3</span><span class="on-pic tag white" style="left:25%; top:52%;">measured_at</span><span class="on-pic big small" style="left:60%; top:51%;">12-08 06:30</span><span class="on-pic tag white" style="left:26%; top:67%;">temperature</span><span class="on-pic big blue" style="left:61%; top:66%;">10.4</span>
+        </div>
+      </div>
+<div class="code"><span class="line">r = {<span class="s">"house_id"</span>: 3, <span class="s">"measured_at"</span>: <span class="s">"2026-12-08 06:30"</span>, <span class="s">"temperature"</span>: 10.4}</span><span class="line">print(r[<span class="s">"temperature"</span>])</span></div>
+      <div class="terms">
+        <div class="term-row"><code>"temperature": 10.4</code><span>項目名（キー）と値の組．<code>:</code> の左が項目名</span></div>
+        <div class="term-row"><code>r["temperature"]</code><span>r の，項目名 temperature の値</span></div>
+      </div>
+      <div class="predict">
+        <p class="predict-q">画面に出るのは？</p>
+        <div class="predict-options"><button type="button">3</button><button type="button" data-right>10.4</button><button type="button">temperature</button></div>
+        <div class="predict-answer" hidden><b>10.4</b>　項目名 temperature に付いた値</div>
+      </div>
+      <div class="predict">
+        <p class="predict-q">では，<code>print(r[0])</code> は？</p>
+        <div class="predict-options"><button type="button">3</button><button type="button">house_id</button><button type="button" data-right>エラー</button></div>
+        <div class="predict-answer" hidden><b>エラー</b>　<code>KeyError: 0</code>（0 という項目名はない）．辞書は番号ではなく，項目名で取り出す</div>
+      </div>
+      <p class="lead">アプリの中でも，項目名で取り出す</p>
+<span class="code-file">app.py（34行目）</span>
+<div class="code"><span class="line">    db.row_factory = sqlite3.Row             <span class="c"># 列名（例：row["temperature"]）で値を取得できるようにする</span></span></div>
+      <p class="hint">アプリが読んだ記録の行も，辞書と同じく，項目名で取り出せる</p>
+<span class="code-file">app.py（163行目）</span>
+<div class="code"><span class="line is-mark">        <span class="s">"is_cold"</span>: latest[<span class="s">"temperature"</span>] &lt; COLD_LIMIT,</span></div>
+      <div class="terms">
+        <div class="term-row"><code>latest["temperature"]</code><span>最新の記録（latest）の，項目名 temperature の値</span></div>
+        <div class="term-row"><code>"is_cold":</code><span>アプリが返す答えの項目名．値は，比べた結果（True／False）</span></div>
+      </div>
+      <div class="predict">
+        <p class="predict-q">最新の温度が 10.4，COLD_LIMIT が 8.0 のとき，項目名 is_cold の値は？</p>
+        <div class="predict-options"><button type="button">True</button><button type="button" data-right>False</button><button type="button">10.4</button></div>
+        <div class="predict-answer" hidden><b>False</b>　10.4 &lt; 8.0 は成り立たない（いいえ）．画面はこの値を見て，正常の札を付ける</div>
+      </div>
+      <div class="check-row">
+        <p class="done">予想の答えを確認</p>
+        <label class="check"><input type="checkbox" data-step="2"><span class="check-off">確認したら押す</span><span class="check-on">✓ 確認済</span></label>
+      </div>
+    </section>
+
+    <!-- ===== ③ 表 ===== -->
     <section class="card" id="step-3">
       <div class="step-head">
         <span class="step-num">3</span>
-        <h2>表＝カードの束</h2>
+        <h2>表＝記録の束</h2>
         <span class="where vs">VS Code</span>
       </div>
-      <div class="db" style="border:1px solid var(--line); border-radius:10px; overflow:hidden;">
-        <table>
-          <thead><tr><th>house_id</th><th>measured_at</th><th>temperature</th></tr></thead>
-          <tbody>
-            <tr class="read"><td>3</td><td>2026-11-24 06:30</td><td>7.2</td></tr>
-            <tr><td>4</td><td>2026-11-24 06:30</td><td>9.1</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p>1行＝カード1枚．列＝項目名</p>
       <ol class="actions" style="--step: '3'">
         <li><p>左の一覧 → <code>data</code> → <code>house.db</code></p></li>
         <li><p>左上の一覧 → <code>readings</code></p></li>
       </ol>
+      <div class="db" style="border:1px solid var(--line); border-radius:10px; overflow:auto;">
+        <table>
+          <thead><tr><th>id</th><th>house_id</th><th>measured_at</th><th>temperature</th><th>humidity</th></tr></thead>
+          <tbody>
+            <tr><td>2</td><td>2</td><td>2026-12-08 12:05</td><td>10.2</td><td>74.6</td></tr>
+            <tr class="read"><td>3</td><td>3</td><td>2026-12-08 12:05</td><td>9.7</td><td>76.0</td></tr>
+            <tr><td>4</td><td>4</td><td>2026-12-08 12:05</td><td>9.9</td><td>75.2</td></tr>
+            <tr><td>…</td><td>…</td><td>…</td><td>…</td><td>…</td></tr>
+            <tr class="read"><td>11</td><td>3</td><td>2026-12-08 12:06</td><td>9.3</td><td>75.4</td></tr>
+            <tr><td>…</td><td>…</td><td>…</td><td>…</td><td>…</td></tr>
+            <tr class="read"><td>19</td><td>3</td><td>2026-12-08 12:07</td><td>9.7</td><td>75.3</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="hint">例：手元の house.db（値は毎回違う）</p>
+      <div class="terms">
+        <div class="term-row"><code>1行</code><span>記録1件．センサーが送るたびに1行増える</span></div>
+        <div class="term-row"><code>列（上の見出し）</code><span>項目名．②の辞書の項目名と同じ</span></div>
+      </div>
+      <div class="predict">
+        <p class="predict-q">3号棟の記録（黄色の行）は，何分ごと？</p>
+        <div class="predict-options"><button type="button" data-right>1分ごと</button><button type="button">8分ごと</button><button type="button">10分ごと</button></div>
+        <div class="predict-answer" hidden><b>1分ごと</b>　measured_at が 1分ずつ進む．id が 8 ずつ進むのは，1分の間に8棟分の記録が入るから<br>園主の「今も細かい？」は，記録を見れば「今も1分ごと」と分かる</div>
+      </div>
       <details>
         <summary>うまくいかないとき</summary>
-        <div class="detail-body"><p><b>文字化けした画面</b> → 拡張機能「SQLite Viewer」がない．第2回の ⑥-3</p></div>
+        <div class="detail-body"><p><b>文字化けした画面</b> → 拡張機能「SQLite Viewer」がない．第2回の「アプリの取得」で入れる拡張機能．メンターと確認</p></div>
       </details>
-
       <div class="check-row">
-        <p class="done">センサーの記録の行</p>
+        <p class="done">readings の表で，3号棟の記録が1分ごとと確認</p>
         <label class="check"><input type="checkbox" data-step="3"><span class="check-off">確認したら押す</span><span class="check-on">✓ 確認済</span></label>
       </div>
     </section>
 
+    <!-- ===== ④ アプリの返事 ===== -->
     <section class="card" id="step-4">
       <div class="step-head">
         <span class="step-num">4</span>
-        <h2>サーバーの返事＝封筒の中身</h2>
+        <h2>アプリの返事＝送るために文字にしたもの</h2>
         <span class="where br">ブラウザ</span>
       </div>
+      <p>一覧の画面は，棟ごとにアプリへ頼んで，答えを受け取っている．その答えを，ブラウザで直接見る</p>
       <p><a href="http://localhost:8000/api/houses/3/today" target="_blank">localhost:8000/api/houses/3/today</a> を開く</p>
-      <p class="hint">1行で出たら，上の「プリティプリント」（整形）にチェック</p>
       <div class="pair">
-<div class="code"><span class="line">{</span><span class="line">  <span class="s">"house_id"</span>: 3,</span><span class="line">  <span class="s">"has_data"</span>: true,</span><span class="line">  <span class="s">"measured_at"</span>: <span class="s">"… 21:12"</span>,</span><span class="line is-mark">  <span class="s">"temperature"</span>: 10.4,</span><span class="line">  <span class="s">"humidity"</span>: 76.1,</span><span class="line is-mark">  <span class="s">"max"</span>: 10.9,</span><span class="line is-mark">  <span class="s">"min"</span>: 9.6,</span><span class="line">  <span class="s">"is_cold"</span>: false</span><span class="line">}</span></div>
+<div class="code"><span class="line">{</span><span class="line">  <span class="s">"house_id"</span>: 3,</span><span class="line">  <span class="s">"has_data"</span>: true,</span><span class="line">  <span class="s">"measured_at"</span>: <span class="s">"2026-12-08 12:07"</span>,</span><span class="line">  <span class="s">"temperature"</span>: 9.7,</span><span class="line">  <span class="s">"humidity"</span>: 75.3,</span><span class="line is-mark">  <span class="s">"max"</span>: 9.7,</span><span class="line is-mark">  <span class="s">"min"</span>: 9.3,</span><span class="line">  <span class="s">"is_cold"</span>: false</span><span class="line">}</span></div>
         <div class="flow" style="flex-direction:column; align-items:stretch; margin:0;">
-          <div class="flow-box"><small>temperature</small><b>大きな温度</b></div>
-          <div class="flow-box"><small>max ／ min</small><b>本日最高・最低</b></div>
+          <div class="flow-box"><small>measured_at</small><b>カードの「測定：」</b></div>
+          <div class="flow-box"><small>temperature</small><b>カードの大きな温度</b></div>
+          <div class="flow-box"><small>max ／ min</small><b>本日最高・本日最低</b></div>
+          <div class="flow-box"><small>is_cold</small><b>赤い札を付けるか</b></div>
         </div>
       </div>
-      <p class="hint" style="margin-top:10px;">画面が裏で受け取る封筒の中身．形は辞書と同じ（<span data-tip="サーバーと画面の間で，辞書の形のデータを送る書き方" data-tip-head="用語｜JSON">JSON</span>）</p>
+      <p class="hint">例：手元の答え（値は毎回違う）．1行で出たら，上の「プリティプリント」（整形）にチェック</p>
+      <p class="lead">JSON＝送るために，辞書を文字にしたもの</p>
+      <p class="hint">app.py の答えは Python の辞書．そのままでは画面に送れないので，決まった形の文字にして送る．この形を JSON という</p>
       <div class="predict">
-        <p class="predict-q">URL の 3 を 9 にしたら？</p>
-        <div class="predict-options"><button type="button">9号棟の値</button><button type="button">何も出ない</button><button type="button" data-right>「ない」という返事</button></div>
-        <div class="predict-answer" hidden><b>「ない」という返事</b>　<code>{"detail":"9 という棟はありません"}</code></div>
+        <p class="predict-q">app.py では <code>False</code>（大文字）．ブラウザに出た JSON では？</p>
+        <div class="predict-options"><button type="button">False</button><button type="button" data-right>false</button><button type="button">0</button></div>
+        <div class="predict-answer" hidden><b>false</b>　JSON の書き方では小文字（True は true）．上の has_data・is_cold で確かめる</div>
       </div>
-
+      <div class="predict">
+        <p class="predict-q">URL の 3 を 9 にしたら？（棟は8つ）</p>
+        <div class="predict-options"><button type="button">9号棟の値</button><button type="button">何も出ない</button><button type="button" data-right>「ない」という返事</button></div>
+        <div class="predict-answer" hidden><b>「ない」という返事</b>　<code>{"detail":"9 という棟はありません"}</code>．あわせて「404（Not Found＝見つからない）」という番号も返る（app.py 73〜76行目）</div>
+      </div>
       <div class="check-row">
-        <p class="done">3号棟のカードと数値が一致</p>
+        <p class="done">3号棟の答えと，9 のときの返事を確認</p>
         <label class="check"><input type="checkbox" data-step="4"><span class="check-off">確認したら押す</span><span class="check-on">✓ 確認済</span></label>
       </div>
     </section>
 
-    <section class="card" id="step-5">
+    <aside class="memo person">
+      <img src="../images/people/senpai.jpg" alt="">
+      <div><b>先輩</b><p>記録が辞書の形なら，数えるのも for と if で書ける．</p></div>
+    </aside>
+
+    <!-- ===== ⑤ 書く ===== -->
+    <section class="card practice" id="step-5">
       <div class="step-head">
         <span class="step-num">5</span>
-        <h2>履歴＝変更のアルバム</h2>
-        <span class="where vs">VS Code</span>
+        <h2>3号棟の記録を数える</h2>
       </div>
-      <div class="picture">
-        <div class="overlay wide">
-          <img src="../images/06/concept_history.jpg" alt="変更の写真が並ぶ時間の線">
-          <span class="on-pic note-s" style="left:12%; top:42%;">25/02<br>作成</span><span class="on-pic note-s" style="left:31%; top:42%;">26/03<br>警告文</span><span class="on-pic note-s red" style="left:50%; top:42%;">26/09<br>10分<br>→1分</span><span class="on-pic note-s" style="left:69%; top:42%;">26/09<br>取り込み</span><span class="on-pic note-s" style="left:88%; top:42%;">26/11<br>設定</span>
-        </div>
-      </div>
-      <ol class="actions" style="--step: '5'">
-        <li><p>ソース管理 → 上の <span data-tip="線と点のアイコン（View Git Graph）／見つからない → Ctrl + Shift + P →「Git Graph: View Git Graph」" data-tip-head="場所｜Git Graph">Git Graph</span> → 1行＝1枚の写真（<span data-tip="変更をまとめて記録したもの．日時・作者・説明つき" data-tip-head="用語｜コミット">コミット</span>）</p></li>
-        <li><p>「センサーの送信間隔を10分から1分に変更」→ <code>sensor.py</code></p>
-<pre class="diff">
--INTERVAL_SECONDS = 600                             # 送信間隔（秒）
-+INTERVAL_SECONDS = 60                              # 送信間隔（秒）
-</pre>
-        </li>
-        <li><p>理由を GitHub で：<a href="https://github.com/KokiWakatsuki/berry-watch/issues/1" target="_blank">Issue #1</a>（相談の記録）→ <a href="https://github.com/KokiWakatsuki/berry-watch/pull/2" target="_blank">PR #2</a>（変更の提案）</p></li>
-      </ol>
-      <label class="note-label" for="history">いつ・誰の要望で・何を変えた？</label>
-      <textarea class="note" data-id="history" id="history" style="min-height:60px;"></textarea>
-
-      <div class="check-row">
-        <p class="done">9月の変更を記入</p>
-        <label class="check"><input type="checkbox" data-step="5"><span class="check-off">確認したら押す</span><span class="check-on">✓ 確認済</span></label>
-      </div>
-    </section>
-
-    <section class="card practice" id="step-6">
-      <div class="step-head">
-        <span class="step-num">6</span>
-        <h2>記録を数える</h2>
-      </div>
-      <p class="hint">入力は受け取り済み（readings に，辞書のリストで）．続きを書く</p>
-
+      <p class="hint">このページで動く（インストールなし．最初の1回はインターネットから準備するので少し待つ）．行のはじめで Tab を押すとインデント．書けたら「実行して判定」</p>
       <h3>問1　3号棟の記録の数</h3>
-      <p>記録のうち，house_id が 3 のものの数を出力</p>
+      <p>記録のうち，house_id が 3 のものの数を出力．1時間分なら 60件のはず</p>
+      <p class="hint">上の5行は用意済み．記録が records に，辞書の並びで入る（例：[{"house_id": 3, "temperature": 10.4}, …]）．その下から書く</p>
       <div class="io">
         <div><b>入力例（1行目は記録の数．以降は「棟 温度」）</b><pre>4
-3 7.2
-4 9.1
-3 7.5
+3 10.4
+4 11.1
+3 9.6
 1 10.0</pre></div>
         <div><b>出力例</b><pre>2</pre></div>
       </div>
       <div class="judge" data-id="06-1">
-        <script type="text/plain" class="starter">n = int(input())
-readings = []
+        <script type="text/plain" class="starter">n = int(input())                        # 記録の数
+records = []
 for i in range(n):
     house_id, temperature = input().split()
-    readings.append({"house_id": int(house_id), "temperature": float(temperature)})
+    records.append({"house_id": int(house_id), "temperature": float(temperature)})
 
-# ここから書く（readings の1件は {"house_id": 3, "temperature": 7.2} の形）
+# ここから書く（records の1件は {"house_id": 3, "temperature": 10.4} の形）
 </script>
         <script type="application/json" class="tests">[
-          {"in": "4\n3 7.2\n4 9.1\n3 7.5\n1 10.0", "out": "2"},
+          {"in": "4\n3 10.4\n4 11.1\n3 9.6\n1 10.0", "out": "2"},
           {"in": "2\n1 9.0\n2 8.5", "out": "0"},
-          {"in": "5\n3 1.0\n3 2.0\n3 3.0\n3 4.0\n3 5.0", "out": "5"}
+          {"in": "5\n3 10.1\n3 10.0\n3 9.9\n3 9.8\n3 9.7", "out": "5"},
+          {"in": "3\n8 3.0\n3 12.0\n2 3.0", "out": "1"}
         ]</script>
       </div>
       <details>
         <summary>ヒント</summary>
-        <div class="detail-body"><p><code>for reading in readings:</code> で1件ずつ<br><code>reading["house_id"] == 3</code> なら数を増やす（<code>==</code> は「等しい」）</p></div>
+        <div class="detail-body"><p>数は <code>count = 0</code> から．<code>for r in records:</code> で1件ずつ<br><code>r["house_id"] == 3</code> なら <code>count = count + 1</code>（<code>==</code> は「等しい？」）．print は for の外に</p></div>
       </details>
       <details>
         <summary>解答例</summary>
         <div class="detail-body">
-<div class="code"><span class="line">count = 0</span><span class="line"><span class="k">for</span> reading <span class="k">in</span> readings:</span><span class="line">    <span class="k">if</span> reading[<span class="s">"house_id"</span>] == 3:</span><span class="line">        count = count + 1</span><span class="line">print(count)</span></div>
-        </div>
-      </details>
-
-      <h3>問2　3号棟の最低（続き）</h3>
-      <p>3号棟の記録の中で，最低の温度を出力．3号棟の記録は必ず1件以上</p>
-      <div class="io">
-        <div><b>入力例</b><pre>4
-3 7.2
-4 6.1
-3 7.5
-1 10.0</pre></div>
-        <div><b>出力例</b><pre>7.2</pre></div>
-      </div>
-      <div class="judge" data-id="06-2">
-        <script type="text/plain" class="starter">n = int(input())
-readings = []
-for i in range(n):
-    house_id, temperature = input().split()
-    readings.append({"house_id": int(house_id), "temperature": float(temperature)})
-
-</script>
-        <script type="application/json" class="tests">[
-          {"in": "4\n3 7.2\n4 6.1\n3 7.5\n1 10.0", "out": "7.2"},
-          {"in": "3\n1 2.0\n3 9.9\n2 1.0", "out": "9.9"},
-          {"in": "4\n3 8.0\n3 8.5\n5 3.0\n3 7.9", "out": "7.9"}
-        ]</script>
-      </div>
-      <details>
-        <summary>ヒント</summary>
-        <div class="detail-body"><p>先に3号棟の温度だけのリストを作る → 先頭を仮の最低にして，for で比べる<br>リストへの追加は <code>リスト.append(値)</code></p></div>
-      </details>
-      <details>
-        <summary>解答例</summary>
-        <div class="detail-body">
-<div class="code"><span class="line">temperatures = []</span><span class="line"><span class="k">for</span> reading <span class="k">in</span> readings:</span><span class="line">    <span class="k">if</span> reading[<span class="s">"house_id"</span>] == 3:</span><span class="line">        temperatures.append(reading[<span class="s">"temperature"</span>])</span><span class="line">lowest = temperatures[0]</span><span class="line"><span class="k">for</span> t <span class="k">in</span> temperatures:</span><span class="line">    <span class="k">if</span> t &lt; lowest:</span><span class="line">        lowest = t</span><span class="line">print(lowest)</span></div>
+<div class="code"><span class="line">count = 0</span><span class="line"><span class="k">for</span> r <span class="k">in</span> records:</span><span class="line">    <span class="k">if</span> r[<span class="s">"house_id"</span>] == 3:</span><span class="line">        count = count + 1</span><span class="line">print(count)</span></div>
         </div>
       </details>
       <div class="check-row">
-        <p class="done">問1 が全問正解（問2 は続き）</p>
+        <p class="done">問1 の判定がすべて ○</p>
+        <label class="check"><input type="checkbox" data-step="5"><span class="check-off">確認したら押す</span><span class="check-on">✓ 確認済</span></label>
+      </div>
+    </section>
+
+    <section class="card">
+      <p class="recap">基本情報技術者試験とのつながり</p>
+      <h2>表の呼び名</h2>
+      <p>データベースの問題は，表をこの言葉で呼ぶ</p>
+      <div class="terms">
+        <div class="term-row"><code>表（テーブル）</code><span>記録の束．アプリでは readings</span></div>
+        <div class="term-row"><code>行（レコード）</code><span>記録1件</span></div>
+        <div class="term-row"><code>列（フィールド）</code><span>項目名．house_id・measured_at など</span></div>
+        <div class="term-row"><code>主キー</code><span>1件ずつ違う値で，その行を1つに決める列</span></div>
+      </div>
+      <div class="predict">
+        <p class="predict-q">readings の表で，記録1件を見分ける値（主キー）はどれ？</p>
+        <div class="predict-options"><button type="button">house_id</button><button type="button">measured_at</button><button type="button" data-right>id</button></div>
+        <div class="predict-answer" hidden><b>id</b>　house_id は同じ棟で何件も同じ．measured_at も，同じ分に8棟分が並ぶ．id だけが1件ずつ違う<br><small>schema.sql の <code>id INTEGER PRIMARY KEY</code>（PRIMARY KEY＝主キー）</small></div>
+      </div>
+    </section>
+
+    <!-- ===== 区切り ===== -->
+    <section class="pause">
+      <h2>ここで止めてよい（前半：記録の形）</h2>
+      <p>止めるとき：各ターミナルで Ctrl + C．今日はファイルを変えないので，ソース管理の数字なしのまま</p>
+      <p>次に始めるとき：①の起動 → ⑥から</p>
+    </section>
+
+    <aside class="memo person">
+      <img src="../images/people/senpai.jpg" alt="">
+      <div><b>先輩</b><p>今は1分ごと，は分かった．<br>次は，いつ・なぜそうなったか．</p></div>
+    </aside>
+
+    <!-- ===== ⑥ 履歴 ===== -->
+    <section class="card" id="step-6">
+      <div class="step-head">
+        <span class="step-num">6</span>
+        <h2>履歴＝写真の連なり</h2>
+        <span class="where vs">VS Code</span>
+      </div>
+      <div class="picture">
+        <div class="overlay wide">
+          <img src="../images/06/concept_history.jpg" alt="写真が5枚，時間の線に並ぶ">
+          <span class="on-pic note-s" style="left:12%; top:42%;">25/02<br>作成</span><span class="on-pic note-s" style="left:31%; top:42%;">26/03<br>警告文</span><span class="on-pic note-s red" style="left:50%; top:42%;">26/09<br>10分<br>→1分</span><span class="on-pic note-s" style="left:69%; top:42%;">26/09<br>合流</span><span class="on-pic note-s" style="left:88%; top:42%;">26/11<br>設定</span>
+        </div>
+      </div>
+      <p class="lead">コミット＝その時点の，全部のファイルの写真</p>
+      <p class="hint">ふつうは1つ前の写真への矢印を持つ．合流（merge）の写真は，前が2つ．並べると，いつ・何を変えたかが分かる</p>
+      <ol class="actions" style="--step: '6'">
+        <li><p>左端のソース管理（上から3つ目）→ 上の <span data-tip="線と点のアイコン（View Git Graph）／見つからない → Ctrl + Shift + P →「Git Graph: View Git Graph」" data-tip-head="場所｜Git Graph">Git Graph</span> の印</p></li>
+      </ol>
+<div class="db" style="border:1px solid var(--line); border-radius:10px; overflow:auto;">
+        <table>
+          <thead><tr><th>線</th><th>説明（コミットのメッセージ）</th><th>日付</th></tr></thead>
+          <tbody>
+            <tr><td><code>●</code></td><td>新しい担当者向けに，VS Code の設定を追加</td><td>2026-11-20</td></tr>
+            <tr><td><code>●─┐</code></td><td>Merge pull request #2 from KokiWakatsuki/sensor-1min</td><td>2026-09-08</td></tr>
+            <tr class="read"><td><code>│ ●</code></td><td>センサーの送信間隔を10分から1分に変更</td><td>2026-09-08</td></tr>
+            <tr><td><code>●─┘</code></td><td>低温の警告文に，確認する場所（暖房と換気窓）を追加</td><td>2026-03-02</td></tr>
+            <tr><td><code>●</code></td><td>ベリーウォッチを作成</td><td>2025-02-03</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="hint">Git Graph に出る履歴（上ほど新しい）．1行＝1枚の写真（コミット）．Merge の行が合流で，前が2つ</p>
+      <div class="predict">
+        <p class="predict-q">黄色のコミットで変わったファイルは？</p>
+        <div class="predict-options"><button type="button">app.py</button><button type="button" data-right>sensor.py</button><button type="button">data/house.db</button></div>
+        <div class="predict-answer" hidden><b>sensor.py</b>（と説明の README.md）　送る間隔を決めるのはセンサーの側．house.db（記録）は履歴に入れない設定</div>
+      </div>
+      <ol class="actions" style="--step: '6'; counter-reset: action 1">
+        <li>
+          <p>「センサーの送信間隔を10分から1分に変更」の行を押す → 下に出る <code>sensor.py</code> を押す</p>
+<pre class="diff">
+-INTERVAL_SECONDS = 600                             # 送信間隔（秒）
++INTERVAL_SECONDS = 60                              # 送信間隔（秒）
+</pre>
+          <p class="hint">赤（-）が前の写真，緑（+）が後の写真．600秒＝10分 → 60秒＝1分</p>
+        </li>
+        <li>
+          <p>説明の「園主の要望（#1）．」→ GitHub の前任者の Issue（#1）と PR（#2）</p>
+          <p><a href="https://github.com/KokiWakatsuki/berry-watch/issues/1" target="_blank">Issue #1（相談の記録）</a>　<a href="https://github.com/KokiWakatsuki/berry-watch/pull/2" target="_blank">PR #2（変更の提案）</a></p>
+          <div class="gh">
+            <div class="gh-bar">KokiWakatsuki/berry-watch ／ Issue #1</div>
+            <div class="gh-body">
+              <p class="gh-title">送信間隔を1分にしてほしい（園主より）</p>
+              <span class="gh-state merged">Closed</span>
+              <p>園主より電話（9/5）<br>・10分ごとだと遅い．1分ごとにしてほしい<br>対応：センサーの送信間隔を1分に変更する</p>
+            </div>
+          </div>
+          <p class="hint">PR #2 の本文の最後の <code>Closes #1</code>：この変更を採用したら，Issue #1 を閉じる印．GitHub の Issue・PR に出る日付は，記録を GitHub に移した日．変えた日は Git Graph の日付で見る</p>
+        </li>
+      </ol>
+      <label class="note-label" for="history">いつ・誰の要望で・何を変えた？</label>
+      <textarea class="note" data-id="history" id="history" style="min-height:60px;"></textarea>
+      <details>
+        <summary>解答例</summary>
+        <div class="detail-body"><p>2026年9月8日．園主の要望（9月5日の電話）．センサーの送信間隔を10分から1分に（sensor.py の INTERVAL_SECONDS を 600 → 60）</p></div>
+      </details>
+      <div class="check-row">
+        <p class="done">9月の変更を見つけて記入</p>
         <label class="check"><input type="checkbox" data-step="6"><span class="check-off">確認したら押す</span><span class="check-on">✓ 確認済</span></label>
+      </div>
+    </section>
+
+    <!-- ===== ⑦ 園主に返す ===== -->
+    <section class="card" id="step-7">
+      <div class="step-head">
+        <span class="step-num">7</span>
+        <h2>園主に返す</h2>
+      </div>
+      <div class="chat farm">
+        <div class="chat-head">農園とのチャット <small>ひだまり農園 × 開発チーム</small></div>
+        <div class="chat-body">
+          <div class="msg"><img src="../images/people/owner.jpg" alt=""><div><span class="msg-name">園主</span><p class="msg-text">あれって今もそうなってる？いつからだったかな．</p></div></div>
+        </div>
+      </div>
+      <div class="predict">
+        <p class="predict-q">園主に伝わる返事は，どれ？</p>
+        <div class="predict-options predict-long">
+          <button type="button">ア　sensor.py の INTERVAL_SECONDS を 600 から 60 に変えてあります．</button>
+          <button type="button">イ　9月5日から，1分ごとになっています．</button>
+          <button type="button" data-right>ウ　ご質問ありがとうございます．2026年9月8日から，記録は1分ごとになっています．今もそのままです．</button>
+        </div>
+        <div class="predict-answer" hidden><b>ウ</b>　アは園主に通じない言葉．イの 9月5日は，園主が電話をした日．変えたのは 9月8日（Git Graph の日付）</div>
+      </div>
+      <p class="hint">ウを園主に送ると</p>
+      <div class="chats">
+        <div class="chat farm">
+          <div class="chat-head">農園とのチャット <small>ひだまり農園 × 開発チーム</small></div>
+          <div class="chat-body">
+            <div class="msg"><img src="../images/people/owner.jpg" alt=""><div><span class="msg-name">園主</span><p class="msg-text">そうそう，9月だった．ありがとう．</p></div></div>
+          </div>
+        </div>
+        <div class="chat team">
+          <div class="chat-head">チーム内のチャット <small>開発チーム</small></div>
+          <div class="chat-body">
+            <div class="msg"><img src="../images/people/senpai.jpg" alt=""><div><span class="msg-name">先輩</span><p class="msg-text">いい返し方．日付まで言えたのがいい．</p></div></div>
+            <div class="msg"><img src="../images/people/senpai.jpg" alt=""><div><span class="msg-name">先輩</span><p class="msg-text">ただ，前任者の Issue には，何のために細かくしたかが書いてない．</p></div></div>
+            <div class="msg"><img src="../images/people/senpai.jpg" alt=""><div><span class="msg-name">先輩</span><p class="msg-text">目的が分かると，次の相談のときに生きる．</p></div></div>
+            <div class="msg"><img src="../images/people/senpai.jpg" alt=""><div><span class="msg-name">先輩</span><p class="msg-text">次に園主さんと話すときに聞けるよう，質問を1つメモしておいて．</p></div></div>
+            <div class="msg me"><span class="avatar-me">自分</span><div><span class="msg-name">自分</span><p class="msg-text">考えてみます．</p></div></div>
+          </div>
+        </div>
+      </div>
+      <label class="note-label" for="purpose">園主に聞く質問（何のために，細かくしたかったか）</label>
+      <textarea class="note" data-id="purpose" id="purpose" style="min-height:60px;"></textarea>
+      <details>
+        <summary>解答例</summary>
+        <div class="detail-body">
+          <p>「記録を細かくして，どんなときに，何を見たかったですか？」</p>
+          <p class="hint">「1分ごとでよいですか？」は，今の形を確かめるだけで，目的は分からない</p>
+        </div>
+      </details>
+      <div class="check-row">
+        <p class="done">園主に返した → 質問を1つメモ</p>
+        <label class="check"><input type="checkbox" data-step="7"><span class="check-off">確認したら押す</span><span class="check-on">✓ 確認済</span></label>
+      </div>
+    </section>
+
+    <aside class="memo person">
+      <img src="../images/people/senpai.jpg" alt="">
+      <div><b>先輩</b><p>最初のチャット，今なら読めるはず．</p></div>
+    </aside>
+
+    <!-- ===== ⑧ チャットを読み直す ===== -->
+    <section class="card" id="step-8">
+      <div class="step-head">
+        <span class="step-num">8</span>
+        <h2>先輩のチャットを読み直す</h2>
+      </div>
+      <div class="chat team">
+        <div class="chat-head">チーム内のチャット <small>開発チーム</small></div>
+        <div class="chat-body">
+          <div class="msg"><img src="../images/people/senpai.jpg" alt=""><div><span class="msg-name">先輩</span><p class="msg-text">園主さんの件，今どうなってるかは，<span data-tip="センサーが送るたびに増える，表の1行．基本情報では「行（レコード）」" data-tip-head="用語｜記録">記録</span>そのものを見れば分かる．</p></div></div>
+          <div class="msg"><img src="../images/people/senpai.jpg" alt=""><div><span class="msg-name">先輩</span><p class="msg-text">いつ・何を変えたかは，<span data-tip="コミット（その時点の全部のファイルの写真）の連なり．変更を記録して管理することを，基本情報では「バージョン管理」" data-tip-head="用語｜履歴">履歴</span>に全部残ってる．<span data-tip="VS Code の git の画面．変更の破棄も，ここから" data-tip-head="場所｜ソース管理">ソース管理</span>の <span data-tip="履歴を，点（コミット）と線で見せる VS Code の拡張機能" data-tip-head="道具｜Git Graph">Git Graph</span> で見られる．</p></div></div>
+          <div class="msg"><img src="../images/people/senpai.jpg" alt=""><div><span class="msg-name">先輩</span><p class="msg-text">その前に，記録1件の形を見ておこう．</p></div></div>
+        </div>
+      </div>
+      <div class="predict">
+        <p class="predict-q">先輩の「履歴に全部残ってる」に，入っていないのは？</p>
+        <div class="predict-options predict-long">
+          <button type="button">sensor.py を，いつ・どう変えたか</button>
+          <button type="button" data-right>house.db の温度の記録</button>
+        </div>
+        <div class="predict-answer" hidden><b>house.db の温度の記録</b>　履歴に残るのは，ファイルの変更．温度の記録（data/）は，履歴に入れない設定（.gitignore）．記録は表（③）に残る</div>
+      </div>
+      <p class="hint">点線の言葉にマウスを合わせると，説明と基本情報での呼び名</p>
+      <div class="check-row">
+        <p class="done">先輩のチャットが読めた</p>
+        <label class="check"><input type="checkbox" data-step="8"><span class="check-off">確認したら押す</span><span class="check-on">✓ 確認済</span></label>
+      </div>
+    </section>
+
+    <!-- ===== ⑨ 最後の確かめ ===== -->
+    <section class="card" id="step-9">
+      <div class="step-head">
+        <span class="step-num">9</span>
+        <h2>最後の確かめ</h2>
+      </div>
+      <p class="hint">今日の見本とは少し違う形．押す前に，答えを声に出す</p>
+
+      <h3>問1</h3>
+<div class="code"><span class="line">r = {<span class="s">"temp"</span>: 18.5, <span class="s">"house"</span>: <span class="s">"3号棟"</span>}</span><span class="line">print(r[0])</span></div>
+      <div class="predict">
+        <p class="predict-q">画面に出るのは？</p>
+        <div class="predict-options"><button type="button">18.5</button><button type="button">temp</button><button type="button" data-right>エラー</button></div>
+        <div class="predict-answer" hidden><b>エラー</b>（KeyError）　辞書は番号ではなく，項目名で取り出す．<code>r["temp"]</code> なら 18.5<br><small>18.5 を選んだら：②の「リスト」と「辞書」の並べ方をもう一度</small></div>
+      </div>
+
+      <h3>問2</h3>
+      <p>ブラウザで開いたら，こう出た</p>
+<div class="code"><span class="line">{<span class="s">"is_cold"</span>: true}</span></div>
+      <div class="predict">
+        <p class="predict-q">これは？</p>
+        <div class="predict-options predict-long"><button type="button">Python の辞書</button><button type="button" data-right>送るために文字にしたもの（JSON）</button></div>
+        <div class="predict-answer" hidden><b>JSON</b>　true が小文字．Python の辞書なら True．アプリは辞書を文字にして送り，ブラウザはその文字を受け取る<br><small>辞書を選んだら：④の「JSON＝送るために，辞書を文字にしたもの」をもう一度</small></div>
+      </div>
+
+      <h3>問3</h3>
+      <div class="predict">
+        <p class="predict-q">Git Graph で，2025年2月の点（ベリーウォッチを作成）を押す．そのときの app.py の中身は，見られる？</p>
+        <div class="predict-options"><button type="button" data-right>見られる</button><button type="button">見られない（上書きされた）</button></div>
+        <div class="predict-answer" hidden><b>見られる</b>　コミットは，その時点の全部のファイルの写真．あとで変えても，前の写真は消えない<br><small>「見られない」を選んだら：⑥の「コミット＝その時点の，全部のファイルの写真」をもう一度</small></div>
+      </div>
+
+      <h3>問4（前任者の相談の記録）</h3>
+      <div class="predict">
+        <p class="predict-q">前任者の Issue #1 に足りなかった質問は？</p>
+        <div class="predict-options predict-long">
+          <button type="button">ア　1分ごとでよいですか？</button>
+          <button type="button" data-right>イ　記録を細かくして，何を確かめたいですか？</button>
+          <button type="button">ウ　センサーは何台ありますか？</button>
+        </div>
+        <div class="predict-answer" hidden><b>イ</b>　Issue には「1分ごとにしてほしい」（頼まれた形）だけで，何のためか（目的）がない．アは頼まれた形を確かめるだけ<br><small>ア・ウを選んだら：⑦の先輩のチャットをもう一度</small></div>
+      </div>
+      <div class="check-row">
+        <p class="done">4問の答えを確認</p>
+        <label class="check"><input type="checkbox" data-step="9"><span class="check-off">確認したら押す</span><span class="check-on">✓ 確認済</span></label>
       </div>
     </section>
 
     <section class="card finish" id="finish" hidden>
       <img src="https://raw.githubusercontent.com/KokiWakatsuki/berry-watch/main/static/images/farm.jpg" alt="">
       <span class="stamp">第6回 完了</span>
-      <h2>データと履歴を読めた</h2>
+      <h2>記録の形と履歴が読めた</h2>
       <ul class="goal">
-        <li>記録1件＝項目名付きのカード（辞書）</li>
-        <li>表＝カードの束，返事＝封筒の中身</li>
-        <li>履歴＝変更のアルバム</li>
+        <li>記録1件＝項目名と値（辞書）</li>
+        <li>表＝記録の束，JSON＝送るために文字にしたもの</li>
+        <li>履歴＝写真の連なり．いつ・誰の要望で・何を</li>
+        <li>園主への返事と，「何のために？」の質問</li>
       </ul>
     </section>
 
     <section class="card">
       <h2>終了</h2>
       <p class="closable">各ターミナルで Ctrl + C → VS Code・ブラウザを閉じる</p>
+      <p class="hint">今日はファイルを変えていない．ソース管理の数字なしのまま</p>
     </section>
 
   </main>

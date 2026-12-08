@@ -662,3 +662,29 @@ textarea.note:focus { outline: none; border-color: var(--blue); }
 /* 流れ図の分かれ道（True／False の2つの行き先を縦に並べる） */
 .flow-split { display: flex; flex-direction: column; gap: 6px; }
 .flow-split .flow-box b { font-size: 16px; }
+
+/* ===== 第5回以降の部品 ===== */
+
+/* 始める前に：VS Code の左下（つないでいる先と枝の名前）と，ソース管理の数字 */
+.ready-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; margin: 8px 0; padding: 6px 12px; border-radius: 6px; background: #1E2A32; color: #E6EDF0; font-family: "Consolas", "Menlo", monospace; font-size: 14px; }
+.ready-bar .mark { padding: 0 6px; outline: 2px solid var(--yellow); border-radius: 3px; }
+.ready-bar small { margin-left: auto; color: #B8C7C0; font-family: inherit; font-size: 12px; }
+
+/* for：名札が，値を1つずつ移る（段ごとに，名札の付く値が右へ） */
+.hop { display: flex; flex-direction: column; gap: 4px; width: fit-content; max-width: 100%; margin: 12px auto; }
+.hop-row { display: grid; grid-template-columns: 4.5em repeat(3, auto); align-items: end; gap: 16px; }
+.hop-n { padding-bottom: 10px; color: var(--gray); font-size: 13px; font-weight: bold; text-align: right; }
+.hop .tagval b { min-width: 76px; padding: 8px 12px; font-size: 20px; }
+.hop .tagval.off .tag-name, .hop .tagval.off .tag-string { visibility: hidden; }
+
+/* 「本日」の範囲（前の日と今日の0時から） */
+.day { display: grid; grid-template-columns: 1fr 2fr; gap: 6px; margin: 12px 0; text-align: center; }
+.day > div { padding: 10px 12px; border-radius: 10px; background: var(--background); line-height: 1.5; }
+.day > div.today { background: var(--green-light); outline: 2px solid var(--green); }
+.day small { display: block; color: var(--gray); font-size: 13px; }
+.day b { display: block; }
+
+/* 区切り：ここで止めてよい */
+.pause { margin: 28px 0; padding: 16px 20px; border: 2px dashed var(--green); border-radius: var(--radius); background: var(--green-light); }
+.pause h2 { margin: 0 0 6px; color: var(--green); font-size: 18px; }
+.pause p { margin: 6px 0; }

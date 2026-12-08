@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>第5回 本日の最高・最低 | メンター勉強会</title>
-  <link rel="stylesheet" href="../style.css?v=20261208a">
-  <link rel="stylesheet" href="../lesson.css?v=20261208a">
+  <link rel="stylesheet" href="../style.css?v=20261208b">
+  <link rel="stylesheet" href="../lesson.css?v=20261208b">
   <script src="../config.js?v=20261208a"></script>
   <script src="../gate.js?v=20261208a" data-lesson="05"></script>
 </head>
@@ -28,10 +28,19 @@
         <div class="progress-dots"><button class="dot" data-step="1">1</button></div>
       </div>
       <div class="progress-group"><span>読む</span>
-        <div class="progress-dots"><button class="dot" data-step="2">2</button><button class="dot" data-step="3">3</button><button class="dot" data-step="4">4</button></div>
+        <div class="progress-dots"><button class="dot" data-step="2">2</button><button class="dot" data-step="3">3</button><button class="dot" data-step="4">4</button><button class="dot" data-step="5">5</button></div>
+      </div>
+      <div class="progress-group"><span>返す</span>
+        <div class="progress-dots"><button class="dot" data-step="6">6</button></div>
       </div>
       <div class="progress-group"><span>書く</span>
-        <div class="progress-dots"><button class="dot" data-step="5">5</button></div>
+        <div class="progress-dots"><button class="dot" data-step="7">7</button></div>
+      </div>
+      <div class="progress-group"><span>読み直す</span>
+        <div class="progress-dots"><button class="dot" data-step="8">8</button></div>
+      </div>
+      <div class="progress-group"><span>確かめる</span>
+        <div class="progress-dots"><button class="dot" data-step="9">9</button></div>
       </div>
     </div>
     <div class="progress-count" id="progress-count"></div>
@@ -39,19 +48,51 @@
 
   <main class="page">
 
-    <section class="card hook">
-      <div class="flow">
-        <div class="flow-box"><small>3号棟の今日の記録</small><b>1440件</b></div>
-        <span class="flow-arrow">→</span>
-        <div class="flow-box"><small>カードに出るのは</small><b>最高・最低</b></div>
+    <!-- ===== 今日のチャット ===== -->
+    <h2 class="scene">今日の話：朝の一覧を見た園主から</h2>
+    <div class="chats">
+      <div class="chat farm">
+        <div class="chat-head">農園とのチャット <small>ひだまり農園 × 開発チーム</small></div>
+        <div class="chat-body">
+          <div class="msg"><img src="../images/people/owner.jpg" alt=""><div><span class="msg-name">園主</span><p class="msg-text">赤い札，10℃ で出るようになったね．ありがとう．</p></div></div>
+          <div class="msg"><img src="../images/people/owner.jpg" alt=""><div><span class="msg-name">園主</span><p class="msg-text">今朝6時に見たら，3号棟の本日最低が 9.6℃ だったんだ．札は正常だったけど．</p></div></div>
+          <div class="msg"><img src="../images/people/owner.jpg" alt=""><div><span class="msg-name">園主</span><p class="msg-text">夜中に一度 10℃ を切ってたってことだよね．これって何時ごろ？</p></div></div>
+        </div>
       </div>
-      <p class="hook-q">1440件から，1つを選ぶには？</p>
-    </section>
+      <div class="chat team">
+        <div class="chat-head">チーム内のチャット <small>開発チーム</small></div>
+        <div class="chat-body">
+          <div class="msg"><img src="../images/people/senpai.jpg" alt=""><div><span class="msg-name">先輩</span><p class="msg-text">10℃ の件，チームで確認して本番に入れた．園主さんへの連絡もしておいた．</p></div></div>
+          <div class="msg"><img src="../images/people/senpai.jpg" alt=""><div><span class="msg-name">先輩</span><p class="msg-text">手元はまだ 8℃ のまま．チームのリポジトリに移るときに届く．</p></div></div>
+          <div class="msg"><img src="../images/people/senpai.jpg" alt=""><div><span class="msg-name">先輩</span><p class="msg-text">最高・最低は app.py の <code>today_summary</code>，148行目の for で選んでる．</p></div></div>
+          <div class="msg"><img src="../images/people/senpai.jpg" alt=""><div><span class="msg-name">先輩</span><p class="msg-text">時刻は今は返してない．</p></div></div>
+          <div class="msg"><img src="../images/people/senpai.jpg" alt=""><div><span class="msg-name">先輩</span><p class="msg-text">園主さんに返す前に，選び方を読んでおいて．</p></div></div>
+          <div class="msg me"><span class="avatar-me">自分</span><div><span class="msg-name">自分</span><p class="msg-text">読んでおきます．</p></div></div>
+        </div>
+      </div>
+    </div>
+    <p class="chat-note">先輩の言葉は，今は分からなくてよい．最後（⑧）にもう一度読む</p>
 
-    <aside class="memo person">
-      <img src="../images/people/senpai.jpg" alt="">
-      <div><b>先輩｜引き継ぎ 2</b><p>人なら目で探す．<br>プログラムは，1枚ずつ比べるだけ．</p></div>
-    </aside>
+    <!-- ===== 今日の問い ===== -->
+    <section class="card hook">
+      <div class="compare">
+        <figure>
+          <div class="hc">
+            <img src="https://raw.githubusercontent.com/KokiWakatsuki/berry-watch/main/static/images/strawberry.jpg" alt="">
+            <div class="hc-body">
+              <div class="hc-head"><span>3号棟</span><span class="hc-badge">正常</span></div>
+              <div class="hc-temp">10.8℃</div>
+              <div class="hc-time">本日最高 12.1℃　<b>本日最低 9.6℃</b></div>
+              <div class="hc-time">測定：06:00</div>
+            </div>
+          </div>
+          <figcaption>朝6時の3号棟のカード</figcaption>
+        </figure>
+        <figure><div class="unknown">？</div><figcaption>9.6℃ だったのは何時？</figcaption></figure>
+      </div>
+      <p class="hook-q">「本日最低」は，たくさんの記録から<br>どうやって1つを選んでいる？</p>
+      <p class="hint">起動（①）→ 選び方を読む（②③④）→ アプリの中（⑤）→ 園主に返す（⑥）→ 書く（⑦）</p>
+    </section>
 
     <!-- ===== ① 起動 ===== -->
     <section class="card" id="step-1">
@@ -60,107 +101,148 @@
         <h2>アプリの起動</h2>
         <span class="where vs">VS Code</span>
       </div>
-      <p class="hint">サーバーもセンサーも，VS Code の下のターミナルで</p>
-      <details>
-        <summary>画面の見本（どこに打つ？）</summary>
-        <div class="detail-body">
-      <div class="vsc">
-        <div class="vsc-bar">berry-watch [WSL: Ubuntu] - Visual Studio Code</div>
-        <div class="vsc-main">
-          <div class="vsc-icons"><span class="on">▤</span><span>⌕</span><span>⑂</span><span>▷</span><span>⊞</span></div>
-          <div class="vsc-side">BERRY-WATCH<br>▸ data<br>▸ static<br>app.py<br>sensor.py</div>
-          <div class="vsc-editor"><span class="cl">ファイルの中身</span></div>
-        </div>
-        <div class="vsc-term">
-          <div class="vsc-term-bar"><span>ターミナル</span><span><span class="mark">＋</span> ∨ 🗑 ✕</span></div>
-          <div class="vsc-term-body">
-<pre class="out">名前@PC名:~/berry-watch$ python3 sensor.py
-1号棟：10.2℃，75.3% を送信</pre>
-            <div class="vsc-tabs">bash<br><span class="on">bash</span></div>
-          </div>
-        </div>
-        <div class="vsc-status">&gt;&lt; WSL: Ubuntu　　main</div>
-      </div>
-          <p class="caption">下のターミナル：1つ目＝サーバー，2つ目＝センサー（右の一覧で切り替え）</p>
-        </div>
-      </details>
       <ol class="actions" style="--step: '1'">
+        <li><p>タスクバーの VS Code で開く → 左下に「WSL: Ubuntu」，左に <code>app.py</code></p></li>
         <li>
-          <p>Ubuntu で実行 → VS Code が開く</p>
-          <div class="cmd"><code data-tip="アプリのフォルダに移動し，VS Code で開く／開いたら Ubuntu の画面は閉じてよい">cd ~/berry-watch && code .</code><button class="copy">コピー</button></div>
+          <p>始める前に，手元をそろえる：左下の枝の名前が <b>main</b>，左端のソース管理の印に<b>数字なし</b></p>
+          <div class="ready-bar"><span class="mark">&gt;&lt; WSL: Ubuntu</span><span class="mark">⑂ main</span><small>VS Code の左下</small></div>
+          <details>
+            <summary>違うとき（ソース管理に数字・main 以外）</summary>
+            <div class="detail-body">
+              <p><b>ソース管理の印に数字</b>（例：1）<br>→ 前に試した変更が残っている．ソース管理を開き，ファイルの右の ↶（変更を破棄）→「ファイルの破棄」．数字が消えたら完了</p>
+              <div class="sc-mock" aria-hidden="true">
+                <div class="sc-icons"><span>▤</span><span>⌕</span><span class="on">⑂</span><span>▷</span><span>⊞</span></div>
+                <div class="sc-panel">
+                  <div class="sc-title">ソース管理</div>
+                  <div class="sc-group">変更 <span class="sc-n">1</span></div>
+                  <div class="sc-file"><span>app.py</span><span class="sc-acts"><span class="on">↶</span><span>＋</span></span><span class="sc-m">M</span></div>
+                </div>
+                <div class="sc-note"><span>① 3つ目の印</span><span>② ↶ を押す</span></div>
+              </div>
+              <p class="hint">残っていると，あとでチームの変更を取り込むときに止まる．今日はファイルを変えないので，数字なしのまま終わる</p>
+              <p><b>左下が main 以外</b>，または<b>見覚えのないファイル</b>が出ている<br>→ メンターと確認</p>
+            </div>
+          </details>
         </li>
         <li>
-          <p>メニュー「ターミナル」→「新しいターミナル」（1つ目＝サーバー）</p>
-          <div class="cmd"><code data-tip="アプリを起動／Application startup complete. で完了">docker compose up</code><button class="copy">コピー</button></div>
+          <p><span class="keys">Ctrl + Shift + @</span> でターミナル A（アプリ）</p>
+          <div class="cmd"><code data-tip="アプリを起動">docker compose up</code><button class="copy">コピー</button></div>
+          <p class="hint">最後に <code>Application startup complete.</code> と出たら起動できた．A は動かしたままにする</p>
         </li>
         <li>
-          <p>ターミナル右上の <b>＋</b>（2つ目＝センサー）</p>
+          <p>もう一度 <span class="keys">Ctrl + Shift + @</span> でターミナル B（センサーの代わりに温度を送る）</p>
           <div class="cmd"><code data-tip="センサーの代わりを起動">python3 sensor.py</code><button class="copy">コピー</button></div>
         </li>
-        <li>
-          <p>ブラウザで <a href="http://localhost:8000" target="_blank">localhost:8000</a></p>
-        </li>
+        <li><p>ブラウザで <a href="http://localhost:8000" target="_blank">localhost:8000</a></p></li>
       </ol>
+      <details>
+        <summary>初めてのとき：画面の見本と，動いているかの見分け方</summary>
+        <div class="detail-body">
+          <div class="vsc">
+            <div class="vsc-bar">berry-watch [WSL: Ubuntu] - Visual Studio Code</div>
+            <div class="vsc-main">
+              <div class="vsc-icons"><span class="on">▤</span><span>⌕</span><span>⑂</span><span>▷</span><span>⊞</span></div>
+              <div class="vsc-side">BERRY-WATCH<br>▸ data<br>▸ static<br>app.py<br>sensor.py</div>
+              <div class="vsc-editor"><span class="cl">ファイルの中身</span></div>
+            </div>
+            <div class="vsc-term">
+              <div class="vsc-term-bar"><span>ターミナル</span><span>＋ ∨ 🗑 ✕</span></div>
+              <div class="vsc-term-body">
+<pre class="out">名前@PC名:~/berry-watch$ python3 sensor.py
+1号棟：10.2℃，75.3% を送信</pre>
+                <div class="vsc-tabs">A アプリ<br><span class="on">B センサー</span></div>
+              </div>
+            </div>
+            <div class="vsc-status"><span class="mark">&gt;&lt; WSL: Ubuntu</span>　⑂ main　<span class="ts2-tag">開けたら，ここを確認</span></div>
+          </div>
+          <p class="hint">タスクバーにないときは，検索で開いて，右クリック →「タスク バーにピン留めする」．次からはタスクバーで開ける</p>
+          <p class="hint">英字キーボードは Ctrl + Shift + `．メニュー「ターミナル」→「新しいターミナル」でも開ける</p>
+          <p class="hint">B に <code>1号棟：10.2℃，75.3% を送信</code> のような行が8棟分出たら動いている（温度は毎回違う）．ターミナルの一覧は，上が A，下が B</p>
+          <p class="hint">localhost:8000＝自分の PC で動くアプリのアドレス．起動直後は「記録なし」の棟があってもよい（センサーが送ると出る）</p>
+        </div>
+      </details>
       <details>
         <summary>うまくいかないとき</summary>
         <div class="detail-body">
-          <p><b>No such file or directory</b><br>→ アプリが未取得．第2回の「アプリの取得」から</p>
-          <p><b>左下に「WSL: Ubuntu」が出ない</b><br>→ VS Code を閉じて，1-1 をもう一度</p>
+          <p><b>No such file or directory</b><br>→ 開いている場所が違うか，アプリが未取得．下の「WSL: Ubuntu が出ない」と同じ開き方で開き直す．それでも出るときは，第2回の「アプリの取得」から</p>
+          <p><b>左下に「WSL: Ubuntu」が出ない</b><br>→ スタートで「Ubuntu」を開き，次を実行</p>
+          <div class="cmd"><code data-tip="アプリのフォルダに移動し，VS Code で開く／開いたら Ubuntu の画面は閉じてよい">cd ~/berry-watch &amp;&amp; code .</code><button class="copy">コピー</button></div>
           <p><b>permission denied</b>（docker）→ メンターと確認</p>
         </div>
       </details>
       <div class="check-row">
-        <p class="done">8棟の温度の表示</p>
+        <p class="done">左下が main，ソース管理に数字なし，8棟の温度の表示</p>
         <label class="check"><input type="checkbox" data-step="1"><span class="check-off">確認したら押す</span><span class="check-on">✓ 確認済</span></label>
       </div>
     </section>
 
+    <aside class="memo person">
+      <img src="../images/people/senpai.jpg" alt="">
+      <div><b>先輩</b><p>アプリの中を読む前に，読み方を2つ．<br>リストと for．</p></div>
+    </aside>
+
+    <!-- ===== ② リスト ===== -->
     <section class="card" id="step-2">
       <div class="step-head">
         <span class="step-num">2</span>
-        <h2>リスト＝棚に並んだカード</h2>
-        
+        <h2>リスト＝番号の付いた並び</h2>
       </div>
+      <p class="lead">3号棟の夜の温度を，3つ並べる</p>
       <div class="picture">
         <div class="overlay">
-          <img src="../images/05/concept_list.jpg" alt="棚に並んだ3枚のカード">
-          <span class="on-pic big" style="left:22%; top:42%;">9.0</span><span class="on-pic big" style="left:50%; top:42%;">7.0</span><span class="on-pic big" style="left:78%; top:42%;">11.0</span>
+          <img src="../images/05/concept_list.jpg" alt="台の上に並んだ3枚のカード">
+          <span class="on-pic big" style="left:22%; top:42%;">10.4</span><span class="on-pic big" style="left:50%; top:42%;">9.6</span><span class="on-pic big" style="left:78%; top:42%;">10.1</span>
         </div>
-        <div class="picture-labels"><span class="chip"><code>[0]</code>9.0</span><span class="chip"><code>[1]</code>7.0</span><span class="chip"><code>[2]</code>11.0</span></div>
+        <div class="picture-labels"><span class="chip"><code>[0]</code>10.4</span><span class="chip"><code>[1]</code>9.6</span><span class="chip"><code>[2]</code>10.1</span></div>
       </div>
-<div class="code"><span class="line">temperatures = [9.0, 7.0, 11.0]</span><span class="line">print(temperatures[1])</span></div>
-      <p class="hint">番号は 0 から</p>
+<div class="code"><span class="line">temps = [10.4, 9.6, 10.1]</span><span class="line">print(temps[1])</span></div>
+      <div class="terms">
+        <div class="term-row"><code>[10.4, 9.6, 10.1]</code><span>リスト．値を順に並べたもの．temps は，この並びに付けた名前</span></div>
+        <div class="term-row"><code>temps[1]</code><span>temps の <b>1番</b>の値．Python の番号は <b>0 から</b></span></div>
+      </div>
       <div class="predict">
         <p class="predict-q">画面に出るのは？</p>
-        <div class="predict-options"><button type="button">9.0</button><button type="button" data-right>7.0</button><button type="button">11.0</button></div>
-        <div class="predict-answer" hidden><b>7.0</b>　[0] が 9.0，[1] が 7.0</div>
+        <div class="predict-options"><button type="button">10.4</button><button type="button" data-right>9.6</button><button type="button">10.1</button></div>
+        <div class="predict-answer" hidden><b>9.6</b>　番号は 0 から．[0] が 10.4，[1] が 9.6<br><small>10.4 を選んだら：「1番目」と数える日本語とずれる所．番号は 0 から</small></div>
       </div>
-
       <div class="check-row">
         <p class="done">答えを確認</p>
         <label class="check"><input type="checkbox" data-step="2"><span class="check-off">確認したら押す</span><span class="check-on">✓ 確認済</span></label>
       </div>
     </section>
 
+    <!-- ===== ③ for ===== -->
     <section class="card" id="step-3">
       <div class="step-head">
         <span class="step-num">3</span>
-        <h2>for＝1枚ずつ流れてくる</h2>
-        
+        <h2>for＝名札が，値を1つずつ移る</h2>
       </div>
-      <div class="picture">
-        <div class="overlay">
-          <img src="../images/05/concept_for.jpg" alt="流れてくるカードを1枚ずつ比べるいちご">
-          <span class="on-pic big blue" style="left:50%; top:35%;">9.0</span><span class="on-pic big" style="left:48%; top:66%;">7.0</span><span class="on-pic big" style="left:67%; top:66%;">11.0</span><span class="on-pic big" style="left:86%; top:66%;">…</span><span class="on-pic label blue-l" style="left:52%; top:14%;">highest（手に持つ）</span><span class="on-pic label" style="left:52%; top:94%;">t（次に来る）</span>
-        </div>
+      <p class="lead">t という名札が，並びの値に順に付いていく</p>
+      <div class="hop" aria-label="1回目は 10.4，2回目は 9.6，3回目は 10.1 に t の名札">
+        <div class="hop-row"><span class="hop-n">1回目</span><div class="tagval"><span class="tag-name">t</span><span class="tag-string"></span><b>10.4</b></div><div class="tagval off"><span class="tag-name">t</span><span class="tag-string"></span><b>9.6</b></div><div class="tagval off"><span class="tag-name">t</span><span class="tag-string"></span><b>10.1</b></div></div>
+        <div class="hop-row"><span class="hop-n">2回目</span><div class="tagval off"><span class="tag-name">t</span><span class="tag-string"></span><b>10.4</b></div><div class="tagval"><span class="tag-name">t</span><span class="tag-string"></span><b>9.6</b></div><div class="tagval off"><span class="tag-name">t</span><span class="tag-string"></span><b>10.1</b></div></div>
+        <div class="hop-row"><span class="hop-n">3回目</span><div class="tagval off"><span class="tag-name">t</span><span class="tag-string"></span><b>10.4</b></div><div class="tagval off"><span class="tag-name">t</span><span class="tag-string"></span><b>9.6</b></div><div class="tagval"><span class="tag-name">t</span><span class="tag-string"></span><b>10.1</b></div></div>
       </div>
-      <p>大きいカードが来たら持ち替える．「次へ」で1行ずつ</p>
+      <p class="lead">最初の1つを仮の最低にして，1つずつ比べる</p>
+<div class="code"><span class="line">temps = [10.4, 9.6, 10.1]</span><span class="line">lowest = temps[0]</span><span class="line"><span class="k">for</span> t <span class="k">in</span> temps:</span><span class="line">    <span class="k">if</span> t &lt; lowest:</span><span class="line">        lowest = t</span><span class="line">print(lowest)</span></div>
+      <div class="terms">
+        <div class="term-row"><code>for t in temps:</code><span>temps の値に，順に t という名前を付け，その下のインデントした行をくり返す</span></div>
+        <div class="term-row"><code>lowest = t</code><span>今までより低い値が来たら，lowest をその値に付け替える（持ち替え）</span></div>
+        <div class="term-row"><code>print(lowest)</code><span>インデントが戻った行．値が尽きて for を抜けたあと，1回だけ実行</span></div>
+      </div>
+      <div class="predict">
+        <p class="predict-q">画面に出るのは？</p>
+        <div class="predict-options"><button type="button">10.4</button><button type="button" data-right>9.6</button><button type="button">10.1</button><button type="button">10.4 と 9.6 と 10.1</button></div>
+        <div class="predict-answer" hidden><b>9.6</b>　3つの中で一番低い値．print は for の外なので1回だけ．「次へ」で1行ずつ確かめる</div>
+      </div>
       <div class="trace">
         <div class="trace-body">
-          <div class="code trace-code"><span class="line">temperatures = [9.0, 7.0, 11.0]</span><span class="line">highest = temperatures[0]</span><span class="line"><span class="k">for</span> t <span class="k">in</span> temperatures:</span><span class="line">    <span class="k">if</span> t &gt; highest:</span><span class="line">        highest = t</span><span class="line">print(highest)</span></div>
+          <div class="code trace-code"><span class="line">temps = [10.4, 9.6, 10.1]</span><span class="line">lowest = temps[0]</span><span class="line"><span class="k">for</span> t <span class="k">in</span> temps:</span><span class="line">    <span class="k">if</span> t &lt; lowest:</span><span class="line">        lowest = t</span><span class="line">print(lowest)</span></div>
           <div class="trace-side">
-            <h4>箱の中身</h4>
+            <h4>名前と値</h4>
             <div class="trace-vars"></div>
+            <h4>画面に出たもの</h4>
+            <pre class="trace-screen"></pre>
           </div>
         </div>
         <p class="trace-note"></p>
@@ -171,154 +253,412 @@
           <span class="trace-count"></span>
         </div>
         <script type="application/json" class="trace-steps">[
-          {"line": 1, "vars": {"temperatures": "[9.0, 7.0, 11.0]"}, "changed": ["temperatures"], "note": "3枚のカードを棚に"},
-          {"line": 2, "vars": {"temperatures": "[9.0, 7.0, 11.0]", "highest": "9.0"}, "changed": ["highest"], "note": "ひとまず先頭の 9.0 を持つ"},
-          {"line": 3, "vars": {"temperatures": "[9.0, 7.0, 11.0]", "highest": "9.0", "t": "9.0"}, "changed": ["t"], "note": "1枚目が来た：9.0"},
-          {"line": 4, "vars": {"temperatures": "[9.0, 7.0, 11.0]", "highest": "9.0", "t": "9.0"}, "note": "9.0 > 9.0？ → いいえ．持ち替えない"},
-          {"line": 3, "vars": {"temperatures": "[9.0, 7.0, 11.0]", "highest": "9.0", "t": "7.0"}, "changed": ["t"], "note": "2枚目が来た：7.0"},
-          {"line": 4, "vars": {"temperatures": "[9.0, 7.0, 11.0]", "highest": "9.0", "t": "7.0"}, "note": "7.0 > 9.0？ → いいえ"},
-          {"line": 3, "vars": {"temperatures": "[9.0, 7.0, 11.0]", "highest": "9.0", "t": "11.0"}, "changed": ["t"], "note": "3枚目が来た：11.0"},
-          {"line": 4, "vars": {"temperatures": "[9.0, 7.0, 11.0]", "highest": "9.0", "t": "11.0"}, "note": "11.0 > 9.0？ → はい"},
-          {"line": 5, "vars": {"temperatures": "[9.0, 7.0, 11.0]", "highest": "11.0", "t": "11.0"}, "changed": ["highest"], "note": "11.0 に持ち替える"},
-          {"line": 6, "vars": {"temperatures": "[9.0, 7.0, 11.0]", "highest": "11.0", "t": "11.0"}, "note": "カードが尽きた → 持っている 11.0 が最高"}
+          {"line": 0, "vars": {}, "note": "「次へ」で，1行目から順に実行"},
+          {"line": 1, "vars": {"temps": "[10.4, 9.6, 10.1]"}, "changed": ["temps"], "note": "3つの温度の並びに，temps という名前を付ける"},
+          {"line": 2, "vars": {"temps": "[10.4, 9.6, 10.1]", "lowest": "10.4"}, "changed": ["lowest"], "note": "最初の値 10.4 を，仮の最低にする"},
+          {"line": 3, "vars": {"temps": "[10.4, 9.6, 10.1]", "lowest": "10.4", "t": "10.4"}, "changed": ["t"], "note": "t の名札が，1つ目の値 10.4 に付く"},
+          {"line": 4, "vars": {"temps": "[10.4, 9.6, 10.1]", "lowest": "10.4", "t": "10.4"}, "note": "10.4 < 10.4？ → False．持ち替えない"},
+          {"line": 3, "vars": {"temps": "[10.4, 9.6, 10.1]", "lowest": "10.4", "t": "9.6"}, "changed": ["t"], "note": "t の名札が，次の値 9.6 に移る"},
+          {"line": 4, "vars": {"temps": "[10.4, 9.6, 10.1]", "lowest": "10.4", "t": "9.6"}, "note": "9.6 < 10.4？ → True"},
+          {"line": 5, "vars": {"temps": "[10.4, 9.6, 10.1]", "lowest": "9.6", "t": "9.6"}, "changed": ["lowest"], "note": "lowest を 9.6 に付け替える（持ち替え）"},
+          {"line": 3, "vars": {"temps": "[10.4, 9.6, 10.1]", "lowest": "9.6", "t": "10.1"}, "changed": ["t"], "note": "t の名札が，次の値 10.1 に移る"},
+          {"line": 4, "vars": {"temps": "[10.4, 9.6, 10.1]", "lowest": "9.6", "t": "10.1"}, "note": "10.1 < 9.6？ → False．持ち替えない"},
+          {"line": 6, "vars": {"temps": "[10.4, 9.6, 10.1]", "lowest": "9.6", "t": "10.1"}, "out": "9.6", "note": "値が尽きたので for を抜ける．インデントが戻った print を1回だけ実行"}
         ]</script>
       </div>
       <div class="predict">
-        <p class="predict-q">4行目の <code>&gt;</code> を <code>&lt;</code> にしたら？</p>
-        <div class="predict-options"><button type="button">11.0</button><button type="button" data-right>7.0</button><button type="button">9.0</button></div>
-        <div class="predict-answer" hidden><b>7.0</b>　小さいカードに持ち替える → 最低</div>
+        <p class="predict-q">4行目の <code>&lt;</code> を <code>&gt;</code> にしたら，画面に出るのは？</p>
+        <div class="predict-options"><button type="button" data-right>10.4</button><button type="button">9.6</button><button type="button">10.1</button></div>
+        <div class="predict-answer" hidden><b>10.4</b>　大きい値が来たら持ち替える＝最高を選ぶ．比べる向きを変えるだけで，最高と最低が入れ替わる</div>
       </div>
-
       <div class="check-row">
-        <p class="done">最後まで追った</p>
+        <p class="done">「次へ」で最後まで追った</p>
         <label class="check"><input type="checkbox" data-step="3"><span class="check-off">確認したら押す</span><span class="check-on">✓ 確認済</span></label>
       </div>
     </section>
 
+    <!-- ===== ④ 最初を 0 にすると ===== -->
     <section class="card" id="step-4">
       <div class="step-head">
         <span class="step-num">4</span>
-        <h2>アプリの中の最高・最低</h2>
-        <span class="where vs">VS Code</span>
+        <h2>最初を 0 にすると？</h2>
       </div>
-      <p>アプリのカードは，数だけでなく記録1件（時刻・温度・湿度）</p>
-      <div class="flow">
-        <div class="flow-box"><small>記録カード1枚 ＝ row</small><b style="font-size:16px;">06:30　<span style="color:var(--blue);">7.2℃</span>　88%</b></div>
-        <span class="flow-arrow">→</span>
-        <div class="flow-box"><small>温度の欄だけ</small><b style="color:var(--blue);">row["temperature"]</b></div>
+      <p>2行目の仮の最低を，<code>temps[0]</code> ではなく <code>0</code> にした</p>
+<div class="code"><span class="line">temps = [10.4, 9.6, 10.1]</span><span class="line is-mark">lowest = 0</span><span class="line"><span class="k">for</span> t <span class="k">in</span> temps:</span><span class="line">    <span class="k">if</span> t &lt; lowest:</span><span class="line">        lowest = t</span><span class="line">print(lowest)</span></div>
+      <div class="predict">
+        <p class="predict-q">画面に出るのは？</p>
+        <div class="predict-options"><button type="button">9.6</button><button type="button" data-right>0</button><button type="button">10.4</button></div>
+        <div class="predict-answer" hidden><b>0</b>　どの値も 0 より小さくない（t &lt; 0 はいつも False）．一度も持ち替えず，0 のまま</div>
       </div>
-      <p><code>app.py</code> で Ctrl + F →「highest」</p>
-<span class="code-file">app.py（today_summary）</span>
-<div class="code"><span class="line">    highest = today_rows[0][<span class="s">"temperature"</span>]</span><span class="line">    lowest = today_rows[0][<span class="s">"temperature"</span>]</span><span class="line is-mark">    <span class="k">for</span> row <span class="k">in</span> today_rows:</span><span class="line is-mark">        <span class="k">if</span> row[<span class="s">"temperature"</span>] &gt; highest:</span><span class="line is-mark">            highest = row[<span class="s">"temperature"</span>]</span><span class="line">        <span class="k">if</span> row[<span class="s">"temperature"</span>] &lt; lowest:</span><span class="line">            lowest = row[<span class="s">"temperature"</span>]</span></div>
-      <div class="flow">
-        <div class="flow-box"><small>today_rows</small><b>今日の記録</b></div><span class="flow-arrow">→</span>
-        <div class="flow-box"><small>for で1件ずつ</small><b>&gt; と &lt;</b></div><span class="flow-arrow">→</span>
-        <div class="flow-box"><small>カード</small><b>最高・最低</b></div>
+      <div class="case2">
+        <div class="case2-col">
+          <span class="case2-tag">0 から</span>
+          <div class="code"><span class="line">lowest = 0</span></div>
+          <p><b>本日最低 0℃</b></p>
+          <small>ハウスの温度は 0℃ より上．並びにない，ありえない値</small>
+        </div>
+        <div class="case2-col const">
+          <span class="case2-tag">最初の値から</span>
+          <div class="code"><span class="line">lowest = temps[0]</span></div>
+          <p><b>本日最低 9.6℃</b></p>
+          <small>仮の答えは，並びの中の本物の値</small>
+        </div>
       </div>
-      <p class="hint"><code>row["temperature"]</code>：その記録の温度．1回の for で，最高と最低を同時に</p>
-
+      <p class="hint">最初の1つを仮の答えにすれば，どんな温度の並びでも，答えは並びの中の値になる</p>
       <div class="check-row">
-        <p class="done">黄色の3行＝ ③ と同じ形</p>
+        <p class="done">0 から始めると，どうなるかを確認</p>
         <label class="check"><input type="checkbox" data-step="4"><span class="check-off">確認したら押す</span><span class="check-on">✓ 確認済</span></label>
       </div>
     </section>
 
-    <section class="card practice" id="step-5">
+    <aside class="memo person">
+      <img src="../images/people/senpai.jpg" alt="">
+      <div><b>先輩</b><p>読み方が分かったら，アプリの中の本日最低を見に行こう．</p></div>
+    </aside>
+
+    <!-- ===== ⑤ アプリの中 ===== -->
+    <section class="card" id="step-5">
       <div class="step-head">
         <span class="step-num">5</span>
-        <h2>最高を求める</h2>
+        <h2>アプリの中の本日最低</h2>
+        <span class="where vs">VS Code</span>
       </div>
-      <p class="hint">入力は受け取り済み（temperatures にリストで）．続きを書く</p>
+      <p><code>app.py</code> で Ctrl + F →「lowest」</p>
+<span class="code-file">app.py（144〜152行目）</span>
+<div class="code"><span class="line">    <span class="c"># 4. 最新の記録と，本日の最高・最低を求める</span></span><span class="line">    latest = today_rows[-1]</span><span class="line">    highest = today_rows[0][<span class="s">"temperature"</span>]</span><span class="line is-mark">    lowest = today_rows[0][<span class="s">"temperature"</span>]</span><span class="line is-mark">    <span class="k">for</span> row <span class="k">in</span> today_rows:</span><span class="line">        <span class="k">if</span> row[<span class="s">"temperature"</span>] &gt; highest:</span><span class="line">            highest = row[<span class="s">"temperature"</span>]</span><span class="line is-mark">        <span class="k">if</span> row[<span class="s">"temperature"</span>] &lt; lowest:</span><span class="line is-mark">            lowest = row[<span class="s">"temperature"</span>]</span></div>
+      <p class="lead">③と同じ形．名前が違うだけ</p>
+      <div class="terms">
+        <div class="term-row"><code>today_rows</code><span>本日の記録の並び（③の temps）</span></div>
+        <div class="term-row"><code>row</code><span>記録に1件ずつ移る名札（③の t）</span></div>
+        <div class="term-row"><code>row["temperature"]</code><span>その記録の温度．記録1件には時刻・温度・湿度があり，項目名で温度を取り出す</span></div>
+        <div class="term-row"><code>today_rows[0][…]</code><span>最初の記録の温度を，仮の最低にする（③の2行目）</span></div>
+      </div>
+      <p class="hint">1回の for で，<code>&gt;</code> で最高，<code>&lt;</code> で最低を一緒に選ぶ</p>
 
-      <h3>問1　本日の最高</h3>
-      <p>温度のリストから最高を出力．<code>max( )</code> は使わない</p>
+      <p class="lead">「本日」は，いつから？</p>
+<span class="code-file">app.py（128・137行目）</span>
+<div class="code"><span class="line">    today = datetime.now().strftime(<span class="s">"%Y-%m-%d"</span>)</span><span class="line is-dim">    …</span><span class="line">        <span class="k">if</span> row[<span class="s">"measured_at"</span>].startswith(today):</span></div>
+      <div class="terms">
+        <div class="term-row"><code>today</code><span>今日の日付．例：2026-12-08</span></div>
+        <div class="term-row"><code>row["measured_at"]</code><span>その記録の測定日時．例：2026-12-08 03:40</span></div>
+        <div class="term-row"><code>.startswith(today)</code><span>今日の日付で始まる？　始まる記録だけを today_rows に集める</span></div>
+      </div>
+      <div class="day">
+        <div><small>12月7日</small><b>23:50　9.4℃</b><small>前の日．入らない</small></div>
+        <div class="today"><small>12月8日の本日</small><b>0:00 から，見た時点まで</b><small>朝6時に見たら，0:00〜6:00 の記録</small></div>
+      </div>
+      <div class="predict">
+        <p class="predict-q">12月7日の 23:50 に 9.4℃ だった．12月8日の朝6時に見た「本日最低」は 9.4℃？</p>
+        <div class="predict-options"><button type="button">9.4℃ になる</button><button type="button" data-right>ならない</button></div>
+        <div class="predict-answer" hidden><b>ならない</b>　23:50 の記録は「2026-12-07」で始まる．本日は 0:00 からなので，前の日の夜は入らない</div>
+      </div>
+
+      <p class="lead">アプリが画面に返すもの</p>
+<span class="code-file">app.py（155〜164行目）</span>
+<div class="code"><span class="line">    <span class="c"># 5. 集計結果を返す</span></span><span class="line">    <span class="k">return</span> {</span><span class="line">        <span class="s">"house_id"</span>: house_id,</span><span class="line">        <span class="s">"has_data"</span>: True,</span><span class="line is-mark">        <span class="s">"measured_at"</span>: latest[<span class="s">"measured_at"</span>],</span><span class="line">        <span class="s">"temperature"</span>: latest[<span class="s">"temperature"</span>],</span><span class="line">        <span class="s">"humidity"</span>: latest[<span class="s">"humidity"</span>],</span><span class="line">        <span class="s">"max"</span>: highest,</span><span class="line is-mark">        <span class="s">"min"</span>: lowest,</span><span class="line">        <span class="s">"is_cold"</span>: latest[<span class="s">"temperature"</span>] &lt; COLD_LIMIT,</span><span class="line">    }</span></div>
+      <div class="predict">
+        <p class="predict-q">カードの「測定：06:00」は，何の時刻？</p>
+        <div class="predict-options predict-long"><button type="button">本日最低（9.6℃）の記録の時刻</button><button type="button" data-right>最新の記録の時刻</button></div>
+        <div class="predict-answer" hidden><b>最新の記録</b>　<code>latest</code>＝<code>today_rows[-1]</code>（並びの最後＝一番新しい記録）．返すのは最低の<b>値</b>（<code>"min"</code>）だけで，最低の時刻は返していない</div>
+      </div>
+      <div class="check-row">
+        <p class="done">黄色の行を発見．本日は 0:00 から．最低の時刻は返していない</p>
+        <label class="check"><input type="checkbox" data-step="5"><span class="check-off">確認したら押す</span><span class="check-on">✓ 確認済</span></label>
+      </div>
+    </section>
+
+    <!-- ===== ⑥ 園主に返す ===== -->
+    <section class="card" id="step-6">
+      <div class="step-head">
+        <span class="step-num">6</span>
+        <h2>園主に返す</h2>
+      </div>
+      <div class="chat farm">
+        <div class="chat-head">農園とのチャット <small>ひだまり農園 × 開発チーム</small></div>
+        <div class="chat-body">
+          <div class="msg"><img src="../images/people/owner.jpg" alt=""><div><span class="msg-name">園主</span><p class="msg-text">夜中に一度 10℃ を切ってたってことだよね．これって何時ごろ？</p></div></div>
+        </div>
+      </div>
+      <div class="predict">
+        <p class="predict-q">園主に伝わる返事は，どれ？</p>
+        <div class="predict-options predict-long">
+          <button type="button">ア　本日最低は today_summary の for で選んでいて，時刻は返していません．</button>
+          <button type="button">イ　朝6時ごろです．カードの測定時刻が 06:00 でした．</button>
+          <button type="button" data-right>ウ　ご質問ありがとうございます．本日最低は，0時から見た時点までで一番低かった温度です．今の画面では，それが何時だったかは出ません．時刻も出せるか，チームで確認して今週中にご連絡します．</button>
+        </div>
+        <div class="predict-answer" hidden><b>ウ</b>　アは園主に通じない言葉．イは間違い（06:00 は最新の記録の時刻）．ウは「本日」がいつからと，今の画面で分かること・分からないことを，園主の言葉で返している</div>
+      </div>
+      <p class="hint">ウを園主に送ると</p>
+      <div class="chats">
+        <div class="chat farm">
+          <div class="chat-head">農園とのチャット <small>ひだまり農園 × 開発チーム</small></div>
+          <div class="chat-body">
+            <div class="msg"><img src="../images/people/owner.jpg" alt=""><div><span class="msg-name">園主</span><p class="msg-text">そうか，0時からなんだね．</p></div></div>
+            <div class="msg"><img src="../images/people/owner.jpg" alt=""><div><span class="msg-name">園主</span><p class="msg-text">何時ごろ下がるのか分かると，暖房の効き具合が見えて助かるんだ．よろしく．</p></div></div>
+          </div>
+        </div>
+        <div class="chat team">
+          <div class="chat-head">チーム内のチャット <small>開発チーム</small></div>
+          <div class="chat-body">
+            <div class="msg"><img src="../images/people/senpai.jpg" alt=""><div><span class="msg-name">先輩</span><p class="msg-text">いい返し方．「本日」がいつからかを先に言えたのがいい．</p></div></div>
+            <div class="msg"><img src="../images/people/senpai.jpg" alt=""><div><span class="msg-name">先輩</span><p class="msg-text">記録には1件ずつ時刻が残ってる．</p></div></div>
+            <div class="msg"><img src="../images/people/senpai.jpg" alt=""><div><span class="msg-name">先輩</span><p class="msg-text">最低を持ち替えるときに，その記録の時刻も一緒に覚えれば出せる．</p></div></div>
+            <div class="msg"><img src="../images/people/senpai.jpg" alt=""><div><span class="msg-name">先輩</span><p class="msg-text">入れるかどうかは，ほかの頼みと並べてチームで決めよう．まずは手元で書いてみて．</p></div></div>
+            <div class="msg me"><span class="avatar-me">自分</span><div><span class="msg-name">自分</span><p class="msg-text">やってみます．</p></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="check-row">
+        <p class="done">園主への返事を選んだ</p>
+        <label class="check"><input type="checkbox" data-step="6"><span class="check-off">確認したら押す</span><span class="check-on">✓ 確認済</span></label>
+      </div>
+    </section>
+
+    <aside class="memo person">
+      <img src="../images/people/senpai.jpg" alt="">
+      <div><b>先輩</b><p>まず最低だけ（問1）．<br>次に，時刻も一緒に（問2）．</p></div>
+    </aside>
+
+    <!-- ===== ⑦ 書く ===== -->
+    <section class="card practice" id="step-7">
+      <div class="step-head">
+        <span class="step-num">7</span>
+        <h2>本日最低を選ぶ</h2>
+      </div>
+      <p class="hint">このページで動く（インストールなし．最初の1回はインターネットから準備するので少し待つ）．行のはじめで Tab を押すとインデント．書けたら「実行して判定」</p>
+
+      <h3>問1　本日最低</h3>
+      <p>温度の並びから，一番低い値を出力．<code>min( )</code> は使わない</p>
+      <p class="hint">上の4行は用意済み．入力の温度が，temps に並ぶ（例：[10.4, 9.6, 10.1]）．その下から書く</p>
       <div class="io">
         <div><b>入力例（1行目は記録の数）</b><pre>3
-9.0
-7.0
-11.0</pre></div>
-        <div><b>出力例</b><pre>11.0</pre></div>
+10.4
+9.6
+10.1</pre></div>
+        <div><b>出力例</b><pre>9.6</pre></div>
       </div>
       <div class="judge" data-id="05-1">
-        <script type="text/plain" class="starter">n = int(input())                           # 記録の数
-temperatures = []
+        <script type="text/plain" class="starter">n = int(input())                    # 記録の数
+temps = []
 for i in range(n):
-    temperatures.append(float(input()))    # 温度を1つずつリストに追加
+    temps.append(float(input()))    # 温度を1つずつ，並びの最後に追加
 
-# ここから書く（max は使わない）
+# ここから書く（min は使わない）
 </script>
         <script type="application/json" class="tests">[
-          {"in": "3\n9.0\n7.0\n11.0", "out": "11.0"},
-          {"in": "1\n5.5", "out": "5.5"},
-          {"in": "4\n-2.0\n-5.0\n-1.0\n-3.0", "out": "-1.0"},
-          {"in": "5\n12.4\n8.0\n15.1\n15.1\n9.9", "out": "15.1"}
+          {"in": "3\n10.4\n9.6\n10.1", "out": "9.6"},
+          {"in": "1\n12.0", "out": "12.0"},
+          {"in": "4\n11.2\n10.8\n10.3\n9.9", "out": "9.9"},
+          {"in": "4\n9.7\n10.2\n10.5\n11.0", "out": "9.7"},
+          {"in": "5\n10.0\n9.6\n9.8\n9.6\n10.2", "out": "9.6"}
         ]</script>
       </div>
       <details>
-        <summary>ヒント</summary>
-        <div class="detail-body"><p>③ のコードの2〜6行目と同じ形<br>最初の最高を 0 にすると，全部マイナスのときに失敗</p></div>
+        <summary>ヒント：③の形</summary>
+        <div class="detail-body">
+          <p>③のコードの2〜6行目と同じ形．仮の最低は <code>temps[0]</code>（0 から始めると，全部 0 になる）</p>
+        </div>
       </details>
       <details>
         <summary>解答例</summary>
         <div class="detail-body">
-<div class="code"><span class="line">highest = temperatures[0]</span><span class="line"><span class="k">for</span> t <span class="k">in</span> temperatures:</span><span class="line">    <span class="k">if</span> t &gt; highest:</span><span class="line">        highest = t</span><span class="line">print(highest)</span></div>
+<div class="code"><span class="line">lowest = temps[0]</span><span class="line"><span class="k">for</span> t <span class="k">in</span> temps:</span><span class="line">    <span class="k">if</span> t &lt; lowest:</span><span class="line">        lowest = t</span><span class="line">print(lowest)</span></div>
         </div>
       </details>
 
-      <h3>問2　最低と低温の回数（続き）</h3>
-      <p>1行目に最低，2行目に 8.0 未満の回数を出力</p>
+      <h3>問2　本日最低と，その時刻</h3>
+      <p>1行目に一番低い温度，2行目にその記録の時刻を出力．同じ最低が2回あれば，早いほうの時刻</p>
+      <p class="hint">1件目は用意済み（lowest に温度，lowest_time に時刻）．for の中の t がその記録の温度，time がその時刻．「ここから書く」の下に，インデントして書く</p>
       <div class="io">
-        <div><b>入力例</b><pre>4
-9.0
-7.0
-11.0
-7.5</pre></div>
-        <div><b>出力例</b><pre>7.0
-2</pre></div>
+        <div><b>入力例（1行目は記録の数．以降は「時刻 温度」）</b><pre>4
+00:30 10.4
+02:10 9.8
+03:40 9.6
+05:50 10.1</pre></div>
+        <div><b>出力例</b><pre>9.6
+03:40</pre></div>
       </div>
       <div class="judge" data-id="05-2">
-        <script type="text/plain" class="starter">n = int(input())
-temperatures = []
-for i in range(n):
-    temperatures.append(float(input()))
-
+        <script type="text/plain" class="starter">n = int(input())                        # 記録の数
+time, temperature = input().split()     # 1件目（例：00:30 10.4）
+lowest = float(temperature)             # 1件目を，仮の最低にする
+lowest_time = time                      # その時刻も覚える
+for i in range(n - 1):                  # 2件目から1件ずつ
+    time, temperature = input().split()
+    t = float(temperature)
+    # ここから書く（t がこの記録の温度，time がその時刻）
 </script>
         <script type="application/json" class="tests">[
-          {"in": "4\n9.0\n7.0\n11.0\n7.5", "out": "7.0\n2"},
-          {"in": "3\n12.0\n10.5\n9.0", "out": "9.0\n0"},
-          {"in": "3\n8.0\n7.9\n8.1", "out": "7.9\n1"}
+          {"in": "4\n00:30 10.4\n02:10 9.8\n03:40 9.6\n05:50 10.1", "out": "9.6\n03:40"},
+          {"in": "1\n01:00 10.2", "out": "10.2\n01:00"},
+          {"in": "3\n00:10 9.9\n01:10 10.3\n02:10 10.6", "out": "9.9\n00:10"},
+          {"in": "5\n00:00 10.5\n01:00 9.7\n02:00 9.7\n03:00 10.0\n04:00 9.8", "out": "9.7\n01:00"},
+          {"in": "3\n00:00 10.2\n01:00 10.0\n02:00 9.5", "out": "9.5\n02:00"}
         ]</script>
       </div>
       <details>
-        <summary>ヒント</summary>
-        <div class="detail-body"><p>回数は <code>count = 0</code> から始め，低温のたびに <code>count = count + 1</code></p></div>
+        <summary>ヒント：持ち替えるときに，一緒に</summary>
+        <div class="detail-body">
+          <p>最低を持ち替える if の中で，<code>lowest_time</code> も今の記録の時刻に付け替える．if の外に書くと，毎回付け替わる<br>同じ最低のときは持ち替えない（<code>&lt;</code> は「より小さい」）．最後の2行の print は，インデントを戻して for の外に</p>
+        </div>
       </details>
       <details>
         <summary>解答例</summary>
         <div class="detail-body">
-<div class="code"><span class="line">lowest = temperatures[0]</span><span class="line">count = 0</span><span class="line"><span class="k">for</span> t <span class="k">in</span> temperatures:</span><span class="line">    <span class="k">if</span> t &lt; lowest:</span><span class="line">        lowest = t</span><span class="line">    <span class="k">if</span> t &lt; 8.0:</span><span class="line">        count = count + 1</span><span class="line">print(lowest)</span><span class="line">print(count)</span></div>
+<div class="code"><span class="line">    <span class="k">if</span> t &lt; lowest:</span><span class="line">        lowest = t</span><span class="line">        lowest_time = time</span><span class="line">print(lowest)</span><span class="line">print(lowest_time)</span></div>
         </div>
       </details>
       <div class="check-row">
-        <p class="done">問1 が全問正解（問2 は続き）</p>
-        <label class="check"><input type="checkbox" data-step="5"><span class="check-off">確認したら押す</span><span class="check-on">✓ 確認済</span></label>
+        <p class="done">問1・問2 の判定がすべて ○</p>
+        <label class="check"><input type="checkbox" data-step="7"><span class="check-off">確認したら押す</span><span class="check-on">✓ 確認済</span></label>
+      </div>
+    </section>
+
+    <aside class="memo person">
+      <img src="../images/people/senpai.jpg" alt="">
+      <div><b>先輩</b><p>基本情報を受けるなら，同じ選び方を試験の書き方でも読んでおこう．</p></div>
+    </aside>
+
+    <section class="card">
+      <p class="recap">基本情報技術者試験とのつながり</p>
+      <h2>同じ選び方を，試験の書き方で読む</h2>
+      <p>科目B のプログラムの問題は，Python ではなく「擬似言語」で出る</p>
+      <p class="hint">試験の問題文には「配列の要素番号は 1 から始まる」のように，番号の始まりが書いてある．Python は 0 から．問題ごとに確かめる</p>
+      <p>入門問題：ここで，配列の要素番号は 1 から始まる．</p>
+<div class="code"><span class="line">temps ← {10.4, 9.6, 10.1}</span><span class="line">lowest ← temps[1]</span><span class="line"><span class="k">for</span> (t に temps の要素を順に代入する)</span><span class="line">    <span class="k">if</span> (t &lt; lowest)</span><span class="line">        lowest ← t</span><span class="line">    <span class="k">endif</span></span><span class="line"><span class="k">endfor</span></span><span class="line">lowest を出力する</span></div>
+      <div class="terms">
+        <div class="term-row"><code>{10.4, 9.6, 10.1}</code><span>配列（Python のリスト）の中身</span></div>
+        <div class="term-row"><code>for (t に … 順に代入する)</code><span>Python の <code>for t in temps:</code>．<code>endfor</code> がくり返しの終わり</span></div>
+      </div>
+      <div class="predict">
+        <p class="predict-q">2行目の temps[1] は，どの値？</p>
+        <div class="predict-options"><button type="button" data-right>10.4</button><button type="button">9.6</button><button type="button">10.1</button></div>
+        <div class="predict-answer" hidden><b>10.4</b>　この問題は番号が 1 から．temps[1] は最初の値で，Python の temps[0] と同じ．出力は 9.6<br><small>IPA の「擬似言語の記述形式」を参考にした入門問題（変数の宣言は省略）</small></div>
+      </div>
+      <h3>本物の問題（任意）：令和6年度 科目B 問1</h3>
+      <p>関数 maximum は，異なる三つの整数を引数で受け取り，そのうちの最大値を返す．空欄に入れる正しい答えは？</p>
+<div class="code"><span class="line">○整数型: maximum(整数型: x, 整数型: y, 整数型: z)</span><span class="line">  <span class="k">if</span> (　空欄　)</span><span class="line">    <span class="k">return</span> x</span><span class="line">  <span class="k">elseif</span> (y ＞ z)</span><span class="line">    <span class="k">return</span> y</span><span class="line">  <span class="k">else</span></span><span class="line">    <span class="k">return</span> z</span><span class="line">  <span class="k">endif</span></span></div>
+      <div class="predict">
+        <p class="predict-q">空欄に入るのは？</p>
+        <div class="predict-options predict-long"><button type="button">ア　x ＞ y</button><button type="button" data-right>イ　x ＞ y and x ＞ z</button><button type="button">ウ　x ＞ y and y ＞ z</button><button type="button">エ　x ＞ z</button></div>
+        <div class="predict-answer" hidden><b>イ</b>　x を返してよいのは，x が y より大きく，z よりも大きいときだけ．アは x=2, y=1, z=3 で 2 を返してしまう<br><small>出典：IPA 基本情報技術者試験 令和6年度 科目B 公開問題 問1（<a href="https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/eid2eo0000007g1d-att/2024r06_fe_kamoku_b_qs.pdf" target="_blank">PDF</a> p.4）．引数＝関数に渡す値，return＝答えとして返す，elseif＝そうでなく，次の条件なら</small></div>
+      </div>
+      <details>
+        <summary>同じ年の問5 は，⑦問2 と同じ形</summary>
+        <div class="detail-body">
+          <p class="hint">一番大きい値に持ち替えるとき，「それがどれか」も同じ if の中で覚える</p>
+<div class="code"><span class="line"><span class="k">if</span> (valueLがmaxLより大きい)</span><span class="line">  maxL ← valueL</span><span class="line">  relatedItem ← otherItems[i]</span><span class="line"><span class="k">endif</span></span></div>
+          <p class="hint">出典：同じ PDF の問5（p.11）の抜き出し</p>
+        </div>
+      </details>
+    </section>
+
+    <aside class="memo person">
+      <img src="../images/people/senpai.jpg" alt="">
+      <div><b>先輩</b><p>最初のチャット，今なら読めるはず．</p></div>
+    </aside>
+
+    <!-- ===== ⑧ チャットを読み直す ===== -->
+    <section class="card" id="step-8">
+      <div class="step-head">
+        <span class="step-num">8</span>
+        <h2>先輩のチャットを読み直す</h2>
+      </div>
+      <div class="chat team">
+        <div class="chat-head">チーム内のチャット <small>開発チーム</small></div>
+        <div class="chat-body">
+          <div class="msg"><img src="../images/people/senpai.jpg" alt=""><div><span class="msg-name">先輩</span><p class="msg-text">10℃ の件，チームで確認して<span data-tip="園主さんが実際に使っているアプリ．自分の PC（手元）とは別の所で動いている" data-tip-head="用語｜本番">本番</span>に入れた．園主さんへの連絡もしておいた．</p></div></div>
+          <div class="msg"><img src="../images/people/senpai.jpg" alt=""><div><span class="msg-name">先輩</span><p class="msg-text">手元はまだ 8℃ のまま．チームの<span data-tip="コードと，その変更の記録を入れておく所．チームの変更は，ここから手元に取り込む" data-tip-head="用語｜リポジトリ">リポジトリ</span>に移るときに届く．</p></div></div>
+          <div class="msg"><img src="../images/people/senpai.jpg" alt=""><div><span class="msg-name">先輩</span><p class="msg-text">最高・最低は app.py の <code><span data-tip="まとまった処理に付けた名前（関数）．画面が棟ごとに /api/houses/3/today のように頼むと動く．基本情報でも「関数」" data-tip-head="用語｜today_summary">today_summary</span></code>，148行目の <span data-tip="値に1つずつ名札を付け，同じ処理をくり返す．基本情報では「繰返し処理」" data-tip-head="用語｜for">for</span> で選んでる．</p></div></div>
+          <div class="msg"><img src="../images/people/senpai.jpg" alt=""><div><span class="msg-name">先輩</span><p class="msg-text">時刻は今は<span data-tip="アプリが，画面からの頼みに答えとして渡すこと．app.py の return { … } の中身" data-tip-head="用語｜返す">返して</span>ない．</p></div></div>
+        </div>
+      </div>
+      <div class="predict">
+        <p class="predict-q">先輩の「時刻は今は返してない」は，どういうこと？</p>
+        <div class="predict-options predict-long">
+          <button type="button">記録に時刻が保存されていない</button>
+          <button type="button" data-right>アプリが画面に返す答えに，最低の時刻の項目がない</button>
+          <button type="button">画面の表示が壊れている</button>
+        </div>
+        <div class="predict-answer" hidden><b>答えに項目がない</b>　記録には1件ずつ measured_at（測定日時）がある．返す答え（⑤の return）に，最低の時刻を入れていないだけ</div>
+      </div>
+      <p class="hint">点線の言葉にマウスを合わせると，説明と基本情報での呼び名</p>
+      <div class="check-row">
+        <p class="done">先輩のチャットが読めた</p>
+        <label class="check"><input type="checkbox" data-step="8"><span class="check-off">確認したら押す</span><span class="check-on">✓ 確認済</span></label>
+      </div>
+    </section>
+
+    <!-- ===== ⑨ 最後の確かめ ===== -->
+    <section class="card" id="step-9">
+      <div class="step-head">
+        <span class="step-num">9</span>
+        <h2>最後の確かめ</h2>
+      </div>
+      <p class="hint">今日の見本とは少し違う形．押す前に，答えを声に出す</p>
+
+      <h3>問1</h3>
+<div class="code"><span class="line">temps = [9.0, 7.0, 11.0]</span><span class="line"><span class="k">for</span> t <span class="k">in</span> temps:</span><span class="line">    print(t)</span></div>
+      <div class="predict">
+        <p class="predict-q">for が終わったあと，t の名札はどの値に付いている？</p>
+        <div class="predict-options"><button type="button">9.0</button><button type="button">7.0</button><button type="button" data-right>11.0</button><button type="button">どこにも付いていない</button></div>
+        <div class="predict-answer" hidden><b>11.0</b>　名札は値を順に移り，最後の値 11.0 に付いたまま for が終わる<br><small>ほかを選んだら：③の「次へ」で，t の名札が移るところをもう一度</small></div>
+      </div>
+
+      <h3>問2</h3>
+      <p>問2 を，こう書いた人がいる（入力は問2 の入力例と同じ形）</p>
+      <div class="io">
+        <div><b>入力</b><pre>3
+00:30 10.4
+03:40 9.6
+05:50 10.1</pre></div>
+        <div><b>書いたコード（for の中の続き）</b>
+<div class="code"><span class="line">    <span class="k">if</span> t &lt; lowest:</span><span class="line">        lowest = t</span><span class="line">    lowest_time = time</span><span class="line">print(lowest)</span><span class="line">print(lowest_time)</span></div>
+        </div>
+      </div>
+      <div class="predict">
+        <p class="predict-q">2行目に出る時刻は？</p>
+        <div class="predict-options"><button type="button">00:30</button><button type="button">03:40</button><button type="button" data-right>05:50</button></div>
+        <div class="predict-answer" hidden><b>05:50</b>　<code>lowest_time = time</code> が if の外なので，毎回付け替わり，最後の記録の時刻が残る．値と時刻は，同じ if の中で一緒に持ち替える<br><small>03:40 を選んだら：インデントで，どの行が if の中かを見る．⑦問2 のヒントをもう一度</small></div>
+      </div>
+
+      <h3>問3（園主に返す）</h3>
+      <div class="chat farm">
+        <div class="chat-head">農園とのチャット <small>ひだまり農園 × 開発チーム</small></div>
+        <div class="chat-body">
+          <div class="msg"><img src="../images/people/owner.jpg" alt=""><div><span class="msg-name">園主</span><p class="msg-text">本日最低って，昨日の夜の分も入ってる？</p></div></div>
+        </div>
+      </div>
+      <div class="predict">
+        <p class="predict-q">返事は？</p>
+        <div class="predict-options predict-long">
+          <button type="button">入っています．夜の分は，まとめて本日です．</button>
+          <button type="button" data-right>入っていません．本日は，その日の0時から見た時点までです．</button>
+        </div>
+        <div class="predict-answer" hidden><b>入っていません</b>　アプリは，測定日時が今日の日付で始まる記録だけを集める（0:00〜）<br><small>「入っています」を選んだら：⑤の「本日は，いつから？」をもう一度</small></div>
+      </div>
+      <div class="check-row">
+        <p class="done">3問の答えを確認</p>
+        <label class="check"><input type="checkbox" data-step="9"><span class="check-off">確認したら押す</span><span class="check-on">✓ 確認済</span></label>
       </div>
     </section>
 
     <section class="card finish" id="finish" hidden>
       <img src="https://raw.githubusercontent.com/KokiWakatsuki/berry-watch/main/static/images/farm.jpg" alt="">
       <span class="stamp">第5回 完了</span>
-      <h2>1枚ずつ比べて選べた</h2>
+      <h2>本日最低の選び方が分かった</h2>
       <ul class="goal">
-        <li>リスト＝棚に並んだカード</li>
-        <li>for＝1枚ずつ流れてくる</li>
-        <li>最高を求めるプログラム</li>
+        <li>リスト＝番号の付いた並び（Python は 0 から）</li>
+        <li>for＝名札が，値を1つずつ移る</li>
+        <li>最初の1つを仮の答えにして，1つずつ比べる</li>
+        <li>園主への返事と，先輩のチャット</li>
       </ul>
     </section>
 
     <section class="card">
       <h2>終了</h2>
       <p class="closable">各ターミナルで Ctrl + C → VS Code・ブラウザを閉じる</p>
+      <p class="hint">今日はファイルを変えていない．ソース管理の数字なしのまま</p>
     </section>
 
   </main>
