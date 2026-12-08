@@ -688,3 +688,27 @@ textarea.note:focus { outline: none; border-color: var(--blue); }
 .pause { margin: 28px 0; padding: 16px 20px; border: 2px dashed var(--green); border-radius: var(--radius); background: var(--green-light); }
 .pause h2 { margin: 0 0 6px; color: var(--green); font-size: 18px; }
 .pause p { margin: 6px 0; }
+
+/* 枝＝コミットに付けた名札（第9回）：段ごとに，コミットの点と，そこに付いた名札 */
+.cm { display: flex; flex-direction: column; gap: 10px; width: fit-content; max-width: 100%; margin: 12px auto; }
+.cm-row { display: grid; grid-template-columns: 7.5em repeat(3, 160px); align-items: end; gap: 0; }
+.cm-n { padding-bottom: 10px; color: var(--gray); font-size: 13px; font-weight: bold; }
+.cm-cell { display: flex; flex-direction: column; align-items: center; position: relative; }
+.cm-cell .tag-name { margin-bottom: 2px; padding: 2px 8px; border-radius: 6px; border: 2px solid var(--green); background: var(--white); color: var(--green); font-family: ui-monospace, Consolas, monospace; font-size: 12px; font-weight: bold; white-space: nowrap; }
+.cm-cell .tag-name.blue { border-color: var(--blue); color: var(--blue); }
+.cm-cell .tag-name.gray { border-color: var(--gray); color: var(--gray); }
+.cm-dot { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 50%; background: var(--green-light); border: 2px solid var(--green); font-family: ui-monospace, Consolas, monospace; font-size: 13px; font-weight: bold; }
+.cm-cell:not(:first-of-type)::before { content: ""; position: absolute; bottom: 17px; right: 50%; width: 160px; height: 2px; background: var(--green); z-index: 0; }
+.cm-cell.empty::before, .cm-cell.empty .cm-dot { visibility: hidden; }
+
+/* 予想を選ぶまで隠す部品（答えが分かってしまうカード・チャット）．display を持つ部品にも効かせる */
+.after-predict[hidden] { display: none !important; }
+
+/* コマンドの出力の見本（等幅で列をそろえる） */
+.out.mono { font-family: "Consolas", "Menlo", monospace; }
+
+/* 選び方ごとの画面（第11回）：見出しと写真を縦に並べる */
+.choices { display: flex; flex-direction: column; gap: 12px; margin: 12px 0; }
+.choices figure { margin: 0; }
+.choices figcaption { margin-bottom: 4px; font-weight: bold; }
+.choices img { display: block; width: 100%; max-width: 640px; border: 1px solid var(--line); border-radius: 8px; }

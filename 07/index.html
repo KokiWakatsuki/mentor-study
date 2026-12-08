@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>第7回 園主からの相談 | メンター勉強会</title>
-  <link rel="stylesheet" href="../style.css?v=20261208a">
-  <link rel="stylesheet" href="../lesson.css?v=20261208a">
+  <link rel="stylesheet" href="../style.css?v=20261208c">
+  <link rel="stylesheet" href="../lesson.css?v=20261208c">
   <script src="../config.js?v=20261208a"></script>
   <script src="../gate.js?v=20261208a" data-lesson="07"></script>
 </head>
@@ -24,11 +24,17 @@
 
   <nav class="progress" aria-label="進捗">
     <div class="progress-groups">
-      <div class="progress-group"><span>GitHub</span>
+      <div class="progress-group"><span>チームに参加</span>
         <div class="progress-dots"><button class="dot" data-step="1">1</button><button class="dot" data-step="2">2</button><button class="dot" data-step="3">3</button></div>
       </div>
-      <div class="progress-group"><span>相談</span>
-        <div class="progress-dots"><button class="dot" data-step="4">4</button><button class="dot" data-step="5">5</button></div>
+      <div class="progress-group"><span>相談を聞く</span>
+        <div class="progress-dots"><button class="dot" data-step="4">4</button><button class="dot" data-step="5">5</button><button class="dot" data-step="6">6</button></div>
+      </div>
+      <div class="progress-group"><span>読み直す</span>
+        <div class="progress-dots"><button class="dot" data-step="7">7</button></div>
+      </div>
+      <div class="progress-group"><span>確かめる</span>
+        <div class="progress-dots"><button class="dot" data-step="8">8</button></div>
       </div>
     </div>
     <div class="progress-count" id="progress-count"></div>
@@ -36,51 +42,83 @@
 
   <main class="page">
 
+    <!-- ===== 今日のチャット ===== -->
+    <h2 class="scene">今日の話：園主から電話</h2>
+    <div class="chats">
+      <div class="chat farm">
+        <div class="chat-head">農園からの電話 <small>ひだまり農園 → 開発チーム</small></div>
+        <div class="chat-body">
+          <img src="../images/07/owner_phone.jpg" alt="ハウスの中で電話をかける園主" style="width:100%; border-radius:10px;">
+          <div class="msg"><img src="../images/people/owner.jpg" alt=""><div><span class="msg-name">園主</span><p class="msg-text">朝いちばんに一覧を開くと，なかなか出てこないんだ．</p></div></div>
+          <div class="msg"><img src="../images/people/owner.jpg" alt=""><div><span class="msg-name">園主</span><p class="msg-text">来週は寒波でね．夜中に何度も見ることになるから，困るなあ．</p></div></div>
+        </div>
+      </div>
+      <div class="chat team">
+        <div class="chat-head">チーム内のチャット <small>開発チーム</small></div>
+        <div class="chat-body">
+          <div class="msg"><img src="../images/people/senpai.jpg" alt=""><div><span class="msg-name">先輩</span><p class="msg-text">最低の時刻の件，一覧の遅さを先に直すことにした．園主さんには連絡済み．</p></div></div>
+          <div class="msg"><img src="../images/people/senpai.jpg" alt=""><div><span class="msg-name">先輩</span><p class="msg-text">今回から，チームのリポジトリでやろう．招待を送る．</p></div></div>
+          <div class="msg"><img src="../images/people/senpai.jpg" alt=""><div><span class="msg-name">先輩</span><p class="msg-text">相談は Issue に残す．</p></div></div>
+          <div class="msg"><img src="../images/people/senpai.jpg" alt=""><div><span class="msg-name">先輩</span><p class="msg-text">園主さんの話を聞いて，受入基準まで書いてみて．</p></div></div>
+          <div class="msg me"><span class="avatar-me">自分</span><div><span class="msg-name">自分</span><p class="msg-text">やってみます．</p></div></div>
+        </div>
+      </div>
+    </div>
+    <p class="chat-note">先輩の言葉は，今は分からなくてよい．最後（⑦）にもう一度読む</p>
+
+    <!-- ===== 今日の問い ===== -->
     <section class="card hook">
-      <img src="../images/07/owner_phone.jpg" alt="電話をかける園主" style="width:100%; border-radius:12px;">
-      <p class="hook-q">「朝いちばんに一覧を開くと，<br>なかなか出てこない．来週は寒波なんだ」</p>
+      <div class="flow">
+        <div class="flow-box"><small>園主の言葉</small><b>「なかなか出てこない」</b></div>
+        <span class="flow-arrow">→</span>
+        <div class="flow-box yes"><small>チームが動ける形</small><b>Issue＋受入基準</b></div>
+      </div>
+      <p class="hook-q">「なかなか出てこない」を，<br>直ったと言える約束にするには？</p>
+      <p class="hint">前半：チームに参加（①②③）／後半：相談を聞いて Issue に書く（④⑤⑥）</p>
     </section>
 
-    <aside class="memo person">
-      <img src="../images/people/senpai.jpg" alt="">
-      <div><b>先輩｜チームのリポジトリ</b><p>相談は記録に残す．<br>今回から，チーム専用の GitHub で．</p></div>
-    </aside>
-
+    <!-- ===== ① GitHub ===== -->
     <section class="card" id="step-1">
       <div class="step-head">
         <span class="step-num">1</span>
-        <h2>GitHub のアカウント</h2>
+        <h2>GitHub のアカウントと2段階認証</h2>
         <span class="where br">ブラウザ</span>
       </div>
       <div class="picture">
         <div class="overlay">
-          <img src="../images/07/concept_github.jpg" alt="クラウドとノートPCの間を行き来する矢印">
-          <span class="on-pic tag" style="left:46%; top:38%; font-size:clamp(12px, 3.1cqw, 14px);">berry-watch</span><span class="on-pic tag" style="left:18%; top:79%;">あなた</span><span class="on-pic tag" style="left:50%; top:79%;">仲間</span><span class="on-pic tag" style="left:82%; top:79%;">仲間</span>
+          <img src="../images/07/concept_github.jpg" alt="雲の上の箱と，3台のノートPCの間を行き来する矢印">
+          <span class="on-pic tag" style="left:46%; top:38%; font-size:clamp(12px, 3.1cqw, 14px);">チームのリポジトリ</span><span class="on-pic tag" style="left:18%; top:79%;">自分</span><span class="on-pic tag" style="left:50%; top:79%;">仲間</span><span class="on-pic tag" style="left:82%; top:79%;">仲間</span>
         </div>
         <div class="picture-labels"><span class="chip blue"><code>push</code>送る</span><span class="chip"><code>pull</code>受け取る</span></div>
       </div>
-      <p class="hint">チームの共有の棚．3人の PC と行き来する．アカウントがある人は 1-3 だけ</p>
+      <p class="hint">チームのリポジトリ＝コードと履歴を，チームで共有する置き場．GitHub の上に非公開で置く．アカウントがある人は 1-2 から</p>
       <ol class="actions" style="--step: '1'">
         <li><p><a href="https://github.com/signup" target="_blank">github.com/signup</a> → メール → パスワード → <span data-tip="英数字とハイフン．あとから変えにくい／本名でなくてよい" data-tip-head="入力｜Username">ユーザー名</span> → 届いた数字</p></li>
-        <li><p><span data-tip="パスワードに加えて，スマホでもう1段確認する仕組み" data-tip-head="用語｜2段階認証">2段階認証</span>（求められたら）→ スマホの認証アプリで QR</p>
-          <p class="caution">回復コード（recovery codes）は必ず保存</p></li>
-        <li><p>ユーザー名をメンターに</p>
-          <div class="wait-mentor">招待が届いたら <span style="white-space:nowrap">3-1 へ</span></div></li>
+        <li><p><span data-tip="パスワードに加えて，スマホの認証アプリの6桁でもう1段確認する" data-tip-head="用語｜2段階認証">2段階認証</span>：右上のアイコン → Settings → Password and authentication → Enable two-factor authentication → スマホの認証アプリで QR</p>
+          <p class="caution">回復コード（recovery codes）は必ず保存．スマホをなくしたときの入口</p></li>
+        <li><p>ユーザー名をメンターに伝える（チームに招待してもらう）</p></li>
       </ol>
-
+      <details>
+        <summary>うまくいかないとき</summary>
+        <div class="detail-body">
+          <p><b>認証アプリがない</b> → スマホに「Google Authenticator」「Microsoft Authenticator」など．メンターと確認</p>
+          <p><b>途中で時間がかかりそう</b> → 2段階認証は，次の回の雑談の時間にメンターと一緒にしてもよい</p>
+        </div>
+      </details>
       <div class="check-row">
-        <p class="done">GitHub にログインできる</p>
+        <p class="done">GitHub にログインでき，ユーザー名をメンターに伝えた</p>
         <label class="check"><input type="checkbox" data-step="1"><span class="check-off">確認したら押す</span><span class="check-on">✓ 確認済</span></label>
       </div>
     </section>
 
+    <!-- ===== ② Ubuntu と GitHub ===== -->
     <section class="card" id="step-2">
       <div class="step-head">
         <span class="step-num">2</span>
-        <h2>Ubuntu と GitHub の接続</h2>
+        <h2>Ubuntu と GitHub をつなぐ</h2>
         <span class="where ub">Ubuntu</span>
       </div>
-      <p class="hint">Ubuntu の画面と，ブラウザを行き来する</p>
+      <p class="hint">スタートで「Ubuntu」を開いて打つ．ブラウザと行き来する</p>
       <ol class="actions" style="--step: '2'">
         <li><div class="cmd"><code data-tip="GitHub の道具（gh）をインストール／パスワードは Ubuntu 用">sudo apt install -y gh</code><button class="copy">コピー</button></div></li>
         <li><div class="cmd"><code data-tip="ブラウザで GitHub にログインし，この Ubuntu から使えるようにする">gh auth login --hostname github.com --git-protocol https --web</code><button class="copy">コピー</button></div>
@@ -89,26 +127,26 @@
             <div class="detail-body">
               <p><span class="where ub">Ubuntu</span>　<code>Authenticate Git…?</code> → Y → Enter<br><code>one-time code: ABCD-1234</code> → 8文字を控えて Enter</p>
               <p><span class="where br">ブラウザ</span>　開かない → <a href="https://github.com/login/device" target="_blank">github.com/login/device</a><br>8文字 → Continue → Authorize</p>
-              <p><span class="where ub">Ubuntu</span>　<code>✓ Logged in as あなたの名前</code></p>
+              <p><span class="where ub">Ubuntu</span>　<code>✓ Logged in as あなたのユーザー名</code></p>
             </div>
           </details></li>
-        <li><div class="cmd"><code data-tip="変更の記録（コミット）に付ける名前とメールを設定">curl -fsSL https://kokiwakatsuki.github.io/mentor-study/ubuntu/git-setup.sh | bash</code><button class="copy">コピー</button></div>
-          <p class="hint">「○ 設定完了」→ OK</p></li>
+        <li><div class="cmd"><code data-tip="変更の記録（コミット）に付ける名前とメール，pull・エディタ・日本語のファイル名の設定">curl -fsSL https://kokiwakatsuki.github.io/mentor-study/ubuntu/git-setup.sh | bash</code><button class="copy">コピー</button></div>
+          <p class="hint">「○ 設定完了」と，名前（GitHub のユーザー名）・メールが出たら OK</p></li>
       </ol>
       <details>
         <summary>うまくいかないとき</summary>
         <div class="detail-body">
-          <p><b>Unable to locate package gh</b> → <code>sudo apt update</code> → 2-1</p>
+          <p><b>Unable to locate package gh</b> → <code>sudo apt update</code> → 2-1 をもう一度</p>
           <p><b>× GitHub に未ログイン</b> → 2-2 をもう一度</p>
         </div>
       </details>
-
       <div class="check-row">
         <p class="done"><code>Logged in as</code>・「○ 設定完了」</p>
         <label class="check"><input type="checkbox" data-step="2"><span class="check-off">確認したら押す</span><span class="check-on">✓ 確認済</span></label>
       </div>
     </section>
 
+    <!-- ===== ③ チームに参加 ===== -->
     <section class="card" id="step-3">
       <div class="step-head">
         <span class="step-num">3</span>
@@ -125,88 +163,309 @@
               <div class="m2-folder k-folder"><b>~/berry-watch</b><small>app.py・static/・sensor.py</small>
                 <div class="m2-row"><span class="m2-item k-db">data/house.db</span><span class="m2-item k-git">.git（履歴）</span></div>
               </div>
-              <div class="m2-box k-docker"><b>docker の箱</b><small>サーバー（app.py）<br>← フォルダを共有</small></div>
+              <div class="m2-box k-docker"><b>docker の箱</b><small>アプリ（app.py）<br>← フォルダを共有</small></div>
             </div>
             <div class="m2-row"><span class="m2-item k-term">ターミナル</span><span class="m2-item k-sensor">センサーの代わり</span></div>
           </div>
         </div>
         <div class="m2-side">
-          <div class="m2-cloud k-github"><b>GitHub</b><span class="m2-item k-public">手本（公開）</span><span class="m2-item k-team">チーム（非公開）</span></div>
+          <div class="m2-cloud k-github"><b>GitHub</b><span class="m2-item k-public">ひな形（公開）</span><span class="m2-item k-team">チーム（非公開）</span></div>
         </div>
       </div>
-      <p class="m2-cap">手元の .git の行き先（origin）を，手本（公開）→ チーム（非公開）に変える</p>
+      <p class="m2-cap">手元の .git の行き先（origin）を，ひな形 → チームに変えて，チームの変更を受け取る</p>
       <ol class="actions" style="--step: '3'">
-        <li><p><a data-team href="https://github.com/{team}/invitations" target="_blank">招待のページ</a> → Accept invitation</p></li>
-        <li><p>Ubuntu で <code>cd ~/berry-watch && code .</code> → VS Code のターミナル</p></li>
-        <li><div class="cmd"><code data-team data-tip="取得・送信先（origin）を，チームのリポジトリに">git remote set-url origin https://github.com/{team}.git</code><button class="copy">コピー</button></div></li>
-        <li><div class="cmd"><code data-tip="チームの最新を受け取る">git pull</code><button class="copy">コピー</button></div>
-          <p class="hint">左の一覧に <code>sample_data.py</code>（先輩の追加）</p></li>
+        <li><p>メンターから招待が届いたら，<a data-team href="https://github.com/{team}/invitations" target="_blank">招待のページ</a> → Accept invitation</p></li>
+        <li>
+          <p>タスクバーの VS Code で開く．始める前に，手元をそろえる：左下が <b>WSL: Ubuntu</b> と <b>main</b>，左端のソース管理の印に<b>数字なし</b></p>
+          <div class="ready-bar"><span class="mark">&gt;&lt; WSL: Ubuntu</span><span class="mark">⑂ main</span><small>VS Code の左下</small></div>
+          <p class="hint">数字があると，次の pull が止まるか，変更が残ったままになる．数字があれば，ソース管理で ↶（変更を破棄）</p>
+        </li>
+        <li><p><span class="keys">Ctrl + Shift + @</span> でターミナルを開き，行き先をチームに変える</p>
+          <div class="cmd"><code data-team data-tip="取得・送信先（origin）を，チームのリポジトリに">git remote set-url origin https://github.com/{team}.git</code><button class="copy">コピー</button></div>
+          <p class="hint">何も出なければ成功．まだファイルは変わらない（行き先を書き換えただけ）</p></li>
+        <li><p>チームの変更を受け取る</p>
+          <div class="cmd"><code data-tip="チームの最新を受け取る">git pull</code><button class="copy">コピー</button></div>
+<pre class="out mono">Updating fe03975..86666e5
+Fast-forward
+ .gitattributes     |  1 +
+ README.md          |  4 +--
+ app.py             |  2 +-
+ docs/要件定義書.md | 13 ++++++++
+ sample_data.py     | 96 +++++++++++++++++
+ sensor.py          |  4 +--
+ 6 files changed, 115 insertions(+), 5 deletions(-)</pre>
+          <p class="hint">左の一覧に <code>sample_data.py</code> と <code>docs</code> が増える</p></li>
+        <li><p>ソース管理 → Git Graph で，先輩（tanaka-misaki）のコミットを見る</p>
+          <div class="db" style="border:1px solid var(--line); border-radius:10px; overflow:auto;">
+            <table>
+              <thead><tr><th>線</th><th>説明</th><th>日付</th><th>作者</th></tr></thead>
+              <tbody>
+                <tr><td><code>●─┐</code></td><td>Merge pull request #2 from KokiWakatsuki/senpai/cold-10</td><td>2026-12-02</td><td>tanaka-misaki</td></tr>
+                <tr class="read"><td><code>│ ●</code></td><td>低温の基準を 10℃ に変更（園主より）</td><td>2026-12-02</td><td>tanaka-misaki</td></tr>
+                <tr><td><code>●─┘</code></td><td>引き継ぎで，要件定義書を書き起こす</td><td>2026-11-27</td><td>tanaka-misaki</td></tr>
+                <tr><td><code>●</code></td><td>本番と同じ件数・間隔の試験データを作るプログラムを追加</td><td>2026-11-26</td><td>tanaka-misaki</td></tr>
+                <tr><td><code>●</code></td><td>新しい担当者向けに，VS Code の設定を追加</td><td>2026-11-20</td><td>K-wakaT</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="hint">黄色の行を押す → 変わったファイルは app.py・要件定義書・README・sensor.py</p>
+<pre class="diff">
+@ app.py
+-COLD_LIMIT = 8.0            # 低温の基準（℃）．いちごの夜間の最低温度の目安
++COLD_LIMIT = 10.0           # 低温の基準（℃）．いちごの夜間の最低温度の目安
+@ docs/要件定義書.md
+-- 要件 3：最新の温度が 8.0℃ 未満の棟に，赤い札（低温）を付ける
++- 要件 3：最新の温度が 10.0℃ 未満の棟に，赤い札（低温）を付ける
+</pre>
+          <p class="hint">要件定義書＝園主と約束している動きを，番号つきで書いたもの．動きを変えるときは，コードと一緒に直す</p>
+        </li>
       </ol>
+      <div class="predict">
+        <p class="predict-q">pull の後，手元の app.py の COLD_LIMIT は？</p>
+        <div class="predict-options"><button type="button">8.0 のまま</button><button type="button" data-right>10.0</button></div>
+        <div class="predict-answer" hidden><b>10.0</b>　先輩が本番に入れた 10℃ の変更が，pull で手元にも届いた．園主の画面と同じ基準になった</div>
+      </div>
       <details>
-        <summary>うまくいかないとき</summary>
+        <summary>うまくいかないとき（git pull が止まった）</summary>
         <div class="detail-body">
-          <p><b>Repository not found</b> → 3-1 の承諾を確認</p>
-          <p><b>Not possible to fast-forward</b> → 自分の変更が残っている．メンターと確認</p>
+          <div class="terms">
+            <div class="term-row"><code>Your local changes … would be overwritten by merge</code><span>前に試した app.py の変更が残っている（中身が 10.0 でも止まる）→ ソース管理で変更を破棄 → もう一度 <code>git pull</code></span></div>
+            <div class="term-row"><code>止まらないが，数字が残る</code><span>関係ないファイルだけ変えていた → ソース管理で破棄（あとで commit に混ざる）</span></div>
+            <div class="term-row"><code>Not possible to fast-forward</code><span>手元で commit していた → メンターと確認</span></div>
+            <div class="term-row"><code>Repository not found</code><span>招待を承諾していない → 3-1 の Accept</span></div>
+            <div class="term-row"><code>認証の失敗</code><span>gh のログインが切れた → 2-2 をもう一度</span></div>
+          </div>
         </div>
       </details>
-
       <div class="check-row">
-        <p class="done"><code>sample_data.py</code> が届いた</p>
+        <p class="done"><code>sample_data.py</code> と <code>docs/要件定義書.md</code> が届いた．ソース管理に数字なし</p>
         <label class="check"><input type="checkbox" data-step="3"><span class="check-off">確認したら押す</span><span class="check-on">✓ 確認済</span></label>
       </div>
     </section>
 
+    <!-- ===== 区切り ===== -->
+    <section class="pause">
+      <h2>ここで止めてよい（前半：チームに参加）</h2>
+      <p>止めるとき：VS Code・ブラウザ・Ubuntu を閉じる．ファイルは変えていないので，ソース管理の数字なしのまま</p>
+      <p>次に始めるとき：④から（後半は PC を使わない）</p>
+    </section>
+
+    <aside class="memo person">
+      <img src="../images/people/senpai.jpg" alt="">
+      <div><b>先輩</b><p>話を聞く前に，聞き方を1つだけ．<br>仮の話より，起きたことを聞く．</p></div>
+    </aside>
+
+    <!-- ===== ④ 聞き方 ===== -->
     <section class="card" id="step-4">
       <div class="step-head">
         <span class="step-num">4</span>
-        <h2>相談の聞き取り</h2>
-        
+        <h2>聞き方：起きたことを聞く</h2>
       </div>
-      <p>メンターが園主の役．5つを聞く</p>
-      <div class="picture-labels" style="margin:0 0 12px;">
-        <span class="chip">何が</span><span class="chip">いつから</span><span class="chip">どのくらい</span><span class="chip">何に困る</span><span class="chip">いつまでに</span>
+      <div class="predict">
+        <p class="predict-q">最初の質問として，一番よいのは？</p>
+        <div class="predict-options predict-long">
+          <button type="button">ア　一覧が遅いと，困りますか？</button>
+          <button type="button">イ　速くなったら，もっと使いますか？</button>
+          <button type="button" data-right>ウ　最後に遅いと感じたのはいつで，そのとき何秒くらい待ちましたか？</button>
+        </div>
+        <div class="predict-answer" hidden><b>ウ</b>　ア・イは仮の話．相手は気を使って「はい」と答えるので，何も分からない．ウは実際に起きたこと（いつ・何秒）を聞いている</div>
       </div>
-      <p class="hint">「遅い」→ 何秒？　園主の言葉は「 」，自分の推測は（推測）</p>
-      <details>
-        <summary>質問の例</summary>
-        <div class="detail-body"><p>どの画面で？　ほかの画面は？<br>急に？　だんだん？<br>最近，何か変えたことは？</p></div>
-      </details>
-      <textarea class="note" data-id="hearing" id="hearing" style="min-height:140px;" placeholder="聞き取りのメモ"></textarea>
-
+      <p class="lead">聞く順番</p>
+      <div class="terms">
+        <div class="term-row"><code>いつ</code><span>最後に起きたのはいつ？　毎回か，決まった時間か</span></div>
+        <div class="term-row"><code>どこで</code><span>どの画面で，何をしたら？　ほかの画面は？</span></div>
+        <div class="term-row"><code>期待と実際</code><span>どうなると思っていて，実際どうなった（何秒）？</span></div>
+        <div class="term-row"><code>いつから</code><span>前はどうだった？　最近，何か変えた？</span></div>
+        <div class="term-row"><code>いつまでに</code><span>いつまでに直ると助かる？　困るのはどんなとき？</span></div>
+      </div>
+      <p class="hint">園主の言葉は「 」でそのまま．自分の考えは（推測）と分けて書く</p>
       <div class="check-row">
-        <p class="done">5つをメモ</p>
+        <p class="done">聞く順番を確認</p>
         <label class="check"><input type="checkbox" data-step="4"><span class="check-off">確認したら押す</span><span class="check-on">✓ 確認済</span></label>
       </div>
     </section>
 
+    <!-- ===== ⑤ 聞き取り ===== -->
     <section class="card" id="step-5">
       <div class="step-head">
         <span class="step-num">5</span>
-        <h2>Issue に記録</h2>
+        <h2>聞き取り</h2>
+      </div>
+      <div class="wait-mentor">メンターが園主の役．3人で順に質問する</div>
+      <label class="note-label" for="hearing">聞き取りのメモ（園主の言葉は「 」，自分の考えは（推測））</label>
+      <textarea class="note" data-id="hearing" id="hearing" style="min-height:140px;" placeholder="いつ：&#10;どこで：&#10;期待と実際：&#10;いつから：&#10;いつまでに："></textarea>
+      <details>
+        <summary>聞き取りの例</summary>
+        <div class="detail-body">
+          <p>いつ：「毎朝．朝いちばんに一覧を開くとき」<br>どこで：「一覧．棟ごとの画面はそうでもない」<br>期待と実際：「すぐ出てほしい．10秒くらい待つ日もある」<br>いつから：「ここ1か月で，だんだん」「9月に記録を1分ごとにしてもらった」<br>いつまでに：「来週の寒波の前．金曜まで」「寒波の夜は2時間おきに見る」<br>（推測）記録が増えて，一覧の読み込みが遅くなった？</p>
+        </div>
+      </details>
+      <div class="check-row">
+        <p class="done">5つをメモ</p>
+        <label class="check"><input type="checkbox" data-step="5"><span class="check-off">確認したら押す</span><span class="check-on">✓ 確認済</span></label>
+      </div>
+    </section>
+
+    <!-- ===== ⑥ Issue ===== -->
+    <section class="card" id="step-6">
+      <div class="step-head">
+        <span class="step-num">6</span>
+        <h2>Issue に書く</h2>
         <span class="where gh-where">GitHub</span>
       </div>
-      <ol class="actions" style="--step: '5'">
-        <li><p><b>代表1人</b>　<a data-team href="https://github.com/{team}/issues/new" target="_blank">新しい Issue</a> → 下の型を貼って埋める → Create</p>
-          <div class="cmd block"><code>## 相談の内容（園主の言葉）
+      <p class="lead">受入基準＝直ったと言える条件．誰が確かめても同じ答えになる形で</p>
+      <div class="predict">
+        <p class="predict-q">受入基準として，よいのは？</p>
+        <div class="predict-options predict-long">
+          <button type="button">ア　一覧が速くなる</button>
+          <button type="button" data-right>イ　自分の PC で，一覧の表示時間が3回とも1秒未満</button>
+        </div>
+        <div class="predict-answer" hidden><b>イ</b>　「速く」は人によって違う．どこで・何を・何回測って，いくつ未満かまで決めると，直ったかを数字で言える</div>
+      </div>
+      <ol class="actions" style="--step: '6'">
+        <li><p><b>代表1人</b>　<a data-team href="https://github.com/{team}/issues/new" target="_blank">新しい Issue</a> → 題「一覧が出るまでに時間がかかる（園主より）」→ 本文に下の型を貼って埋める → Create</p>
+          <div class="cmd block"><code>## 相談（園主の言葉）
+「」
 
-## 聞き取り
-- 何が：
+## 聞いた事実
+- いつ：
+- どこで：
+- 期待と実際：
 - いつから：
-- どのくらい：
-- 何に困る：
 - いつまでに：
-- そのほか：
 
-## 受入基準（直ったと言える条件）
-- [ ] </code><button class="copy">コピー</button></div></li>
-        <li><p><b>全員</b>　受入基準を園主と決める</p>
-          <p class="hint">例：一覧の表示時間 1秒未満／表示内容は今と同じ</p></li>
-        <li><p><b>ほかの2人</b>　足りない情報をコメント</p></li>
+## 推測（まだ確かめていない）
+-
+
+## 受入基準
+- [ ] 自分の PC で，一覧の表示時間が3回とも1秒未満
+- [ ] 温度・最高・最低・札は，直す前と同じ</code><button class="copy">コピー</button></div></li>
+        <li><p><b>ほかの2人</b>　足りない事実をコメント</p></li>
+        <li><p><b>全員</b>　題の右の番号（例 <code>#3</code>）を控える．直すときに使う</p></li>
+        <li><p>園主に，まとめを返して確かめる（下のチャット）</p></li>
       </ol>
-
+      <div class="chats">
+        <div class="chat farm">
+          <div class="chat-head">農園とのチャット <small>ひだまり農園 × 開発チーム</small></div>
+          <div class="chat-body">
+            <div class="msg me"><span class="avatar-me">自分</span><div><span class="msg-name">自分</span><p class="msg-text">お電話ありがとうございました．毎朝，一覧が出るまでに10秒ほど待つことがあり，ここ1か月でだんだん遅くなった，寒波の前の金曜までに直ると助かる，ということですね．この理解で合っていますか？</p></div></div>
+            <div class="msg"><img src="../images/people/owner.jpg" alt=""><div><span class="msg-name">園主</span><p class="msg-text">そうそう，それ．よろしく頼むよ．</p></div></div>
+          </div>
+        </div>
+        <div class="chat team">
+          <div class="chat-head">チーム内のチャット <small>開発チーム</small></div>
+          <div class="chat-body">
+            <div class="msg"><img src="../images/people/senpai.jpg" alt=""><div><span class="msg-name">先輩</span><p class="msg-text">助かる．事実と推測が分かれてて読みやすい．</p></div></div>
+            <div class="msg"><img src="../images/people/senpai.jpg" alt=""><div><span class="msg-name">先輩</span><p class="msg-text">次は直す前に，原因を確かめよう．</p></div></div>
+          </div>
+        </div>
+      </div>
       <div class="check-row">
-        <p class="done">Issue に受入基準まで</p>
-        <label class="check"><input type="checkbox" data-step="5"><span class="check-off">確認したら押す</span><span class="check-on">✓ 確認済</span></label>
+        <p class="done">Issue に受入基準まで書き，番号を控えた</p>
+        <label class="check"><input type="checkbox" data-step="6"><span class="check-off">確認したら押す</span><span class="check-on">✓ 確認済</span></label>
+      </div>
+    </section>
+
+    <aside class="memo person">
+      <img src="../images/people/senpai.jpg" alt="">
+      <div><b>先輩</b><p>基本情報を受けるなら，2段階認証が何を防ぐかも押さえておこう．</p></div>
+    </aside>
+
+    <section class="card">
+      <p class="recap">基本情報技術者試験とのつながり</p>
+      <h2>多要素認証</h2>
+      <p>試験では「多要素認証」．知っているもの（パスワード）と，持っているもの（スマホ）など，違う種類を2つ以上使う．科目B の約2割は情報セキュリティ</p>
+      <div class="predict">
+        <p class="predict-q">パスワードが他人に知られた．2段階認証があると，何が防げる？</p>
+        <div class="predict-options predict-long">
+          <button type="button">パスワードが知られること</button>
+          <button type="button" data-right>他人がそのパスワードでログインすること</button>
+          <button type="button">自分がパスワードを忘れること</button>
+        </div>
+        <div class="predict-answer" hidden><b>他人のログイン</b>　ログインには，自分のスマホに出る数字も要る．パスワードだけでは入れない</div>
+      </div>
+    </section>
+
+    <aside class="memo person">
+      <img src="../images/people/senpai.jpg" alt="">
+      <div><b>先輩</b><p>最初のチャット，今なら読めるはず．</p></div>
+    </aside>
+
+    <!-- ===== ⑦ 読み直す ===== -->
+    <section class="card" id="step-7">
+      <div class="step-head">
+        <span class="step-num">7</span>
+        <h2>先輩のチャットを読み直す</h2>
+      </div>
+      <div class="chat team">
+        <div class="chat-head">チーム内のチャット <small>開発チーム</small></div>
+        <div class="chat-body">
+          <div class="msg"><img src="../images/people/senpai.jpg" alt=""><div><span class="msg-name">先輩</span><p class="msg-text">今回から，チームの<span data-tip="コードと，その変更の記録（履歴）を入れておく所．チームのものは GitHub に非公開で置く" data-tip-head="用語｜リポジトリ">リポジトリ</span>でやろう．招待を送る．</p></div></div>
+          <div class="msg"><img src="../images/people/senpai.jpg" alt=""><div><span class="msg-name">先輩</span><p class="msg-text">相談は <span data-tip="GitHub の，相談・不具合を記録する所．番号（#3 など）が付き，あとから話の流れを追える" data-tip-head="用語｜Issue">Issue</span> に残す．</p></div></div>
+          <div class="msg"><img src="../images/people/senpai.jpg" alt=""><div><span class="msg-name">先輩</span><p class="msg-text">園主さんの話を聞いて，<span data-tip="直ったと言える条件．誰が確かめても同じ答えになる形で書く．基本情報では，システムを受け入れるかを決める「受入れテスト」の基準" data-tip-head="用語｜受入基準">受入基準</span>まで書いてみて．</p></div></div>
+        </div>
+      </div>
+      <div class="predict">
+        <p class="predict-q">先輩が「Issue に残す」と言ったのは，なぜ？</p>
+        <div class="predict-options predict-long">
+          <button type="button">GitHub の決まりだから</button>
+          <button type="button" data-right>チームの誰でも，あとから相談の中身と約束を確かめられるから</button>
+        </div>
+        <div class="predict-answer" hidden><b>あとから確かめられるから</b>　前任者の記録のように，残っていれば，いつ・誰の頼みで・何を約束したかを後の人が追える</div>
+      </div>
+      <p class="hint">点線の言葉にマウスを合わせると，説明と基本情報での呼び名</p>
+      <div class="check-row">
+        <p class="done">先輩のチャットが読めた</p>
+        <label class="check"><input type="checkbox" data-step="7"><span class="check-off">確認したら押す</span><span class="check-on">✓ 確認済</span></label>
+      </div>
+    </section>
+
+    <!-- ===== ⑧ 最後の確かめ ===== -->
+    <section class="card" id="step-8">
+      <div class="step-head">
+        <span class="step-num">8</span>
+        <h2>最後の確かめ</h2>
+      </div>
+      <p class="hint">今日の見本とは少し違う形．押す前に，答えを声に出す</p>
+
+      <h3>問1</h3>
+      <p>園主「棟の画面のグラフが，ときどき途切れるんだ」</p>
+      <div class="predict">
+        <p class="predict-q">最初の質問として一番よいのは？</p>
+        <div class="predict-options predict-long">
+          <button type="button">ア　グラフが途切れないほうがいいですか？</button>
+          <button type="button" data-right>イ　最後に途切れていたのはいつの，どの棟のグラフでしたか？</button>
+          <button type="button">ウ　グラフを新しくしたら使いますか？</button>
+        </div>
+        <div class="predict-answer" hidden><b>イ</b>　起きたこと（いつ・どの棟）を聞くと，再現できる<br><small>ア・ウを選んだら：④の「起きたことを聞く」をもう一度</small></div>
+      </div>
+
+      <h3>問2</h3>
+      <div class="predict">
+        <p class="predict-q">「グラフが途切れる」相談の受入基準として，よいのは？</p>
+        <div class="predict-options predict-long">
+          <button type="button">ア　グラフがきれいに出る</button>
+          <button type="button" data-right>イ　センサーが1時間動いた後，3号棟のグラフに直近60件の点が欠けずに出る</button>
+        </div>
+        <div class="predict-answer" hidden><b>イ</b>　何を・どこで・どうなればよいかが決まっていて，誰が見ても同じ答えになる<br><small>アを選んだら：⑥の受入基準の予想をもう一度</small></div>
+      </div>
+
+      <h3>問3</h3>
+      <div class="predict">
+        <p class="predict-q"><code>git remote set-url</code> を打った直後（pull の前），手元の app.py の COLD_LIMIT は？</p>
+        <div class="predict-options"><button type="button" data-right>まだ 8.0</button><button type="button">もう 10.0</button></div>
+        <div class="predict-answer" hidden><b>まだ 8.0</b>　set-url は行き先を書き換えるだけ．ファイルが変わるのは pull したとき<br><small>10.0 を選んだら：③の 3-3 と 3-4 の説明をもう一度</small></div>
+      </div>
+
+      <h3>問4</h3>
+      <div class="predict">
+        <p class="predict-q">2段階認証にしてある．スマホをなくした．ログインの入口になるのは？</p>
+        <div class="predict-options predict-long"><button type="button">パスワードをもう一度</button><button type="button" data-right>保存しておいた回復コード</button></div>
+        <div class="predict-answer" hidden><b>回復コード</b>　スマホがないと2つ目の数字が出ない．だから回復コードを保存しておく<br><small>パスワードを選んだら：①の 1-2 をもう一度</small></div>
+      </div>
+      <div class="check-row">
+        <p class="done">4問の答えを確認</p>
+        <label class="check"><input type="checkbox" data-step="8"><span class="check-off">確認したら押す</span><span class="check-on">✓ 確認済</span></label>
       </div>
     </section>
 
@@ -215,15 +474,17 @@
       <span class="stamp">第7回 完了</span>
       <h2>相談を記録に残せた</h2>
       <ul class="goal">
-        <li>チームのリポジトリに参加</li>
-        <li>聞き取りと Issue</li>
-        <li>受入基準</li>
+        <li>チームのリポジトリに参加し，先輩の変更を受け取った</li>
+        <li>起きたことを聞く</li>
+        <li>Issue と受入基準</li>
+        <li>園主への確かめと，先輩のチャット</li>
       </ul>
     </section>
 
     <section class="card">
       <h2>終了</h2>
       <p class="closable">VS Code・ブラウザ・Ubuntu を閉じる</p>
+      <p class="hint">手元はチームの main．ソース管理の数字なしのまま</p>
     </section>
 
   </main>

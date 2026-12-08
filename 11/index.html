@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>第11回 レビューと再納品 | メンター勉強会</title>
-  <link rel="stylesheet" href="../style.css?v=20261208a">
-  <link rel="stylesheet" href="../lesson.css?v=20261208a">
+  <link rel="stylesheet" href="../style.css?v=20261208c">
+  <link rel="stylesheet" href="../lesson.css?v=20261208c">
   <script src="../config.js?v=20261208a"></script>
   <script src="../gate.js?v=20261208a" data-lesson="11"></script>
 </head>
@@ -18,7 +18,7 @@
     <img src="https://raw.githubusercontent.com/KokiWakatsuki/berry-watch/main/static/images/farm.jpg" alt="ひだまり農園のビニールハウス">
     <div class="hero-text">
       <h1>第11回　レビューと再納品</h1>
-      <p>確かめ合って，園主に届け直す</p>
+      <p>確かめ合い，ぶつかった変更を両方残して，届け直す</p>
     </div>
   </section>
 
@@ -27,17 +27,17 @@
       <div class="progress-group"><span>準備</span>
         <div class="progress-dots"><button class="dot" data-step="1">1</button></div>
       </div>
-      <div class="progress-group"><span>確かめる</span>
+      <div class="progress-group"><span>確かめ合う</span>
         <div class="progress-dots"><button class="dot" data-step="2">2</button><button class="dot" data-step="3">3</button></div>
       </div>
-      <div class="progress-group"><span>重なり</span>
-        <div class="progress-dots"><button class="dot" data-step="4">4</button><button class="dot" data-step="5">5</button></div>
+      <div class="progress-group"><span>衝突と再納品</span>
+        <div class="progress-dots"><button class="dot" data-step="4">4</button><button class="dot" data-step="5">5</button><button class="dot" data-step="6">6</button><button class="dot" data-step="7">7</button></div>
       </div>
-      <div class="progress-group"><span>届ける</span>
-        <div class="progress-dots"><button class="dot" data-step="6">6</button><button class="dot" data-step="7">7</button></div>
-      </div>
-      <div class="progress-group"><span>書く</span>
+      <div class="progress-group"><span>読み直す</span>
         <div class="progress-dots"><button class="dot" data-step="8">8</button></div>
+      </div>
+      <div class="progress-group"><span>確かめる</span>
+        <div class="progress-dots"><button class="dot" data-step="9">9</button></div>
       </div>
     </div>
     <div class="progress-count" id="progress-count"></div>
@@ -45,21 +45,34 @@
 
   <main class="page">
 
+    <!-- ===== 今日のチャット ===== -->
+    <h2 class="scene">今日の話：納める前に</h2>
+    <div class="chat team">
+      <div class="chat-head">チーム内のチャット <small>開発チーム</small></div>
+      <div class="chat-body">
+        <div class="msg"><img src="../images/people/senpai.jpg" alt=""><div><span class="msg-name">先輩</span><p class="msg-text">低温の時間，再納品の前に3つ．</p></div></div>
+        <div class="msg"><img src="../images/people/senpai.jpg" alt=""><div><span class="msg-name">先輩</span><p class="msg-text">自分以外の目で見る．園主さんと同じ画面で見る．戻し方も決めておく．</p></div></div>
+        <div class="msg"><img src="../images/people/senpai.jpg" alt=""><div><span class="msg-name">先輩</span><p class="msg-text">あと，園主さんから電話．「この前，扉の閉め忘れがあってね．警告に扉も入れてほしい」って．</p></div></div>
+        <div class="msg"><img src="../images/people/senpai.jpg" alt=""><div><span class="msg-name">先輩</span><p class="msg-text">扉の件，main に入れたよ．みんなの PR とぶつかるかも．</p></div></div>
+        <div class="msg me"><span class="avatar-me">自分</span><div><span class="msg-name">自分</span><p class="msg-text">確認します．</p></div></div>
+      </div>
+    </div>
+    <p class="chat-note">先輩の言葉は，今は分からなくてよい．最後（⑧）にもう一度読む</p>
+
+    <!-- ===== 今日の問い ===== -->
     <section class="card hook">
       <div class="flow">
         <div class="flow-box"><img src="../images/11/concept_review.jpg" alt="" style="width:96px;"><small>仲間の目</small></div>
         <span class="flow-arrow">→</span>
-        <div class="flow-box"><img src="../images/11/concept_staging.jpg" alt="" style="width:96px;"><small>園主の目</small></div>
+        <div class="flow-box"><img src="../images/11/concept_staging.jpg" alt="" style="width:96px;"><small>園主と同じ画面</small></div>
+        <span class="flow-arrow">→</span>
+        <div class="flow-box"><img src="../images/11/concept_conflict.jpg" alt="" style="width:96px;"><small>ぶつかった変更</small></div>
         <span class="flow-arrow">→</span>
         <div class="flow-box"><img src="../images/11/concept_revert.jpg" alt="" style="width:96px;"><small>戻し方</small></div>
       </div>
-      <p class="hook-q">納める前の，3つの確認</p>
+      <p class="hook-q">自分の直しと先輩の扉が，同じ1行で<br>ぶつかったら？</p>
+      <p class="hint">前半：確かめ合う（②③）／後半：衝突と再納品（④〜⑦）</p>
     </section>
-
-    <aside class="memo person">
-      <img src="../images/people/senpai.jpg" alt="">
-      <div><b>先輩｜納める前に</b><p>自分以外の目で．園主と同じ画面で．<br>戻し方も決めておく．</p></div>
-    </aside>
 
     <!-- ===== ① 起動 ===== -->
     <section class="card" id="step-1">
@@ -68,65 +81,51 @@
         <h2>アプリの起動</h2>
         <span class="where vs">VS Code</span>
       </div>
-      <p class="hint">サーバーもセンサーも，VS Code の下のターミナルで</p>
-      <details>
-        <summary>画面の見本（どこに打つ？）</summary>
-        <div class="detail-body">
-      <div class="vsc">
-        <div class="vsc-bar">berry-watch [WSL: Ubuntu] - Visual Studio Code</div>
-        <div class="vsc-main">
-          <div class="vsc-icons"><span class="on">▤</span><span>⌕</span><span>⑂</span><span>▷</span><span>⊞</span></div>
-          <div class="vsc-side">BERRY-WATCH<br>▸ data<br>▸ static<br>app.py<br>sensor.py</div>
-          <div class="vsc-editor"><span class="cl">ファイルの中身</span></div>
-        </div>
-        <div class="vsc-term">
-          <div class="vsc-term-bar"><span>ターミナル</span><span><span class="mark">＋</span> ∨ 🗑 ✕</span></div>
-          <div class="vsc-term-body">
-<pre class="out">名前@PC名:~/berry-watch$ python3 sensor.py
-1号棟：10.2℃，75.3% を送信</pre>
-            <div class="vsc-tabs">bash<br><span class="on">bash</span></div>
-          </div>
-        </div>
-        <div class="vsc-status">&gt;&lt; WSL: Ubuntu　　main</div>
-      </div>
-          <p class="caption">下のターミナル：1つ目＝サーバー，2つ目＝センサー（右の一覧で切り替え）</p>
-        </div>
-      </details>
       <ol class="actions" style="--step: '1'">
+        <li><p>タスクバーの VS Code で開く → 左下に「WSL: Ubuntu」，左に <code>app.py</code></p></li>
         <li>
-          <p>Ubuntu で実行 → VS Code が開く</p>
-          <div class="cmd"><code data-tip="アプリのフォルダに移動し，VS Code で開く／開いたら Ubuntu の画面は閉じてよい">cd ~/berry-watch && code .</code><button class="copy">コピー</button></div>
+          <p>始める前に，手元をそろえる：左下の枝の名前が <b>cold-time-ユーザー名</b>，左端のソース管理の印に<b>数字なし</b></p>
+          <div class="ready-bar"><span class="mark">&gt;&lt; WSL: Ubuntu</span><span class="mark">⑂ cold-time-名前</span><small>VS Code の左下</small></div>
+          <details>
+            <summary>違うとき（main になっている・低温の時間の直しをしていない）</summary>
+            <div class="detail-body">
+              <p><b>左下が main</b>（自分の枝はある）→ ターミナルで</p>
+              <div class="cmd"><code data-tip="自分の枝に戻る">git switch "cold-time-$(git config user.name)"</code><button class="copy">コピー</button></div>
+              <p><b>低温の時間の直しをまだしていない</b>（休んだ）→ AI の提案の枝から自分の枝を作る．そのあと第10回の⑥（<code>&lt;=</code> を <code>&lt;</code> に・要件定義書に1行・commit・push・PR）．メンターと一緒に</p>
+              <div class="cmd"><code data-tip="main を最新に">git switch main &amp;&amp; git pull</code><button class="copy">コピー</button></div>
+              <div class="cmd"><code data-tip="チームの AI の提案（origin/ai/cold-time）から，自分の枝を作って移る">git fetch &amp;&amp; git switch -c "cold-time-$(git config user.name)" origin/ai/cold-time</code><button class="copy">コピー</button></div>
+              <p><b>ソース管理の印に数字</b> → commit していない変更．低温の時間の直しなら commit（第10回の⑥），それ以外はメンターと確認</p>
+            </div>
+          </details>
         </li>
         <li>
-          <p>メニュー「ターミナル」→「新しいターミナル」（1つ目＝サーバー）</p>
-          <div class="cmd"><code data-tip="アプリを起動／Application startup complete. で完了">docker compose up</code><button class="copy">コピー</button></div>
+          <p><span class="keys">Ctrl + Shift + @</span> でターミナル A（アプリ）</p>
+          <div class="cmd"><code data-tip="アプリを起動">docker compose up</code><button class="copy">コピー</button></div>
         </li>
         <li>
-          <p>ターミナル右上の <b>＋</b>（2つ目＝センサー）</p>
+          <p>もう一度でターミナル B（センサーの代わり）</p>
           <div class="cmd"><code data-tip="センサーの代わりを起動">python3 sensor.py</code><button class="copy">コピー</button></div>
         </li>
-        <li>
-          <p>ブラウザで <a href="http://localhost:8000" target="_blank">localhost:8000</a></p>
-        </li>
+        <li><p>もう一度でターミナル C（命令を打つ用）．ブラウザで <a href="http://localhost:8000" target="_blank">localhost:8000</a></p></li>
       </ol>
       <details>
         <summary>うまくいかないとき</summary>
         <div class="detail-body">
-          <p><b>No such file or directory</b><br>→ アプリが未取得．第2回の「アプリの取得」から</p>
-          <p><b>左下に「WSL: Ubuntu」が出ない</b><br>→ VS Code を閉じて，1-1 をもう一度</p>
-          <p><b>permission denied</b>（docker）→ メンターと確認</p>
+          <p><b>No such file or directory</b><br>→ スタートで「Ubuntu」を開き，<code>cd ~/berry-watch &amp;&amp; code .</code></p>
+          <p><b>それでも出る・フォルダが壊れた</b><br>→ メンターと確認．消さずに名前を変えてから取り直す：<code>mv ~/berry-watch ~/berry-watch-old</code> → <code data-team>git clone https://github.com/{team}.git ~/berry-watch</code>．試験データは <code>docker compose exec app python sample_data.py</code> で作り直す</p>
         </div>
       </details>
       <div class="check-row">
-        <p class="done">8棟の温度の表示</p>
+        <p class="done">左下が cold-time-…，数字なし，カードに「低温の時間」</p>
         <label class="check"><input type="checkbox" data-step="1"><span class="check-off">確認したら押す</span><span class="check-on">✓ 確認済</span></label>
       </div>
     </section>
 
+    <!-- ===== ② レビュー ===== -->
     <section class="card" id="step-2">
       <div class="step-head">
         <span class="step-num">2</span>
-        <h2>仲間の Pull request をレビュー</h2>
+        <h2>仲間の PR をレビュー</h2>
         <span class="where gh-where">GitHub</span>
       </div>
       <div class="picture">
@@ -134,352 +133,373 @@
           <img src="../images/11/concept_review.jpg" alt="同じ紙を一緒に見る2人">
         </div>
       </div>
-      <p class="hint">担当：メンターが決めた相手の1つ（自分のものは見ない）</p>
+      <p class="hint">担当：メンターが決めた相手の PR を1つ（A → B → C → A のように順に回す）．自分のものは見ない</p>
+      <div class="predict">
+        <p class="predict-q">同じ指摘．よいコメントは？</p>
+        <div class="predict-options predict-long">
+          <button type="button">ア　なんで要件定義書を直してないの？</button>
+          <button type="button" data-right>イ　issue: 動きが変わったので，要件定義書にも低温の時間の要件を1行足してほしいです（足せば止めません）</button>
+        </div>
+        <div class="predict-answer" hidden><b>イ</b>　人ではなく変更について書き，何をしてほしいかと理由を書く．札（issue:）で重さが分かる</div>
+      </div>
+      <div class="terms">
+        <div class="term-row"><code>praise:</code><span>よい所．1つ目は必ずこれから</span></div>
+        <div class="term-row"><code>issue:</code><span>直してほしい所．何をどう，と理由を一緒に</span></div>
+        <div class="term-row"><code>question:</code><span>分からない所．「この行は何のための変更ですか？」</span></div>
+      </div>
       <ol class="actions" style="--step: '2'">
-        <li>
-          <p><a data-team href="https://github.com/{team}/pulls" target="_blank">github.com/{team}/pulls</a> → 担当の Pull request → Files changed</p>
-        </li>
-        <li>
-          <p>差分の中で，3つを確認</p>
+        <li><p><a data-team href="https://github.com/{team}/pulls" target="_blank">Pull requests</a> → 担当の PR → Files changed</p></li>
+        <li><p>見る所（AI の提案を確かめたのと同じ）</p>
           <ul>
-            <li>数える条件の行 <code>if row["temperature"] … COLD_LIMIT:</code> を発見</li>
-            <li>記号が <code>&lt;</code>（7.9℃ は数える・8.0℃ は数えない）</li>
-            <li>ほかに，説明のない変更がない</li>
-          </ul>
-          <p class="hint">判断できない → コメントで質問（例：「この行は何のための変更ですか？」）</p>
-        </li>
-        <li>
-          <p>右上の「Review changes」→ 下の型で書く →「Approve」→「Submit review」</p>
-          <div class="cmd block"><code>確認したこと：
-- 数える条件が「8℃ 未満」（&lt;）
--
-
-気になった所：
-- なし</code><button class="copy">コピー</button></div>
-        </li>
+            <li>頼まれたことをしているか（Issue の約束と期待する動作）</li>
+            <li>境目：数える条件が <code>&lt;</code>（10.0℃ は数えない）</li>
+            <li>要件定義書に，低温の時間の要件が1行あるか</li>
+            <li>説明のない変更がないか</li>
+          </ul></li>
+        <li><p>右上の「Review changes」→ 下の型で書く →「Approve」（直してほしい所があれば「Comment」）→「Submit review」</p>
+          <div class="cmd block"><code>praise:
+issue:
+question: </code><button class="copy">コピー</button></div></li>
       </ol>
       <div class="gh">
+        <div class="gh-bar">見本</div>
         <div class="gh-tabs"><span>Conversation</span><span>Commits</span><span class="on">Files changed</span></div>
         <div class="gh-body" style="text-align:right;"><span class="gh-btn primary is-target">Review changes ▾</span></div>
       </div>
       <div class="check-row">
-        <p class="done">担当の Pull request に Approve</p>
+        <p class="done">担当の PR にレビューを送った</p>
         <label class="check"><input type="checkbox" data-step="2"><span class="check-off">確認したら押す</span><span class="check-on">✓ 確認済</span></label>
       </div>
     </section>
 
+    <!-- ===== ③ ステージング ===== -->
     <section class="card" id="step-3">
       <div class="step-head">
         <span class="step-num">3</span>
-        <h2>ステージング＝リハーサル</h2>
+        <h2>ステージング＝園主と同じ画面で試す</h2>
         <span class="where br">スマホ</span>
       </div>
       <div class="picture">
         <div class="overlay wide">
-          <img src="../images/11/concept_staging.jpg" alt="リハーサル用のハウスと本番のハウス">
-          <span class="on-pic label" style="left:29%; top:88%;">ステージング（確認用）</span><span class="on-pic label red" style="left:70%; top:88%;">本番（園主が見る）</span>
+          <img src="../images/11/concept_staging.jpg" alt="試す用のハウスと本番のハウス">
+          <span class="on-pic label" style="left:29%; top:88%;">ステージング（試す用）</span><span class="on-pic label red" style="left:70%; top:88%;">本番（園主が見る）</span>
         </div>
       </div>
-      <div class="m2" data-hl="mentor phone">
-        <div class="m2-pc">
-          <span class="m2-name">自分の PC（Windows）</span>
-          <div class="m2-row"><span class="m2-item k-vscode">VS Code</span><span class="m2-item k-browser">ブラウザ</span></div>
-          <div class="m2-ub">
-            <span class="m2-name">Ubuntu（WSL2 で動く）</span>
-            <div class="m2-row">
-              <div class="m2-folder k-folder"><b>~/berry-watch</b><small>app.py・static/・sensor.py</small>
-                <div class="m2-row"><span class="m2-item k-db">data/house.db</span><span class="m2-item k-git">.git（履歴）</span></div>
-              </div>
-              <div class="m2-box k-docker"><b>docker の箱</b><small>サーバー（app.py）<br>← フォルダを共有</small></div>
-            </div>
-            <div class="m2-row"><span class="m2-item k-term">ターミナル</span><span class="m2-item k-sensor">センサーの代わり</span></div>
-          </div>
-        </div>
-        <div class="m2-side">
-          <div class="m2-cloud k-github"><b>GitHub</b><span class="m2-item k-public">手本（公開）</span><span class="m2-item k-team">チーム（非公開）</span></div>
-        <div class="m2-out k-mentor">メンターの PC<small>本番・ステージング</small></div>
-        <div class="m2-out k-phone">スマホ<small>園主の画面</small></div>
-        </div>
-      </div>
-      <p class="m2-cap">ステージングも本番も，メンターの PC の中．園主が見るのは本番だけ</p>
+      <p class="hint">ステージングも本番も，メンターの PC の中．園主が見るのは本番だけ</p>
       <ol class="actions" style="--step: '3'">
-        <li><div class="wait-mentor">採用候補をステージングに反映．URL が届いたら <span style="white-space:nowrap">3-2 へ</span></div></li>
-        <li><p>スマホで開く → 一覧 → 3号棟の「低温の回数」→ 棟の画面</p></li>
+        <li><div class="wait-mentor">採用の候補をステージングに入れ，3号棟に 9.9℃ を送る．URL が届いたら 3-2 へ</div></li>
+        <li><p>スマホで開く → 一覧 → 警告とカードの「低温の時間」→ 3号棟の画面</p></li>
       </ol>
-      <textarea class="note" data-id="staging" id="staging" style="min-height:60px;" placeholder="園主の目で気づいたこと"></textarea>
-
+      <textarea class="note" data-id="staging" id="staging" style="min-height:60px;" placeholder="園主の目で気づいたこと（例：文字の大きさ・分かりにくい言葉）"></textarea>
       <div class="check-row">
-        <p class="done">スマホで「低温の回数」を確認</p>
+        <p class="done">スマホで「低温の時間」と警告を確かめた</p>
         <label class="check"><input type="checkbox" data-step="3"><span class="check-off">確認したら押す</span><span class="check-on">✓ 確認済</span></label>
       </div>
     </section>
 
+    <!-- ===== 区切り ===== -->
+    <section class="pause">
+      <h2>ここで止めてよい（前半：確かめ合う）</h2>
+      <p>止めるとき：ソース管理の数字なし（ファイルは変えていない）．各ターミナルで Ctrl + C</p>
+      <p>次に始めるとき：①の起動．左下が <code>cold-time-…</code> か確かめて，④から</p>
+    </section>
+
+    <!-- ===== ④ 同じ行 ===== -->
     <section class="card" id="step-4">
       <div class="step-head">
         <span class="step-num">4</span>
-        <h2>同じ行を，2人が変えたら</h2>
-        
+        <h2>同じ行を，2人が別々に変えた</h2>
+        <span class="where gh-where">GitHub</span>
+      </div>
+      <p>自分の PR を開くと，下にこう出ている</p>
+      <div class="gh">
+        <div class="gh-bar">見本</div>
+        <div class="gh-body"><div class="gh-warn">This branch has conflicts that must be resolved</div></div>
       </div>
       <div class="picture">
         <div class="overlay">
-          <img src="../images/11/concept_conflict.jpg" alt="同じ行に2枚の付箋">
-          <span class="on-pic big" style="left:39%; top:57%; font-size:20px;">扉も</span><span class="on-pic big" style="left:59%; top:58%; font-size:20px;">すぐに</span><span class="on-pic note-s" style="left:15%; top:70%;">先輩（main）</span><span class="on-pic note-s" style="left:85%; top:70%;">自分（わき道）</span><span class="on-pic label" style="left:50%; top:22%;">警告文の同じ1行</span>
+          <img src="../images/11/concept_conflict.jpg" alt="同じ行に，2人が別々の付箋を貼る">
+          <span class="on-pic label" style="left:50%; top:22%;">警告文の同じ1行</span><span class="on-pic note-s" style="left:15%; top:70%;">自分（低温の時間）</span><span class="on-pic note-s" style="left:85%; top:70%;">先輩（扉）</span>
         </div>
       </div>
-      <p>警告文の同じ1行を，2人が別々に変えた</p>
-      <div class="predict">
-        <p class="predict-q">先輩の変更が入った main を，自分のわき道に取り込むと？</p>
-        <div class="predict-options"><button type="button">先輩の文になる</button><button type="button">自分の文のまま</button><button type="button" data-right>自動では取り込めず，人が直す</button></div>
-        <div class="predict-answer" hidden><b>自動では取り込めず，人が直す</b>　これが<span data-tip="同じ場所の変更が重なり，自動で取り込めない状態" data-tip-head="用語｜コンフリクト">コンフリクト</span>．失敗ではなく，相談の合図</div>
+      <div class="terms">
+        <div class="term-row"><code>自分の枝</code><span>警告に棟の時間を添えるため，<code>coldHouseNames</code> を <code>coldTexts</code> に変えた（AI の提案のまま）</span></div>
+        <div class="term-row"><code>main（先輩）</code><span>園主の頼みで，「暖房と換気窓」を「暖房・換気窓・扉」に変えた</span></div>
       </div>
-      <p class="lead">正解：両方の意図を1行に<br>…暖房・換気窓・<span style="background:rgba(3,175,122,.3);">扉</span>を<span style="background:rgba(3,175,122,.3);">すぐに</span>確認してください．</p>
-
+      <p class="hint">2つの別の頼みが，たまたま同じ1行に来た．誰かの失敗ではない</p>
+      <div class="predict">
+        <p class="predict-q">先輩の変更が入った main を，自分の枝に取り込むと？</p>
+        <div class="predict-options predict-long"><button type="button">先輩の行になる</button><button type="button">自分の行のまま</button><button type="button" data-right>自動では決められず，止まって人に聞く</button></div>
+        <div class="predict-answer" hidden><b>止まって人に聞く</b>　これが衝突（コンフリクト）．同じ行のどちらを残すかは，git には分からない．別の行なら，自動で両方入る</div>
+      </div>
+      <p class="lead">選び方で，画面がどう変わる？（3号棟を低温にして確かめた）</p>
+      <div class="predict">
+        <p class="predict-q">「入力側（main・先輩）の変更」だけを残すと？</p>
+        <div class="predict-options predict-long"><button type="button">扉が入って，正しく動く</button><button type="button" data-right>警告が出なくなる</button></div>
+        <div class="predict-answer" hidden><b>警告が出ない</b>　先輩の行は <code>coldHouseNames</code> を使うが，自分の枝ではもう <code>coldTexts</code> に変わっている．上に「読み込み失敗…（coldHouseNames is not defined）」</div>
+      </div>
+      <div class="choices">
+        <figure><figcaption>自分の行だけ</figcaption><img src="../images/11/choice_ours.jpg" alt="警告：3号棟（53分） が 10℃ を下回っています．暖房と換気窓を確認してください．"></figure>
+        <figure><figcaption>先輩の行だけ</figcaption><img src="../images/11/choice_theirs.jpg" alt="警告は出ず，上に 読み込み失敗（coldHouseNames is not defined）"></figure>
+        <figure><figcaption>両方を残す</figcaption><img src="../images/11/choice_both.jpg" alt="警告：3号棟（53分） が 10℃ を下回っています．暖房・換気窓・扉を確認してください．"></figure>
+      </div>
+      <p class="hint">自分の行だけ → 扉が消える（園主の頼みが落ちる）．先輩の行だけ → 警告が出ない．両方の意図を1行に残すのが正解</p>
       <div class="check-row">
-        <p class="done">理由と，目指す1行を確認</p>
+        <p class="done">ぶつかった理由と，3つの選び方の結果が言える</p>
         <label class="check"><input type="checkbox" data-step="4"><span class="check-off">確認したら押す</span><span class="check-on">✓ 確認済</span></label>
       </div>
     </section>
 
+    <!-- ===== ⑤ 直す ===== -->
     <section class="card" id="step-5">
       <div class="step-head">
         <span class="step-num">5</span>
-        <h2>コンフリクトの解消</h2>
+        <h2>衝突を直す</h2>
         <span class="where vs">VS Code</span>
       </div>
       <ol class="actions" style="--step: '5'">
+        <li><p>左下が「WSL: Ubuntu」と <code>cold-time-…</code> か確かめる</p></li>
         <li>
-          <p>main から自分の枝を作る</p>
-          <div class="cmd"><code data-tip="main を最新にし，「alert-ユーザー名」の枝を作って移動">git switch main && git pull && git switch -c "alert-$(git config user.name)"</code><button class="copy">コピー</button></div>
+          <p>ターミナル C で，main の最新を自分の枝に取り込む</p>
+          <div class="cmd"><code data-tip="チームの最新を取得し，main の変更を今の枝に取り込む（合流）">git fetch &amp;&amp; git merge origin/main</code><button class="copy">コピー</button></div>
+<pre class="out mono">Auto-merging static/list.js
+CONFLICT (content): Merge conflict in static/list.js
+Automatic merge failed; fix conflicts and then commit the result.</pre>
+          <p class="hint">予定どおり．ソース管理に <code>list.js</code> が「!」付きで出る</p>
         </li>
         <li>
-          <p><code>static/list.js</code> で「確認してください」→「すぐに確認してください」→ Ctrl + S</p>
-          <p class="hint">Ctrl + F →「確認してください」</p>
-        </li>
-        <li>
-          <p>記録</p>
-          <div class="cmd"><code data-tip="変更を記録">git commit -am "低温の警告文を「すぐに確認」に変更"</code><button class="copy">コピー</button></div>
-        </li>
-        <li>
-          <div class="wait-mentor">先輩の変更を main に取り込み中．合図が出たら <span style="white-space:nowrap">5-5 へ</span></div>
-        </li>
-        <li>
-          <p>main の最新を，自分の枝に取り込む</p>
-          <div class="cmd"><code data-tip="チームの最新を取得し，main の変更を今の枝に取り込む">git fetch && git merge origin/main</code><button class="copy">コピー</button></div>
-          <p class="hint"><code>CONFLICT (content): Merge conflict in static/list.js</code> → 予定どおり</p>
-        </li>
-        <li>
-          <p><code>static/list.js</code> を開く → 重なった所（色付きの5行）</p>
+          <p><code>static/list.js</code> を開く → 89行目あたりの，印の付いた5行</p>
           <div class="vsc big">
-            <div class="vsc-bar">static/list.js</div>
+            <div class="vsc-bar">static/list.js（見本）</div>
             <div class="vsc-editor">
               <span class="cl" style="display:block;">現在の変更を採用 | 入力側の変更を採用 | 両方の変更を採用 | 変更の比較</span>
               <span class="cur">&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD (現在の変更)</span>
-              <span class="cur">  alertBar.textContent = `… 暖房と換気窓をすぐに確認してください．`;</span>
+              <span class="cur">  alertBar.textContent = `${coldTexts.join("・")} が … 暖房と換気窓を確認してください．`;</span>
               <span style="display:block;">=======</span>
-              <span class="inc">  alertBar.textContent = `… 暖房・換気窓・扉を確認してください．`;</span>
+              <span class="inc">  alertBar.textContent = `${coldHouseNames.join("・")} が … 暖房・換気窓・扉を確認してください．`;</span>
               <span class="inc">&gt;&gt;&gt;&gt;&gt;&gt;&gt; origin/main (入力側の変更)</span>
             </div>
           </div>
           <div class="terms">
-            <div class="term-row"><code>緑（現在の変更）</code><span>自分の枝の文．「すぐに」</span></div>
-            <div class="term-row"><code>青（入力側の変更）</code><span>main の文．先輩の「扉」</span></div>
-            <div class="term-row"><code>&lt;&lt;&lt; === &gt;&gt;&gt;</code><span>Git が付けた区切りの印．最後は全部消す</span></div>
+            <div class="term-row"><code>緑（現在の変更）</code><span>自分の枝の行．<code>coldTexts</code></span></div>
+            <div class="term-row"><code>青（入力側の変更）</code><span>main の行．先輩の「扉」</span></div>
+            <div class="term-row"><code>&lt;&lt;&lt; === &gt;&gt;&gt;</code><span>git が付けた区切りの印．最後は全部消す</span></div>
           </div>
         </li>
         <li>
           <p><code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code> の行の先頭から，<code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code> の行の末尾までをドラッグで選択 → 貼り付け → Ctrl + S</p>
-          <div class="cmd"><code>  alertBar.textContent = `${coldHouseNames.join("・")} が ${coldLimit}℃ を下回っています．暖房・換気窓・扉をすぐに確認してください．`;</code><button class="copy">コピー</button></div>
+          <div class="cmd"><code>  alertBar.textContent = `${coldTexts.join("・")} が ${coldLimit}℃ を下回っています．暖房・換気窓・扉を確認してください．`;</code><button class="copy">コピー</button></div>
           <div class="before-after">
-            <span class="ba-label is-after">後</span><div class="code"><span class="line" style="white-space:pre-wrap;">  alertBar.textContent = `${coldHouseNames.join("・")} が ${coldLimit}℃ を下回っています．暖房・換気窓・<span class="hl">扉</span>を<span class="hl">すぐに</span>確認してください．`;</span></div>
+            <span class="ba-label is-after">後</span><div class="code"><span class="line" style="white-space:pre-wrap;">  alertBar.textContent = `${<span class="hl">coldTexts</span>.join("・")} が ${coldLimit}℃ を下回っています．<span class="hl">暖房・換気窓・扉</span>を確認してください．`;</span></div>
           </div>
-          <p class="hint">5行が1行に．上に出る「現在の変更を採用」などのボタンは使わない</p>
+          <p class="hint">5行が1行に．上に出る「現在の変更を採用」などのボタンは使わない（片方が消える）</p>
         </li>
         <li>
-          <p>解消を記録して送信</p>
-          <div class="cmd"><code data-tip="解消した結果を記録し，チームのリポジトリに送る">git commit -am "警告文の変更（扉・すぐに）を統合" && git push -u origin HEAD</code><button class="copy">コピー</button></div>
-          <p class="hint">→ GitHub の「Compare &amp; pull request」→ Create<br>（警告文の変更も，メンターが1つを採用）</p>
+          <p>印が残っていないか確かめる</p>
+          <div class="cmd"><code data-tip="衝突の印や行末の空白が残っていれば，場所を出す．何も出なければよい">git diff --check</code><button class="copy">コピー</button></div>
+          <p class="hint">何も出なければ OK．<code>leftover conflict marker</code> と出たら，まだ印が残っている．Ctrl + F で <code>&lt;&lt;&lt;&lt;</code> が0件かも確かめる</p>
+        </li>
+        <li>
+          <p>記録して送る</p>
+          <div class="cmd"><code data-tip="両方の意図を残した結果を記録（前が2つの合流のコミットになる）">git commit -am "警告文の変更（低温の時間・扉）を両方残す"</code><button class="copy">コピー</button></div>
+          <div class="cmd"><code data-tip="自分の枝を，チームのリポジトリに送る">git push</code><button class="copy">コピー</button></div>
+          <p class="hint">自分の PR の「This branch has conflicts」が消える．3号棟に 9.9℃ を送ると，警告が「3号棟（〇分） が 10℃ を下回っています．暖房・換気窓・扉を確認してください．」</p>
         </li>
       </ol>
       <details>
         <summary>うまくいかないとき</summary>
         <div class="detail-body">
-          <p><b>CONFLICT が出ない（Already up to date）</b><br>→ 先輩の変更がまだ main にない．メンターと確認</p>
-          <p><b>途中で分からなくなった</b><br>→ 次で取り込む前に戻る → 5-5 から</p>
+          <p><b>CONFLICT が出ない（Already up to date）</b> → 扉がまだ main にない．メンターと確認</p>
+          <p><b>途中で分からなくなった</b> → 取り込む前に戻して，5-2 から</p>
           <div class="cmd"><code data-tip="取り込みを中止し，取り込む前の状態に戻す">git merge --abort</code><button class="copy">コピー</button></div>
+          <p><b>印を残したまま commit してしまった</b> → 印を消して保存 → もう一度 <code>git commit -am "衝突の印を消す"</code> → <code>git push</code></p>
+          <p><b>どちらの意図か分からない</b> → 変えた人（先輩）や園主に聞く．推測で片方を消さない</p>
         </div>
       </details>
       <div class="check-row">
-        <p class="done">印 <code>&lt;&lt;&lt;</code>・<code>===</code>・<code>&gt;&gt;&gt;</code> がすべて消えた<br>警告文が「…扉をすぐに確認してください．」<br>（3号棟に 7.9℃ を送ると表示）</p>
+        <p class="done">印が0件，<code>git diff --check</code> が何も出ない，push した</p>
         <label class="check"><input type="checkbox" data-step="5"><span class="check-off">確認したら押す</span><span class="check-on">✓ 確認済</span></label>
       </div>
     </section>
 
+    <!-- ===== ⑥ 戻し方 ===== -->
     <section class="card" id="step-6">
       <div class="step-head">
         <span class="step-num">6</span>
-        <h2>戻し方を決める</h2>
-        
+        <h2>戻し方を，先に決める</h2>
       </div>
       <div class="picture">
         <div class="overlay">
           <img src="../images/11/concept_revert.jpg" alt="巻き戻しのボタン">
           <span class="on-pic label" style="left:50%; top:88%;">戻るのはコードの変更だけ</span>
         </div>
-        <div class="picture-labels"><span class="chip">記録（データ）は残る</span></div>
       </div>
-      <ol class="actions" style="--step: '6'">
-        <li><p><b>チーム</b>　取り込んだ Pull request の「Revert」→ 戻す Pull request を Merge → 本番に反映</p></li>
-        <li><p><b>確認</b>　スマホで，カードから「低温の回数」が消えた</p></li>
-        <li><p><b>連絡</b>　園主に「戻した」→ 原因を調べ，直して出し直す</p></li>
-      </ol>
+      <p>本番で困ったことが起きたら，採用した PR を打ち消す PR（Revert）を作って戻す．今日はボタンは押さず，手順を決めて書く</p>
       <div class="predict">
-        <p class="predict-q">Revert すると，データベースの記録も消える？</p>
-        <div class="predict-options"><button type="button">消える</button><button type="button" data-right>消えない</button></div>
-        <div class="predict-answer" hidden><b>消えない</b>　戻るのはコードだけ</div>
+        <p class="predict-q">低温の時間の PR を戻したら，カードの「低温の時間」は？</p>
+        <div class="predict-options"><button type="button">残る</button><button type="button" data-right>消える</button></div>
+        <div class="predict-answer" hidden><b>消える</b>　コードが採用の前に戻るので，欄ごとなくなる．扉の警告は先輩の別の変更なので残る</div>
       </div>
-
+      <label class="note-label" for="rollback">戻し方（どの PR を・どう戻し・どう確かめ・誰に連絡するか）</label>
+      <textarea class="note" data-id="rollback" id="rollback" style="min-height:90px;" placeholder="戻す PR：&#10;戻し方：&#10;確かめ方：&#10;連絡："></textarea>
+      <details>
+        <summary>解答例</summary>
+        <div class="detail-body"><p>戻す PR：採用した「低温の時間」の PR<br>戻し方：PR の「Revert」で打ち消す PR を作り，採用 → 本番に反映<br>確かめ方：スマホの本番で，カードの「低温の時間」が消え，一覧がすぐ出る<br>連絡：園主に「低温の時間を一度外しました．原因を調べて，〇日までに出し直します」</p></div>
+      </details>
       <div class="check-row">
-        <p class="done">戻す手順を確認</p>
+        <p class="done">戻し方を書いた</p>
         <label class="check"><input type="checkbox" data-step="6"><span class="check-off">確認したら押す</span><span class="check-on">✓ 確認済</span></label>
       </div>
     </section>
 
+    <!-- ===== ⑦ 再納品 ===== -->
     <section class="card" id="step-7">
       <div class="step-head">
         <span class="step-num">7</span>
-        <h2>再納品</h2>
-        
+        <h2>再納品の連絡</h2>
       </div>
-      <div class="wait-mentor">採用する Pull request を取り込み，本番に反映．合図が出たらスマホで確認</div>
-    <aside class="memo person">
-      <img src="../images/people/owner_happy.jpg" alt="">
-      <div><b>園主｜再納品</b><p>今朝は2回冷えたのか．<br>これなら見回りの順番が決められる．</p></div>
-    </aside>
-
-      <label class="note-label" for="mail">園主への連絡</label>
-      <textarea class="note" data-id="mail" id="mail" style="min-height:100px;" placeholder="変えたこと：&#10;確認したこと：&#10;困ったときの連絡先："></textarea>
-
+      <div class="wait-mentor">採用する PR を1つ Merge し，本番に反映．合図が出たらスマホで確かめる</div>
+      <div class="predict">
+        <p class="predict-q">園主への連絡として，よいのは？</p>
+        <div class="predict-options predict-long">
+          <button type="button">ア　cold_minutes を追加し，警告文のコンフリクトも解消しました．</button>
+          <button type="button" data-right>イ　お待たせしました．カードに「低温の時間」（その日 10℃ を下回っていた時間）を出しました．警告にも棟の名前と時間が出て，扉の確認も入っています．記録は1分ごとに1件として数えるので，センサーが止まっていた間は数えません．気になる所があれば，このチャットでお知らせください．</button>
+        </div>
+        <div class="predict-answer" hidden><b>イ</b>　画面で何が変わったか・前提（止まった間は数えない）・次の連絡先．アは園主に通じない言葉</div>
+      </div>
+      <p class="hint">イを園主に送ると</p>
+      <div class="chats">
+        <div class="chat farm">
+          <div class="chat-head">農園とのチャット <small>ひだまり農園 × 開発チーム</small></div>
+          <div class="chat-body">
+            <div class="msg"><img src="../images/people/owner_happy.jpg" alt=""><div><span class="msg-name">園主</span><p class="msg-text">1号棟，毎晩こんなに 10℃ を切ってたのか．北の端の棟だからね．</p></div></div>
+            <div class="msg"><img src="../images/people/owner_happy.jpg" alt=""><div><span class="msg-name">園主</span><p class="msg-text">見回りは1号棟からにしよう．扉の件もありがとう．</p></div></div>
+          </div>
+        </div>
+        <div class="chat team">
+          <div class="chat-head">チーム内のチャット <small>開発チーム</small></div>
+          <div class="chat-body">
+            <div class="msg"><img src="../images/people/senpai.jpg" alt=""><div><span class="msg-name">先輩</span><p class="msg-text">扉も消さずに残してくれて助かった．</p></div></div>
+            <div class="msg"><img src="../images/people/senpai.jpg" alt=""><div><span class="msg-name">先輩</span><p class="msg-text">新しい数字で，園主さんが新しいことに気づいた．届けた甲斐があったね．</p></div></div>
+          </div>
+        </div>
+      </div>
       <div class="check-row">
-        <p class="done">本番で確認・連絡を記入</p>
+        <p class="done">本番で確かめ，連絡を選んだ</p>
         <label class="check"><input type="checkbox" data-step="7"><span class="check-off">確認したら押す</span><span class="check-on">✓ 確認済</span></label>
       </div>
     </section>
 
-    <section class="card practice" id="step-8">
+    <aside class="memo person">
+      <img src="../images/people/senpai.jpg" alt="">
+      <div><b>先輩</b><p>基本情報では，今日のことに名前が付いている．</p></div>
+    </aside>
+
+    <section class="card">
+      <p class="recap">基本情報技術者試験とのつながり</p>
+      <h2>今日のことの，試験での呼び名</h2>
+      <div class="terms">
+        <div class="term-row"><code>構成管理</code><span>どの版に何が入っているかを管理する．git の履歴・枝・PR は「バージョン管理」の道具</span></div>
+        <div class="term-row"><code>レビュー</code><span>作った人以外が確かめる．順に回す決め方は「ラウンドロビン」</span></div>
+        <div class="term-row"><code>ロールバック</code><span>データベースで，まだ確定していない書き込みを取り消す．git の Revert（コードの変更を打ち消す）とは別物</span></div>
+      </div>
+      <div class="predict">
+        <p class="predict-q">git で Revert すると，データベース（house.db）の温度の記録はどうなる？</p>
+        <div class="predict-options"><button type="button">消える（ロールバックされる）</button><button type="button" data-right>残る</button></div>
+        <div class="predict-answer" hidden><b>残る</b>　Revert で戻るのはコードの変更だけ．記録は履歴に入っていない（data/ は履歴の外）</div>
+      </div>
+    </section>
+
+    <aside class="memo person">
+      <img src="../images/people/senpai.jpg" alt="">
+      <div><b>先輩</b><p>最初のチャット，今なら読めるはず．</p></div>
+    </aside>
+
+    <!-- ===== ⑧ 読み直す ===== -->
+    <section class="card" id="step-8">
       <div class="step-head">
         <span class="step-num">8</span>
-        <h2>解き直し</h2>
+        <h2>先輩のチャットを読み直す</h2>
       </div>
-      <p class="lead">3問から1問を選ぶ．前に解けなかった型から</p>
-
-      <h3>問1　判定の型</h3>
-      <p>湿度を受け取り，90.0 以上なら <code>多湿</code>，それ以外は <code>適正</code></p>
-      <div class="io">
-        <div><b>入力例</b><pre>92.5</pre></div>
-        <div><b>出力例</b><pre>多湿</pre></div>
-      </div>
-      <div class="judge" data-id="11-1">
-        <script type="text/plain" class="starter">humidity = float(input())
-
-</script>
-        <script type="application/json" class="tests">[
-          {"in": "92.5", "out": "多湿"},
-          {"in": "90.0", "out": "多湿"},
-          {"in": "89.9", "out": "適正"}
-        ]</script>
-      </div>
-      <details>
-        <summary>解答例</summary>
-        <div class="detail-body">
-<div class="code"><span class="line">humidity = float(input())</span><span class="line"><span class="k">if</span> humidity &gt;= 90.0:</span><span class="line">    print(<span class="s">"多湿"</span>)</span><span class="line"><span class="k">else</span>:</span><span class="line">    print(<span class="s">"適正"</span>)</span></div>
+      <div class="chat team">
+        <div class="chat-head">チーム内のチャット <small>開発チーム</small></div>
+        <div class="chat-body">
+          <div class="msg"><img src="../images/people/senpai.jpg" alt=""><div><span class="msg-name">先輩</span><p class="msg-text"><span data-tip="作った人以外の目で，変更を確かめる．基本情報でも「レビュー」" data-tip-head="用語｜レビュー">自分以外の目</span>で見る．<span data-tip="本番と同じ形で動かす，試す用の場所．園主は見ない" data-tip-head="用語｜ステージング">園主さんと同じ画面</span>で見る．<span data-tip="採用した変更を打ち消す変更（Revert）で戻す．何を・どう確かめるかを先に決めておく" data-tip-head="用語｜戻し方">戻し方</span>も決めておく．</p></div></div>
+          <div class="msg"><img src="../images/people/senpai.jpg" alt=""><div><span class="msg-name">先輩</span><p class="msg-text">扉の件，main に入れたよ．みんなの PR と<span data-tip="同じ行を別々に変えて，git が自動でまとめられない状態（コンフリクト）．両方の意図を人が1つにする" data-tip-head="用語｜衝突">ぶつかる</span>かも．</p></div></div>
         </div>
-      </details>
-
-      <h3>問2　リストと for の型</h3>
-      <p>温度のリストの平均を，小数第1位まで出力（<code>sum</code> は使わない）</p>
-      <div class="io">
-        <div><b>入力例</b><pre>3
-9.0
-7.0
-11.0</pre></div>
-        <div><b>出力例</b><pre>9.0</pre></div>
       </div>
-      <div class="judge" data-id="11-2">
-        <script type="text/plain" class="starter">n = int(input())
-temperatures = []
-for i in range(n):
-    temperatures.append(float(input()))
-
-# 小数第1位までの出力：print(round(値, 1))
-</script>
-        <script type="application/json" class="tests">[
-          {"in": "3\n9.0\n7.0\n11.0", "out": "9.0"},
-          {"in": "2\n8.0\n9.5", "out": "8.8"},
-          {"in": "1\n-2.0", "out": "-2.0"}
-        ]</script>
-      </div>
-      <details>
-        <summary>解答例</summary>
-        <div class="detail-body">
-<div class="code"><span class="line">total = 0</span><span class="line"><span class="k">for</span> t <span class="k">in</span> temperatures:</span><span class="line">    total = total + t</span><span class="line">print(round(total / n, 1))</span></div>
+      <div class="predict">
+        <p class="predict-q">先輩が「ぶつかるかも」と分かっていたのは，なぜ？</p>
+        <div class="predict-options predict-long">
+          <button type="button">みんなの PR が間違っていたから</button>
+          <button type="button" data-right>扉の変更も，みんなの低温の時間の変更も，警告文の同じ1行を変えていたから</button>
         </div>
-      </details>
-
-      <h3>問3　辞書の型</h3>
-      <p>記録の数を，棟の番号の小さい順に「棟 件数」で出力（記録のある棟だけ）</p>
-      <div class="io">
-        <div><b>入力例</b><pre>4
-3 7.2
-1 9.1
-3 7.5
-1 10.0</pre></div>
-        <div><b>出力例</b><pre>1 2
-3 2</pre></div>
+        <div class="predict-answer" hidden><b>同じ1行</b>　別々の頼みが，たまたま同じ行に来た．どちらの間違いでもない</div>
       </div>
-      <div class="judge" data-id="11-3">
-        <script type="text/plain" class="starter">n = int(input())
-readings = []
-for i in range(n):
-    house_id, temperature = input().split()
-    readings.append({"house_id": int(house_id), "temperature": float(temperature)})
-
-</script>
-        <script type="application/json" class="tests">[
-          {"in": "4\n3 7.2\n1 9.1\n3 7.5\n1 10.0", "out": "1 2\n3 2"},
-          {"in": "3\n8 1.0\n2 2.0\n8 3.0", "out": "2 1\n8 2"},
-          {"in": "1\n5 9.9", "out": "5 1"}
-        ]</script>
-      </div>
-      <details>
-        <summary>ヒント</summary>
-        <div class="detail-body"><p>辞書で数える：<code>counts = {}</code>．棟の番号を名前に<br>名前があるかは <code>house_id in counts</code>．小さい順は <code>sorted(counts)</code></p></div>
-      </details>
-      <details>
-        <summary>解答例</summary>
-        <div class="detail-body">
-<div class="code"><span class="line">counts = {}</span><span class="line"><span class="k">for</span> reading <span class="k">in</span> readings:</span><span class="line">    house_id = reading[<span class="s">"house_id"</span>]</span><span class="line">    <span class="k">if</span> house_id <span class="k">in</span> counts:</span><span class="line">        counts[house_id] = counts[house_id] + 1</span><span class="line">    <span class="k">else</span>:</span><span class="line">        counts[house_id] = 1</span><span class="line"><span class="k">for</span> house_id <span class="k">in</span> sorted(counts):</span><span class="line">    print(house_id, counts[house_id])</span></div>
-        </div>
-      </details>
+      <p class="hint">点線の言葉にマウスを合わせると，説明と基本情報での呼び名</p>
       <div class="check-row">
-        <p class="done">どれか1問が全問正解</p>
+        <p class="done">先輩のチャットが読めた</p>
         <label class="check"><input type="checkbox" data-step="8"><span class="check-off">確認したら押す</span><span class="check-on">✓ 確認済</span></label>
+      </div>
+    </section>
+
+    <!-- ===== ⑨ 最後の確かめ ===== -->
+    <section class="card" id="step-9">
+      <div class="step-head">
+        <span class="step-num">9</span>
+        <h2>最後の確かめ</h2>
+      </div>
+      <p class="hint">今日の見本とは少し違う形．押す前に，答えを声に出す</p>
+
+      <h3>問1</h3>
+      <div class="predict">
+        <p class="predict-q">同じファイルの，A さんが10行目，B さんが50行目を変えた．両方を合流すると衝突する？</p>
+        <div class="predict-options"><button type="button">する</button><button type="button" data-right>ふつうしない</button></div>
+        <div class="predict-answer" hidden><b>ふつうしない</b>　別の行なら自動で両方入る．ただし9行目と10行目のように隣り合う行だと，衝突になる<br><small>「する」を選んだら：④の予想をもう一度</small></div>
+      </div>
+
+      <h3>問2</h3>
+      <div class="predict">
+        <p class="predict-q"><code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code> の印が残ったまま，<code>git commit -am</code> できる？</p>
+        <div class="predict-options"><button type="button">止められてできない</button><button type="button" data-right>できてしまう</button></div>
+        <div class="predict-answer" hidden><b>できてしまう</b>　だから commit の前に <code>git diff --check</code> と Ctrl + F で確かめる<br><small>「できない」を選んだら：⑤の 5-5 をもう一度</small></div>
+      </div>
+
+      <h3>問3</h3>
+      <div class="predict">
+        <p class="predict-q">衝突した2行の，どちらの意図も分からない．どうする？</p>
+        <div class="predict-options predict-long"><button type="button">新しい方を残す</button><button type="button">自分の方を残す</button><button type="button" data-right>変えた人や園主に聞いてから直す</button></div>
+        <div class="predict-answer" hidden><b>聞いてから直す</b>　片方を消すと，誰かの頼みが黙って落ちる（扉が消えたように）<br><small>ほかを選んだら：④の3つの選び方の写真をもう一度</small></div>
+      </div>
+
+      <h3>問4</h3>
+      <div class="predict">
+        <p class="predict-q">低温の時間の PR を Revert した．house.db の昨日の夜の記録は？</p>
+        <div class="predict-options"><button type="button">消える</button><button type="button" data-right>残る</button></div>
+        <div class="predict-answer" hidden><b>残る</b>　戻るのはコードだけ．記録は残るので，出し直せばまた低温の時間が出る<br><small>「消える」を選んだら：基本情報の「ロールバック」をもう一度</small></div>
+      </div>
+      <div class="check-row">
+        <p class="done">4問の答えを確認</p>
+        <label class="check"><input type="checkbox" data-step="9"><span class="check-off">確認したら押す</span><span class="check-on">✓ 確認済</span></label>
       </div>
     </section>
 
     <section class="card finish" id="finish" hidden>
       <img src="https://raw.githubusercontent.com/KokiWakatsuki/berry-watch/main/static/images/farm.jpg" alt="">
       <span class="stamp">第11回 完了</span>
-      <h2>再納品できた</h2>
+      <h2>確かめ合って，届け直せた</h2>
       <ul class="goal">
-        <li>仲間の目・園主の目</li>
-        <li>コンフリクトの解消</li>
-        <li>戻し方と再納品</li>
+        <li>観点と札（praise・issue・question）でレビュー</li>
+        <li>衝突は，両方の意図を1行に残す</li>
+        <li>戻し方を先に決める</li>
+        <li>再納品の連絡と，先輩のチャット</li>
       </ul>
     </section>
 
     <section class="card">
       <h2>終了</h2>
       <p class="closable">各ターミナルで Ctrl + C → VS Code・ブラウザを閉じる</p>
+      <p class="hint">手元は自分の枝（衝突を直したもの）．ソース管理の数字なし</p>
     </section>
 
   </main>

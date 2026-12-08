@@ -10,7 +10,7 @@
 
 ```
 index.html        講義資料の一覧
-02/〜11/          各回の資料（index.html）
+02/〜12/          各回の資料（index.html）
 style.css         スタイル
 lesson.css        第4回以降の部品のスタイル（予想・コードを追う・練習問題など）
 tip.js            用語の吹き出し
@@ -28,7 +28,7 @@ ubuntu/tools.sh   Ubuntu の道具確認スクリプト
 
 ## 動作確認
 
-- `tests/app_check.py`：教材のアプリを起動し，第3回の手順（センサーの送信・`COLD_LIMIT` の変更と破棄）で低温の判定が正しく変わるかを確かめる
+- `tests/app_check.py`：教材のアプリを起動し，第4回の手順（センサーの送信・`COLD_LIMIT` の変更と破棄）で低温の判定が正しく変わるかを確かめる
 - `tests/pages_check.py`：全部の回を，よくある画面の幅（1280〜1920）で開き，エラー・読み込めないファイル・はみ出し・文字の重なり・部品の動き（練習問題の判定など）を確かめる．写真と結果は `tests/out/` に保存
 
 push すると GitHub Actions で自動で動く（Ubuntu の Chromium と Windows の Edge）．手元で動かすとき：
