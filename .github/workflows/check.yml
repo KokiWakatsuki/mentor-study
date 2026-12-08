@@ -1,5 +1,5 @@
 # 動作確認
-# ・app：教材のアプリ（ベリーウォッチ）で，第3回の手順（起動・送信・COLD_LIMIT の変更と破棄）を再現する
+# ・app：教材のアプリ（ベリーウォッチ）で，第4回の手順（起動・送信・COLD_LIMIT の変更と破棄）を再現する
 # ・pages：講義資料の全部の回を，よくある画面の幅で開いて調べる（tests/pages_check.py）
 #
 # 受講生の PC は Windows（WSL2 の Ubuntu で docker，Windows の Chrome か Edge で見る）．
@@ -19,7 +19,7 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - name: 第3回の手順を再現
+      - name: 第4回の手順を再現
         run: python3 tests/app_check.py
       - name: 結果を上げる
         if: always()

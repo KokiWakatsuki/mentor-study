@@ -33,7 +33,7 @@ from playwright.sync_api import sync_playwright
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))   # 講義資料のフォルダ
 OUT_DIR = os.path.join(ROOT, "tests", "out")
-PAGES = ["index", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11"]
+PAGES = ["index", "02", "04", "05", "06", "07", "08", "09", "10", "11", "12"]  # 03 は第4回へ案内するだけのページ
 # Windows のノート PC でよくある大きさと，表示倍率 125% の実効幅（1920×1080 → 1536×864）
 VIEWPORTS = ["1366x768", "1280x720", "1536x864", "1920x1080"]
 
@@ -42,7 +42,7 @@ OVERLAP_IGNORE = [
     ".bubble",       # 用語の吹き出し（tip.js）
     ".confetti",     # 完了の紙吹雪
     ".envelope",     # 第2回 ⑨ の動く封筒
-    ".ed-find",      # 第3回 VS Code の検索の窓（エディターの上に重ねて見せる）
+    ".ed-find",      # 第4回 VS Code の検索の窓（エディターの上に重ねて見せる）
 ]
 
 LOAD_TIMEOUT = 60_000        # ページの読み込み（ミリ秒）
